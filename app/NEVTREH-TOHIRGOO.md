@@ -27,10 +27,10 @@
 
 1. **Authentication → Sign In / Providers → Email**: Enable. **Confirm email** асаалттай хэвээр.
 2. **Authentication → Emails → Templates**. **Magic Link** ба **Confirm signup** хоёулангийнх нь агуулгыг үүгээр солино:
-   - Subject: `Ханз эхлэл · нэвтрэх код`
+   - Subject: `Ханз · нэвтрэх код`
    - Body:
      ```html
-     <h2>Ханз эхлэл</h2>
+     <h2>Ханз</h2>
      <p>Таны нэвтрэх код:</p>
      <p style="font-size:32px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
      <p>Энэ кодыг апп дээрээ оруулна уу. Та хүсээгүй бол энэ имэйлийг үл тоомсорлоно уу.</p>
@@ -41,7 +41,7 @@
      - Host `smtp.gmail.com`, Port `465`
      - Username: Gmail хаяг
      - Password: дээрх app password
-     - Sender name: `Ханз эхлэл`
+     - Sender name: `Ханз`
    - Gmail өдөрт ~500 имэйл илгээнэ. Хэрэглэгч олширвол өөрийн домэйн аваад Resend руу шилжинэ.
 4. **Authentication → Rate Limits** → «emails sent per hour»-ийг 100 болгоно.
 
@@ -49,7 +49,7 @@
 
 1. https://console.cloud.google.com → дээд талын төслийн цэс → **New project** → `Hanz Ehlel`.
 2. **Google Auth Platform → Branding**:
-   - App name: `Ханз эхлэл`
+   - App name: `Ханз`
    - Support email: өөрийн имэйл
    - Home page: `https://englishbetter88-commits.github.io/Chinese-learning/`
    - Privacy policy: `https://englishbetter88-commits.github.io/Chinese-learning/privacy.html`

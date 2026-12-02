@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ханз эхлэл</title>
+<title>Ханз</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Manrope:wght@500;800&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -142,7 +142,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 body.ny{background:linear-gradient(180deg,var(--ny-sky1) 0,var(--ny-sky2) 520px) fixed,var(--bg)}
 body.ny::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.1;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%2390b8e0' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(24 28)'%3E%3Cpath d='M0-8V8M-7-4 7 4M-7 4 7-4M0-8l-2.5-2.5M0-8l2.5-2.5M0 8l-2.5 2.5M0 8l2.5 2.5'/%3E%3C/g%3E%3Cg transform='translate(88 84) scale(.7)'%3E%3Cpath d='M0-8V8M-7-4 7 4M-7 4 7-4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='70' cy='30' r='1.6' fill='%2390b8e0'/%3E%3Ccircle cx='20' cy='92' r='1.3' fill='%2390b8e0'/%3E%3C/svg%3E")}
-body.ny .screen{position:relative;z-index:1}
+body.ny .screen{position:relative;z-index:1}body.ny .sess.screen{position:fixed;z-index:20}
 body.ny #s-path .top,body.ny #s-pro .top{background:linear-gradient(180deg,#0f3d2e,#165c43);border-bottom:none;color:#fff}
 body.ny #s-path .top .brand{color:#fff}
 body.ny #s-path .top .brand span .hzg{color:#ffd166}
@@ -1022,7 +1022,367 @@ h2{font-size:20px;font-weight:900;margin:18px 0 10px}
 .reads span{border:2px solid var(--line);border-radius:12px;padding:6px 10px;font:700 20px var(--hz)}
 .reads small{display:block;font:700 11px var(--body);color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:reduce){.node.cur{animation:none}*{transition:none!important}}
-</style>
+
+/* ---------- desktop: Duolingo-style 3 columns ---------- */
+.sbrand,.rail{display:none}
+@media (min-width:1100px){
+body.nv .screen{padding-left:256px}
+.bnav{top:0;right:auto;width:256px;bottom:0;border-top:none;border-right:2px solid var(--line);display:flex!important;flex-direction:column;gap:8px;padding:28px 16px}
+.bnav[hidden]{display:none!important}
+.sbrand{display:flex;align-items:center;gap:8px;padding:0 12px 22px;font:900 26px var(--body);color:var(--red);white-space:nowrap}
+.sbrand b{color:var(--ink)}body.ny .sbrand,body.ny .sbrand b{color:#fff}
+.bnav button{grid-template-columns:34px 1fr;justify-items:start;align-items:center;gap:14px;padding:10px 14px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-radius:14px}
+.bnav button .ic{width:30px;height:30px}
+.bnav button:hover:not(.on){background:var(--soft)}
+body.ny .bnav button:hover:not(.on){background:rgba(255,255,255,.08)}
+#s-path{display:grid;grid-template-columns:minmax(0,640px) 368px;justify-content:center;column-gap:44px;align-items:start}
+#s-path>.wrap{grid-column:1;grid-row:1;width:100%;padding-top:26px}
+#s-path>.top{display:none}
+.rail{display:grid;gap:18px;grid-column:2;grid-row:1;position:sticky;top:0;padding:22px 0 30px;max-height:100vh;overflow:auto;scrollbar-width:none}
+.rail .top{position:relative!important;background:none!important;border:none;color:var(--ink)!important}
+.rail .top .in{padding:0 4px;max-width:none}
+.rail .top .brand>span:first-child,.rail .bname,.rail .probtn,.rail .nysw{display:none!important}
+.rail .top .lvsel{margin-left:0;background:var(--soft)!important;color:var(--ink)!important}
+.rail .chips{gap:22px}
+.rcard{border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:12px}
+.rcard h3{margin:0;font:900 18px var(--body);display:flex;justify-content:space-between;align-items:center}
+.rcard h3 a{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);text-decoration:none;cursor:pointer}
+.rail .lights{display:none}
+.rcard{background:var(--bg)}
+.rq{display:grid;grid-template-columns:44px 1fr 40px;align-items:center;gap:12px}
+.rq .ico{display:block}.rq .ico svg{width:100%;height:100%}.rqc:not(.ok){filter:grayscale(1);opacity:.55}
+.rqb{display:grid;gap:6px;font-weight:900}
+.rqp{position:relative;height:18px;border-radius:9px;background:var(--line);overflow:hidden;display:block}
+.rqp i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:9px}
+.rqp em{position:absolute;inset:0;display:grid;place-items:center;font:900 11px var(--body);font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.rrow{display:grid;grid-template-columns:22px 34px 1fr auto;align-items:center;gap:10px;font-weight:800}
+.rrow .ava{width:34px;height:34px;font-size:15px}
+.rrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow .rk{color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.rrow .rk svg{width:22px;height:22px}
+.rrow.me{color:var(--sky)}
+.rrow .v{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.rail .btn.wide{width:100%}
+.rfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding:4px 10px}
+.rfoot a{font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.rfoot a:hover{color:var(--ink)}
+.practice{display:none!important}
+}
+
+.bnav .nic{width:28px;height:28px;display:block;transition:transform .15s}
+.bnav .nic svg{width:100%;height:100%;display:block;overflow:visible}
+.bnav button:active .nic{transform:scale(.88)}
+
+.bnav button,.bnav button[data-go="prac"]{color:var(--muted)}
+.bnav button.on{color:#1CB0F6;background:#DDF4FF;border-color:#84D8FF}
+html[data-theme="dark"] .bnav button.on{background:#202F36;border-color:#3F85A7;color:#49C0F8}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .bnav button.on{background:#202F36;border-color:#3F85A7;color:#49C0F8}}
+body.ny .bnav button,body.ny .bnav button[data-go="prac"]{color:rgba(255,255,255,.82)}
+body.ny .bnav button.on{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+@media (min-width:1100px){
+.bnav .nic{width:36px;height:36px}
+.bnav button{grid-template-columns:40px 1fr;padding:9px 14px;font-size:15.5px;letter-spacing:.08em;border-width:2px}
+.sbrand{padding:0 14px 26px;font-size:30px;letter-spacing:-.01em}
+}
+
+/* ---------- motion polish ---------- */
+:root{--spring:cubic-bezier(.2,.9,.25,1.15);--ease:cubic-bezier(.22,.8,.3,1)}
+.spop{animation:spOpen .26s var(--spring) both;will-change:transform,opacity}
+.spop.out{animation:spShut .18s var(--ease) both}
+@keyframes spOpen{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes spShut{to{opacity:0;transform:translateY(-6px) scale(.96)}}
+.spin>*{animation:spItem .34s var(--ease) both}
+.spin>*:nth-child(2){animation-delay:.04s}.spin>*:nth-child(3){animation-delay:.08s}.spin>*:nth-child(4){animation-delay:.12s}.spin>*:nth-child(5){animation-delay:.16s}.spin>*:nth-child(6){animation-delay:.2s}
+@keyframes spItem{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spd span.on{animation:spDot .42s var(--spring) both}
+.spd:nth-child(1) span{animation-delay:.08s}.spd:nth-child(2) span{animation-delay:.12s}.spd:nth-child(3) span{animation-delay:.16s}.spd:nth-child(4) span{animation-delay:.2s}.spd:nth-child(5) span{animation-delay:.24s}.spd:nth-child(6) span{animation-delay:.28s}.spd:nth-child(7) span{animation-delay:.32s}
+@keyframes spDot{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.sph.on{animation:spDot .4s var(--spring) both}.sph:nth-child(2){animation-delay:.05s}.sph:nth-child(3){animation-delay:.1s}.sph:nth-child(4){animation-delay:.15s}.sph:nth-child(5){animation-delay:.2s}
+.spbar i,.rqp i,.pbar i,.lvmenu .pb i{animation:barIn .8s var(--ease) both .12s}
+@keyframes barIn{from{width:0}}
+.spic{transition:transform .25s var(--spring)}.spop:hover .spic{transform:rotate(-6deg) scale(1.06)}
+.spopt,.spcard{transition:transform .18s var(--spring),background .18s,border-color .18s}
+.spopt:hover:not(:disabled){background:var(--soft);transform:translateY(-1px)}
+.spopt:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+.chips>span.tap{transition:background .2s,transform .22s var(--spring)}
+.chips>span.tap .ic{transition:transform .3s var(--spring)}
+.chips>span.tap:hover .ic{transform:scale(1.18) rotate(-8deg)}
+.chips>span.tap:active{transform:scale(.94)}
+.chips>span.bump{animation:bump .5s var(--spring)}
+@keyframes bump{30%{transform:scale(1.22)}60%{transform:scale(.96)}}
+.bnav button{transition:background .2s,border-color .2s,color .2s,transform .18s var(--spring)}
+.bnav .nic{transition:transform .32s var(--spring)}
+@media (hover:hover){.bnav button:hover .nic{transform:translateY(-2px) scale(1.1) rotate(-4deg)}}
+.bnav button.on .nic{animation:navOn .45s var(--spring)}
+@keyframes navOn{40%{transform:scale(1.22) translateY(-3px)}}
+.screen:not(.sess):not([hidden]){animation:scrIn .32s var(--ease)}
+@keyframes scrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lvmenu{animation:mdrop .24s var(--spring)}
+.lvmenu button{transition:background .15s,transform .18s var(--spring)}.lvmenu button:hover{transform:translateX(2px)}
+.btn{transition:transform .06s,filter .15s,box-shadow .15s}
+@media (hover:hover){.btn:hover:not(:disabled){filter:brightness(1.05)}}
+.rcard{transition:border-color .2s,transform .25s var(--spring),box-shadow .25s}
+@media (hover:hover){.rcard:hover{border-color:color-mix(in srgb,var(--line) 60%,var(--muted));}}
+.rin>*{animation:spItem .45s var(--ease) both}.rin>*:nth-child(2){animation-delay:.06s}.rin>*:nth-child(3){animation-delay:.12s}.rin>*:nth-child(4){animation-delay:.18s}.rin>*:nth-child(5){animation-delay:.24s}.rin>*:nth-child(6){animation-delay:.3s}
+.rrow{transition:transform .2s var(--spring)}@media (hover:hover){.rrow:hover{transform:translateX(3px)}}
+.rcard h3 a{transition:opacity .15s}.rcard h3 a:hover{opacity:.75}
+.rfoot a{transition:color .15s}
+@media (min-width:1100px){
+.rail .top .in{gap:6px}
+.rail .chips{gap:6px;font-size:19px}
+.rail .chips>span.tap{padding:8px 12px;margin:0;border-radius:14px;gap:8px}
+.rail .chips .ic{width:30px;height:30px}
+.rail .top .lvsel{font-size:17px;padding:8px 10px 8px 14px;border-radius:14px}
+.rail .top .lvsel svg{width:18px;height:18px}
+body #s-path .rail .chips .f{color:#ff9600}body #s-path .rail .chips .xp{color:#f2b200}body #s-path .rail .chips .h{color:#ff4b4b}
+.rail .chips>span.tap:hover{background:var(--soft)}
+}
+@media (prefers-reduced-motion:reduce){.spop,.spop.out,.spin>*,.spd span.on,.sph.on,.spbar i,.rqp i,.pbar i,.lvmenu .pb i,.chips>span.bump,.bnav button.on .nic,.screen:not(.sess):not([hidden]),.rin>*,.lvmenu{animation:none!important}}
+
+/* ---------- cinematic ---------- */
+.rv{opacity:0;translate:0 26px;scale:.8}
+.unit.rv{scale:.96;translate:0 30px}
+.rv.in{opacity:1;translate:0 0;scale:1;transition:opacity .45s var(--ease) var(--d,0s),translate .7s var(--spring) var(--d,0s),scale .7s var(--spring) var(--d,0s)}
+.node{transition:transform .05s,translate .28s var(--spring),scale .28s var(--spring),filter .2s}
+@media (hover:hover) and (pointer:fine){.node:not(.lock):not(.rv):hover{translate:0 -4px;filter:brightness(1.06)}.node.lock:hover{scale:.97}}
+.wipe{position:fixed;inset:0;z-index:150;pointer-events:all;will-change:clip-path}
+.sess:not([hidden]){animation:sessIn .5s var(--ease)}
+@keyframes sessIn{from{opacity:.0}to{opacity:1}}
+@media (min-width:1100px){
+.unit{position:sticky;top:16px;z-index:4;box-shadow:0 10px 24px -14px rgba(20,30,60,.45)}
+.unit .cs{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;scale:none}.sess:not([hidden]){animation:none}}
+
+/* ---------- sentence structure ---------- */
+.csent{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;align-items:center;font:700 30px/1.2 var(--hz);margin:14px 0 20px;min-height:60px}
+.cw{padding:4px 3px}.cw .hzg,.cgap .hzg,.slin .hzg{width:1em;height:1em}
+.cgap{min-width:76px;height:56px;padding:0 10px;border-radius:12px;border:2px dashed var(--line);background:var(--soft);display:inline-grid;place-items:center;transition:border-color .2s,background .2s}
+.cgap.fill{border-style:solid;border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,transparent);animation:cpop .35s var(--spring)}
+.cgap.good{border:2px solid var(--jade);background:color-mix(in srgb,var(--jade) 14%,transparent)}.cgap.bad{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);animation:shake .4s}
+@keyframes cpop{from{transform:scale(.7)}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.copts .opt{font-size:26px}
+.slw{display:flex;justify-content:center;margin-top:6px}
+.slpick{border-color:var(--rc);color:var(--rc);box-shadow:0 0 0 4px color-mix(in srgb,var(--rc) 18%,transparent);animation:slb 1.6s ease-in-out infinite}
+@keyframes slb{50%{transform:translateY(-4px)}}
+.sgap{width:22px;height:52px;border:none;background:none;position:relative;cursor:pointer;padding:0;margin:0 -2px;transition:width .2s var(--spring)}
+.sgap::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:4px;margin-left:-2px;border-radius:3px;background:var(--line);transition:background .2s,transform .2s var(--spring)}
+.sgap:hover::after,.sgap:focus-visible::after{background:var(--sky);transform:scaleY(1.15)}
+@media (hover:hover){.sgap:hover{width:34px}}
+.slin{display:inline-grid;place-items:center;padding:4px 10px;border-radius:12px;border:2px solid var(--sky);background:color-mix(in srgb,var(--sky) 12%,transparent);animation:cpop .35s var(--spring)}
+.slin.good{border-color:var(--jade);background:color-mix(in srgb,var(--jade) 14%,transparent)}.slin.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);animation:shake .4s}
+.rtag{display:inline-block;padding:6px 16px;border-radius:99px;background:color-mix(in srgb,var(--rc) 16%,transparent);color:var(--rc);font:900 24px var(--body);border:2px solid color-mix(in srgb,var(--rc) 45%,transparent)}
+.rrowg{gap:8px}.rgp{transition:transform .18s var(--spring),border-color .15s,background .15s}
+.rgp.sel{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,transparent);transform:translateY(-2px)}
+.rgp.good{border-color:var(--jade);background:color-mix(in srgb,var(--jade) 14%,transparent)}.rgp.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);animation:shake .4s}
+.sbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px auto 4px;max-width:560px}
+.sbk{display:grid;justify-items:center;gap:1px;padding:6px 10px 7px;border-radius:12px;background:color-mix(in srgb,var(--rc) 12%,transparent);border:2px solid color-mix(in srgb,var(--rc) 40%,transparent);border-bottom-width:4px;animation:sbIn .5s var(--spring) both;animation-delay:calc(var(--k)*80ms)}
+.sbk small{font:900 10.5px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--rc)}
+.sbk b{font:700 24px/1.15 var(--hz)}.sbk b .hzg{width:1em;height:1em}
+.sbk i{font:700 11.5px var(--body);font-style:normal;color:var(--muted)}
+@keyframes sbIn{from{opacity:0;transform:translateY(10px) scale(.85)}}
+@media (prefers-reduced-motion:reduce){.sbk,.slpick,.cgap.fill,.slin{animation:none}}
+/* ---------- cinematic landing ---------- */
+html.landing,html.landing body{overflow:hidden}
+.land{position:fixed;inset:0;z-index:500;overflow-y:auto;overflow-x:hidden;background:#05060a;color:#fff;overscroll-behavior:contain;scrollbar-width:none;opacity:0;transition:opacity .7s var(--ease),transform .7s var(--ease);outline:none}
+.land::-webkit-scrollbar{display:none}
+.land.in{opacity:1}.land.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.lscroll{height:1100vh}
+.lstage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.lsky{position:absolute;inset:0}
+.lstars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.6;animation:ltw 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes ltw{50%{opacity:.15}}
+.lbar{position:absolute;left:0;right:0;top:0;height:3px;z-index:5;background:rgba(255,255,255,.06)}.lbar i{display:block;height:100%;background:linear-gradient(90deg,#ff6b4a,#ffd27a);transform-origin:0 50%;transform:scaleX(0)}
+.lskip{position:absolute;top:18px;right:20px;z-index:6;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 16px;font:800 13px var(--body);letter-spacing:.06em;backdrop-filter:blur(8px);cursor:pointer;transition:background .2s}
+.lskip:hover{background:rgba(255,255,255,.16)}
+.lflash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fff3d6 0%,#ffb86b 35%,rgba(255,120,60,0) 75%)}
+.lpet svg,.lego svg{image-rendering:pixelated}
+.lsec{position:absolute;inset:0;display:grid;place-items:center;perspective:1100px;perspective-origin:50% 42%;pointer-events:none}
+.lsec button{pointer-events:auto}
+.lcam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.lcity{position:absolute;left:-800px;top:-800px;width:1600px;height:1600px;transform-style:preserve-3d}
+.lfloor{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,150,70,.28),rgba(255,120,60,.06) 30%,transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 100px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 100px);-webkit-mask-image:radial-gradient(circle,#000 35%,transparent 70%);mask-image:radial-gradient(circle,#000 35%,transparent 70%)}
+.lbld{position:absolute;transform-origin:50% 100%;transform:rotateX(-90deg);transform-style:preserve-3d}
+.lsh{position:absolute;left:0;bottom:0;height:40px;transform-origin:50% 100%;transform:rotateX(90deg);background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px)}
+.g3{position:relative;width:var(--gs);height:var(--gs);transform-style:preserve-3d}
+.g3 svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:visible}
+.g3 .gf{filter:drop-shadow(0 0 14px rgba(255,190,90,.55))}
+.han .gf{filter:drop-shadow(0 0 26px rgba(255,170,70,.85))}
+.ltitle{z-index:2;position:absolute;top:14vh;left:0;right:0;text-align:center;margin:0;font:900 clamp(48px,9vw,132px)/1 var(--body);letter-spacing:-.03em;color:#fff;text-shadow:0 10px 60px rgba(255,120,60,.45);will-change:transform,opacity}
+.ltitle span{display:inline-block;animation:ltIn 1.1s var(--spring) both;animation-delay:calc(.25s + var(--i)*55ms)}
+@keyframes ltIn{from{opacity:0;transform:translateY(60px) rotateX(-70deg);filter:blur(8px)}}
+.lhint{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);width:28px;height:44px;border:2px solid rgba(255,255,255,.55);border-radius:16px}
+.lhint span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:lhd 1.6s ease-in-out infinite}
+@keyframes lhd{60%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+.lmg{position:relative;width:var(--G,300px);height:var(--G,300px);transform-style:preserve-3d}
+.lmA,.lmB,.lmC{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform,opacity}
+.lgm{--gs:var(--G,300px)!important}
+.lmC .gf{filter:drop-shadow(0 0 30px rgba(255,230,160,.9))}
+.lcap{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:18px;font:800 22px var(--body);white-space:nowrap;text-align:center;color:#ffd27a}
+.lcap small{display:block;font:700 15px var(--body);color:rgba(255,255,255,.7);margin-top:2px}
+.lplus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:300 64px var(--body);color:rgba(255,255,255,.6)}
+.lring{position:absolute;left:50%;top:50%;width:var(--G,300px);height:var(--G,300px);border-radius:50%;border:3px solid rgba(255,230,160,.8);box-shadow:0 0 40px rgba(255,210,120,.6),inset 0 0 40px rgba(255,210,120,.4);opacity:0}
+.lsent{display:flex;gap:clamp(8px,2vw,22px);transform-style:preserve-3d;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.lw{display:grid;justify-items:center;gap:8px;padding:clamp(12px,2vw,22px) clamp(14px,2.4vw,28px);border-radius:22px;background:color-mix(in srgb,var(--rc) 16%,#0c0f18);border:2px solid color-mix(in srgb,var(--rc) 70%,transparent);border-bottom-width:6px;box-shadow:0 20px 60px -20px color-mix(in srgb,var(--rc) 70%,transparent);will-change:transform,opacity}
+.lw b{font:700 clamp(40px,7vw,92px)/1 var(--hz);color:#fff}.lw b .hzg{width:1em;height:1em;fill:#fff}
+.lw small{font:900 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--rc)}
+.lmn{position:absolute;bottom:22vh;left:0;right:0;text-align:center;margin:0;font:800 clamp(18px,2.4vw,28px) var(--body);color:rgba(255,255,255,.85)}
+.legg{position:relative;width:min(46vh,70vw);height:min(46vh,70vw);transform-style:preserve-3d}
+.lego,.lpet{position:absolute;inset:0;will-change:transform,opacity}.lego svg.pet,.lpet svg{width:100%;height:100%}
+.lcrk{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.lpet{opacity:0;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.lpts{position:absolute;left:50%;top:50%;opacity:0}
+.lpt{position:absolute;width:14px;height:14px;margin:-7px;border-radius:3px;background:var(--c);transform:translate(calc(var(--dx)*var(--b,0)),calc(var(--dy)*var(--b,0))) rotate(calc(var(--b,0)*540deg))}
+.lcta{display:grid;justify-items:center;gap:28px;pointer-events:auto;perspective:900px}
+.lgc{--gs:min(30vh,44vw)!important}
+.lnums{display:flex;gap:clamp(24px,5vw,60px)}
+.lnums div{display:grid;justify-items:center}
+.lnums b{font:900 clamp(30px,4vw,48px)/1 var(--body);color:#ffd27a;font-variant-numeric:tabular-nums}
+.lnums small{font:800 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:6px}
+.lgo{font-size:20px;padding:16px 64px;border-radius:18px}
+/* ---------- 3D world path ---------- */
+body.world{--bg:#0b0e18;--soft:#151a28;--ink:#eef1f6;--muted:#8f97aa;--line:#252c3e;--jade-soft:#173a2e;--bad-soft:#3d2120;color-scheme:dark;background:#06070c!important}
+body.world #s-path{background:radial-gradient(120% 70% at 50% 0%,#141a33 0%,#07080d 60%) fixed}
+body.world .bnav{background:#0a0c14!important;border-color:#1c2232!important}
+body.world .bnav button.on{background:#17263a;border-color:#2f6d9a;color:#5cc3ff}
+body.world .sbrand b{color:#fff}
+body.world .rcard{background:rgba(18,22,36,.72);backdrop-filter:blur(10px);border-color:#232a3c}
+#path.wpath{position:relative;margin:0 -16px}
+.wstage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;perspective:950px;perspective-origin:50% 28%;border-radius:0}
+@media (max-width:1099px){.wstage{top:var(--wtop,56px);height:calc(100dvh - var(--wtop,56px) - 72px)}}
+.wsky{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 100%,rgba(255,140,70,.16),transparent 60%)}
+.wplane{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.wfloor{position:absolute;left:-2400px;top:-30000px;width:4800px;height:31200px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 120px),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 120px);pointer-events:none}
+.wroad{position:absolute;height:34px;border-radius:17px;background:#1a2030;box-shadow:inset 0 0 0 2px #232a3c;transform-origin:50% 50%}
+.wroad::after{content:"";position:absolute;left:24px;right:24px;top:15px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 18px,transparent 18px 36px);border-radius:2px}
+.wroad.lit{background:linear-gradient(90deg,#3a2a14,#5a3a12);box-shadow:inset 0 0 0 2px rgba(255,210,122,.35),0 0 24px rgba(255,180,80,.25)}
+.wroad.lit::after{background:repeating-linear-gradient(90deg,rgba(255,220,140,.8) 0 18px,transparent 18px 36px)}
+.wpad{position:absolute;width:164px;height:164px;border-radius:50%;background:radial-gradient(circle,#1d2333 0 58%,#141926 60% 100%);box-shadow:0 0 0 3px #262d40;pointer-events:none}
+.wpad.done{background:radial-gradient(circle,rgba(255,200,100,.35),rgba(255,140,60,.08) 62%,transparent 64%),#2a1d10;box-shadow:0 0 0 3px rgba(255,210,122,.6),0 0 40px rgba(255,170,70,.35)}
+.wpad.cur{background:radial-gradient(circle,color-mix(in srgb,var(--uc) 55%,transparent),transparent 66%);box-shadow:0 0 0 4px var(--uc),0 0 60px var(--uc)}
+.wpad.cur::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px solid var(--uc);animation:wring 1.8s ease-out infinite}
+@keyframes wring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.45);opacity:0}}
+.wb{position:absolute;padding:0;border:none;background:none;transform-origin:50% 100%;transform:rotateX(-90deg);transform-style:preserve-3d;cursor:pointer}
+.wb .g3{transition:translate .3s var(--spring)}
+@media (hover:hover){.wb:not(.lock):hover .g3{translate:0 -14px}}
+.wb.lock{cursor:default}
+.wcur .gf{filter:drop-shadow(0 0 22px var(--uc)) drop-shadow(0 0 6px #fff)}
+.wb.done .gf{filter:drop-shadow(0 0 10px rgba(255,190,90,.5))}
+.wbub{position:absolute;left:50%;bottom:calc(100% + 22px);transform:translateX(-50%);background:#fff;color:var(--uc);font:900 15px var(--body);letter-spacing:.08em;padding:8px 16px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 30px var(--uc);animation:wbob 1.6s ease-in-out infinite}
+.wbub::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+@keyframes wbob{50%{transform:translateX(-50%) translateY(-8px)}}
+.wbeam{position:absolute;left:50%;bottom:0;width:120px;height:420px;margin-left:-60px;background:linear-gradient(0deg,color-mix(in srgb,var(--uc) 45%,transparent),transparent);filter:blur(10px);pointer-events:none;transform:translateZ(-30px);opacity:.7}
+.wsign{position:absolute;width:260px;height:150px;transform-origin:50% 100%;transform:rotateX(-90deg);transform-style:preserve-3d;pointer-events:none}
+.wsp{position:absolute;left:0;right:0;top:0;height:108px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--uc) 90%,#fff),var(--uc));box-shadow:0 0 40px color-mix(in srgb,var(--uc) 60%,transparent),inset 0 -6px 0 rgba(0,0,0,.18);display:grid;align-content:center;padding:0 18px;color:#fff}
+.wsp small{font:900 12px var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.wsp b{font:900 22px/1.15 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wsp span{position:absolute;right:14px;top:12px;font:900 13px var(--body);opacity:.9}
+.wleg{position:absolute;left:40px;top:104px;width:8px;height:46px;background:#2a3142;border-radius:3px}.wleg.r{left:auto;right:40px}
+.wpet{position:absolute;width:90px;height:90px;padding:0;border:none;background:none;transform-origin:50% 100%;transform:rotateX(-90deg);cursor:pointer}
+.wpet svg{width:100%;height:100%;image-rendering:pixelated;animation:wpb 2.2s ease-in-out infinite}
+@keyframes wpb{50%{transform:translateY(-6px)}}
+.wpbub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#2b2f3a;font:800 12px var(--body);padding:5px 10px;border-radius:10px;white-space:nowrap}
+
+
+/* world readability + rail fit */
+@media (min-width:1100px){.rail{grid-template-columns:minmax(0,1fr)}.rail .top .in{justify-content:space-between;flex-wrap:nowrap;min-width:0}.rail .chips{gap:2px;min-width:0}.rail .chips>span.tap{padding:8px 9px}}
+.wb,.wsign,.wpet{transform:rotateZ(var(--wyaw,0deg)) rotateX(var(--wtilt,-40deg))!important}
+.wsign,.wpet{transform:rotateZ(var(--wyaw,0deg)) rotateX(var(--wface,-56deg))!important}
+.wb.lock .gf{filter:drop-shadow(0 0 1px rgba(255,255,255,.35))}
+.wsp b{font-size:24px}.wsp small{font-size:13px}
+.wsign.sm{width:190px}.wsign.sm .wsp{padding:0 14px}.wsign.sm .wsp b{font-size:19px}.wsign.sm .wleg{left:28px}.wsign.sm .wleg.r{left:auto;right:28px}
+body.world .dash .btn,body.world .dash button{color:#eef1f6}
+body.world .dash{background:rgba(16,20,33,.82);backdrop-filter:blur(12px)}
+
+/* ---------- 2D night city path ---------- */
+body.world #s-path{background:radial-gradient(120% 60% at 50% 0%,#141a33 0%,#07080d 70%) fixed}
+body.world #s-path::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 32% 8%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff7 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fffa 50%,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#fff6 50%,transparent),radial-gradient(1px 1px at 22% 42%,#fff6 50%,transparent),radial-gradient(1px 1px at 68% 48%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 44% 60%,#fff5 50%,transparent),radial-gradient(1px 1px at 8% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 86% 76%,#fff5 50%,transparent);animation:ltw 5s ease-in-out infinite}
+body.world .path{position:relative}
+body.world svg.road{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+body.world svg.road path{fill:none;stroke-linecap:round}
+body.world svg.road .rb{stroke:#1a2030;stroke-width:30}
+body.world svg.road .rc{stroke:rgba(255,255,255,.16);stroke-width:3;stroke-dasharray:12 14}
+body.world svg.road .rl{stroke:#4a3214;stroke-width:30;filter:drop-shadow(0 0 10px rgba(255,170,70,.35))}
+body.world svg.road .rlc{stroke:rgba(255,215,140,.85);stroke-width:3;stroke-dasharray:12 14;animation:rdash 1.4s linear infinite}
+@keyframes rdash{to{stroke-dashoffset:-26}}
+body.world .path>div{position:relative;z-index:1}
+body.world .node{background:radial-gradient(circle at 50% 40%,#232a3d,#161b29 70%);border-bottom-color:#0c0f17;box-shadow:0 0 0 3px #2b3347,0 10px 24px -10px #000;color:#8792ab}
+body.world .node .hzg{fill:currentColor;filter:none}
+body.world .node.done{background:radial-gradient(circle at 50% 40%,#3d2a12,#24180b 70%);border-bottom-color:#150d05;box-shadow:0 0 0 3px rgba(255,210,122,.7),0 0 26px rgba(255,170,70,.45);color:#ffd27a;text-shadow:0 0 14px rgba(255,190,90,.9)}
+body.world .node.done .hzg,body.world .node.done .ic{filter:drop-shadow(0 0 8px rgba(255,190,90,.9))}
+body.world .node.cur{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--nc) 70%,#fff 10%),color-mix(in srgb,var(--nc) 55%,#000));border-bottom-color:color-mix(in srgb,var(--nd) 70%,#000);box-shadow:0 0 0 3px var(--nc),0 0 40px var(--nc);color:#fff;text-shadow:0 0 16px #fff}
+body.world .node.cur .hzg,body.world .node.cur .ic{filter:drop-shadow(0 0 10px #fff)}
+body.world .node.lock .ic{color:#8792ab}
+body.world .node.done::after,body.world .node.done::before{display:none}
+body.world .bubble{background:#fff;border-color:#fff;box-shadow:0 0 24px var(--nc)}
+body.world .unit{position:relative;margin-bottom:60px;border-bottom:none;box-shadow:0 0 34px -4px color-mix(in srgb,currentColor 0%,rgba(0,0,0,0)),0 14px 40px -16px #000;background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)!important}
+body.world .unit::before{display:none}
+body.world .unit::after{content:"";position:absolute;left:18%;right:18%;top:100%;height:46px;background:linear-gradient(90deg,#2a3142 0 10px,transparent 10px calc(100% - 10px),#2a3142 calc(100% - 10px));pointer-events:none}
+body.world .ppet2 .pbub2{background:#fff;color:#2b2f3a}
+
+/* ---------- night city everywhere ---------- */
+.nysw,#nyCard,.lights{display:none!important}
+html{background:#06070c}
+body.world{background:radial-gradient(120% 60% at 50% 0%,#141a33 0%,#07080d 70%) fixed!important}
+body.world .screen{background:transparent}
+body.world::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 32% 8%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff7 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fffa 50%,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#fff6 50%,transparent),radial-gradient(1px 1px at 22% 42%,#fff6 50%,transparent),radial-gradient(1px 1px at 68% 48%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 44% 60%,#fff5 50%,transparent),radial-gradient(1px 1px at 8% 70%,#fff5 50%,transparent),radial-gradient(1px 1px at 86% 76%,#fff5 50%,transparent),radial-gradient(1px 1px at 52% 88%,#fff4 50%,transparent);animation:ltw 5s ease-in-out infinite}
+body.world #s-path::before{display:none}
+body.world .screen:not(.sess){position:relative;z-index:1}
+body.world .bnav{z-index:30}
+body.world .top{background:rgba(8,10,18,.78)!important;backdrop-filter:blur(12px);border-bottom:1px solid #1c2232!important}
+body.world .sess{background:linear-gradient(180deg,#0e1222,#07080d)!important}
+body.world .sfoot{background:#0b0e18;border-top-color:#1c2232}
+body.world .sfoot.good{background:#0f2a1f}body.world .sfoot.bad{background:#2d1416}
+body.world .opt,body.world .tile2,body.world .btn:not(.go):not(.red):not(.sky){background:#121726;border-color:#262d40}
+body.world .opt.sel{background:#16304a}
+body.world .card,body.world .mcard,body.world .pcd,body.world .bcard,body.world .rcard,body.world .dash{background:rgba(16,20,33,.82);border-color:#232a3c}
+body.world .rmodal .repbox{background:#111524;border-color:#232a3c}
+body.world .btn.go{box-shadow:0 0 24px -6px rgba(31,165,119,.7)}
+body.world .hzg{fill:currentColor}
+
+/* ---------- illustrated scene ---------- */
+.petstage.live{background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 78%)!important}
+.wx .scn{position:absolute;inset:0}
+.wx .lay{position:absolute;left:-3%;width:106%;height:100%;bottom:0;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.wx .l1{transform:translate(calc(var(--px,0)*-4px),calc(var(--py,0)*-2px))}
+.wx .l2{transform:translate(calc(var(--px,0)*-9px),calc(var(--py,0)*-3px))}
+.wx .l3{transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-4px))}
+.petstage .phouse,.petstage .plate,.petstage .gift{translate:calc(var(--px,0)*-14px) calc(var(--py,0)*-4px);transition:translate .5s cubic-bezier(.2,.8,.3,1),transform .2s}
+.petstage .pwalk{translate:calc(var(--px,0)*-14px) 0}
+.wx .cld{background:none!important;box-shadow:none!important;width:120px;height:48px;transform:scale(var(--cs,1));transform-origin:0 50%;opacity:.95}
+.wx .cld svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(20,30,60,.12))}
+.wx .cld.nt{opacity:.7}
+.wx .moon{left:26px;top:30px;width:34px;height:34px;box-shadow:9px -5px 0 0 #fbf3d3;filter:drop-shadow(0 0 6px rgba(255,244,200,.7))}
+.wx .mglow{left:-10px;top:-6px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,.28),rgba(255,246,210,0) 65%)}
+.wx .sun{background:radial-gradient(circle at 40% 38%,#fff6c4,#ffd84d 55%,#ffb92e)!important}
+.petstage.live::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(10,15,35,.28) 100%)}
+.pwalk::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:-1}
+.phouse{bottom:46px!important;width:132px!important}
+@media (prefers-reduced-motion:reduce){.wx .lay,.petstage .phouse,.petstage .plate,.petstage .gift{transition:none;transform:none;translate:none}}
+
+/* ---------- realistic egg / gift ---------- */
+.fxm{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:radial-gradient(circle at 50% 40%,rgba(40,30,70,.88),rgba(6,6,18,.96))}
+.fxm .htap{position:absolute;left:0;right:0;top:auto;bottom:-46px;width:auto;height:auto;transform:none;text-align:center;font:900 15px var(--body);color:rgba(255,255,255,.85)}
+.fxm.open .fxflash{animation:hfl2 .5s ease-out}@keyframes hfl2{0%{opacity:.55}100%{opacity:0}}
+.hegg.v2{width:230px;height:276px;margin:-150px 0 0 -115px;filter:drop-shadow(0 0 calc(var(--hl,0) * 9px) var(--rc))}
+.hegg.v2 .eggw{position:absolute;inset:0;transform-origin:50% 96%}
+.hegg.v2 .esv{width:100%;height:100%;display:block;overflow:visible;image-rendering:auto}
+.hegg.v2 .eline,.hegg.v2 .eglow{stroke-dasharray:1;stroke-dashoffset:1}
+.hegg.v2 .eglow{opacity:.35;transition:opacity .3s}
+.fxm.open .hegg.v2{animation:none!important}
+.fxbit{position:absolute;pointer-events:none;z-index:3;will-change:transform}
+.fxbit.shell{background:linear-gradient(135deg,#fffdf6,#ecd9b4 60%,#cdb185);clip-path:polygon(0 30%,45% 0,100% 20%,85% 100%,20% 85%)}
+.fxbit.spk{background:linear-gradient(135deg,#fff,#ffe58a);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.gbox2.v2{width:200px;height:200px;margin:-100px 0 0 -100px;top:52%}
+.gbox2.v2 .gsv{width:100%;height:100%;display:block;overflow:visible;image-rendering:auto}
+.gbox2.v2 .gbeam{position:absolute;left:50%;bottom:30%;width:110px;height:340px;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%;background:linear-gradient(0deg,color-mix(in srgb,var(--rc) 80%,#fff),transparent);filter:blur(8px);opacity:0;pointer-events:none;border-radius:50% 50% 10px 10px}
+.gbox2.v2 .gbow{transform-box:fill-box;transform-origin:50% 80%;animation:gbow 1.6s ease-in-out infinite}
+@keyframes gbow{50%{transform:scale(1.05,.95) rotate(-2deg)}}
+.gm.open .gbox2.v2{animation:none!important}
+.fxm.open .hpet{animation:hpetin2 .9s .15s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes hpetin2{0%{opacity:0;transform:scale(.2) translateY(60px)}55%{opacity:1;transform:scale(1.08,.92) translateY(-14px)}75%{transform:scale(.96,1.05) translateY(0)}100%{opacity:1;transform:none}}
+.rver{font:800 11px var(--body);color:var(--muted);opacity:.7;letter-spacing:.04em}.pver{text-align:center;font:800 11px var(--body);color:var(--muted);opacity:.7;margin:18px 0 6px}</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1030,12 +1390,12 @@ h2{font-size:20px;font-weight:900;margin:18px 0 10px}
 <!-- PATH -->
 <div class="screen" id="s-path">
   <div class="top" style="position:sticky"><div class="lvmenu" id="lvMenu" role="listbox" aria-label="HSK түвшин" hidden></div><div class="lights" aria-hidden="true"></div><div class="in">
-    <div class="brand"><span>汉</span><span class="bname nohz"><b>Ханз</b>эхлэл</span> <button type="button" class="lvsel" id="lvSel" aria-haspopup="listbox" aria-expanded="false"><b id="lvSelT">HSK 1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="probtn" id="proBtn">PRO</button></div>
+    <div class="brand"><span onclick="landOpen()" style="cursor:pointer">汉</span><span class="bname nohz"><b>Ханз</b></span> <button type="button" class="lvsel" id="lvSel" aria-haspopup="listbox" aria-expanded="false"><b id="lvSelT">HSK 1</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="probtn" id="proBtn">PRO</button></div>
     <div class="chips" aria-label="Статистик">
       <span class="f" title="Өдөр дараалан"><i data-ic="flame"></i><span id="tStreak">0</span></span>
       <span class="xp" title="XP оноо"><i data-ic="bolt"></i><span id="tXp">0</span></span>
       <span class="h" title="Зүрх"><i data-ic="heart"></i><span id="tHearts">5</span></span>
-      <button type="button" class="nysw" id="nySw" aria-label="Шинэ жилийн чимэглэл асаах/унтраах"></button>
+      <button type="button" class="nysw" id="nySw" hidden aria-label="Шинэ жилийн чимэглэл асаах/унтраах"></button>
     </div>
   </div></div>
   <div class="wrap">
@@ -1054,6 +1414,7 @@ h2{font-size:20px;font-weight:900;margin:18px 0 10px}
     <div class="dash" id="dash"></div>
     <div id="path"></div>
   </div>
+  <aside class="rail" id="rail" aria-label="Самбар"></aside>
   <button class="btn sky practice" id="pracBtn" type="button" title="Сурсан ханзаа давтах" hidden><i data-ic="dumbbell"></i>Давтах</button>
 </div>
 
@@ -1083,15 +1444,17 @@ h2{font-size:20px;font-weight:900;margin:18px 0 10px}
 <div class="screen" id="s-me" hidden>
   <div class="wrap" style="padding-bottom:110px">
     <div id="meBody" style="display:grid;gap:14px"></div>
+    <div class="pver" id="pVer"></div>
   </div>
 </div>
 
 <nav class="bnav" id="bnav" aria-label="Үндсэн цэс">
-  <button type="button" data-go="path"><i data-ic="home"></i><span>Хичээл</span></button>
-  <button type="button" data-go="prac"><i data-ic="dumbbell"></i><span>Давтах</span></button>
-  <button type="button" data-go="board"><i data-ic="podium"></i><span>Самбар</span></button>
-  <button type="button" data-go="me"><i data-ic="person"></i><span>Профайл</span></button>
-  <button type="button" data-go="pro"><i data-ic="crown"></i><span>Pro</span></button>
+  <div class="sbrand nohz" onclick="landOpen()" style="cursor:pointer"><span>汉</span><span><b>Ханз</b></span></div>
+  <button type="button" data-go="path"><span class="nic"><svg viewBox="0 0 64 64"><rect x="16" y="27" width="32" height="29" rx="4" fill="#FFC800"/><path d="M16 42 31 27h8L16 50z" fill="#FFDB4D"/><path d="M27 56V44a5 5 0 0 1 10 0v12z" fill="#A5602B"/><path d="M5 28c6 0 9-2 13-7l8-10h12l8 10c4 5 7 7 13 7v3H5z" fill="#FF4B4B"/><path d="M26 11h12l3 4H23z" fill="#FF7878"/><circle cx="32" cy="20" r="3.2" fill="#FFC800"/></svg></span><span>Хичээл</span></button>
+  <button type="button" data-go="prac"><span class="nic"><svg viewBox="0 0 64 64"><rect x="18" y="28" width="28" height="8" rx="3" fill="#AFAFAF"/><rect x="4" y="21" width="9" height="22" rx="4" fill="#1899D6"/><rect x="10" y="13" width="11" height="38" rx="5" fill="#1CB0F6"/><rect x="51" y="21" width="9" height="22" rx="4" fill="#1899D6"/><rect x="43" y="13" width="11" height="38" rx="5" fill="#1CB0F6"/><path d="M10 33 21 19v9L10 42z" fill="#6FCFFA"/><path d="M43 33 54 19v9L43 42z" fill="#6FCFFA"/></svg></span><span>Давтах</span></button>
+  <button type="button" data-go="board"><span class="nic"><svg viewBox="0 0 64 64"><path d="M18 13h-5a3 3 0 0 0-3 3v2c0 6 4 10 9 10" fill="none" stroke="#FFC800" stroke-width="5" stroke-linecap="round"/><path d="M46 13h5a3 3 0 0 1 3 3v2c0 6-4 10-9 10" fill="none" stroke="#FFC800" stroke-width="5" stroke-linecap="round"/><path d="M17 8h30v14c0 9-6.7 16-15 16s-15-7-15-16z" fill="#FFC800"/><path d="M17 24 33 8h9L18.6 31.4A16 16 0 0 1 17 24z" fill="#FFDB4D"/><rect x="28" y="37" width="8" height="9" fill="#E5A500"/><rect x="18" y="45" width="28" height="11" rx="3" fill="#A5602B"/><rect x="25" y="49" width="14" height="3" rx="1.5" fill="#FFC800"/></svg></span><span>Самбар</span></button>
+  <button type="button" data-go="me"><span class="nic"><svg viewBox="0 0 64 64"><circle cx="32" cy="12" r="6.5" fill="#6B4430"/><circle cx="32" cy="35" r="19" fill="#F5B78A"/><path d="M13 34c0-12 8.5-19 19-19s19 7 19 19c-5-1-10-4-13-9-4 5-14 8-25 9z" fill="#6B4430"/><rect x="23.5" y="35" width="3.5" height="5.5" rx="1.75" fill="#3C3C3C"/><rect x="37" y="35" width="3.5" height="5.5" rx="1.75" fill="#3C3C3C"/><path d="M26 44.5c3.5 3.5 8.5 3.5 12 0z" fill="#fff"/><circle cx="20.5" cy="43" r="2.8" fill="#FF8F8F" opacity=".6"/><circle cx="43.5" cy="43" r="2.8" fill="#FF8F8F" opacity=".6"/></svg></span><span>Профайл</span></button>
+  <button type="button" data-go="pro"><span class="nic"><svg viewBox="0 0 64 64"><path d="M8 20l13 11 11-17 11 17 13-11-5 27H13z" fill="#FFC800"/><path d="M13 47 10.6 34 32 14l5.6 8.7L19 47z" fill="#FFDB4D"/><rect x="12" y="46" width="40" height="10" rx="3" fill="#E5A500"/><circle cx="8" cy="19" r="4.5" fill="#FFC800"/><circle cx="32" cy="12" r="4.5" fill="#FFC800"/><circle cx="56" cy="19" r="4.5" fill="#FFC800"/><circle cx="32" cy="35" r="4.5" fill="#1CB0F6"/></svg></span><span>Pro</span></button>
 </nav>
 
 <!-- PRO -->
@@ -1189,7 +1552,7 @@ function saveLocal(){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}
 function save(){saveLocal();if(window.AUTH&&AUTH.user)cloudPush()}
 const REGEN=30*60*1000;
 function hearts(){const h=P.hearts;if(h.n<5){const RG=regenMs(),g=Math.floor((Date.now()-h.t)/RG);if(g>0){h.n=Math.min(5,h.n+g);h.t=h.n>=5?Date.now():h.t+g*RG}}else h.t=Date.now();return h.n}
-function loseHeart(){if(P.pro)return;if(petGuard())return;hearts();if(P.hearts.n>=5)P.hearts.t=Date.now();P.hearts.n=Math.max(0,P.hearts.n-1);save()}
+function loseHeart(){if(isPro())return;if(petGuard())return;hearts();if(P.hearts.n>=5)P.hearts.t=Date.now();P.hearts.n=Math.max(0,P.hearts.n-1);save()}
 function dailyXp(){return P.daily.d===today()?P.daily.xp:0}
 function addXp(n){{const sg=streakGuard();if(sg)setTimeout(()=>toast(sg,3600,ICEI),700)}P.xp+=n;P.xplog=P.xplog||{};P.xplog[today()]=(P.xplog[today()]||0)+n;if(P.daily.d!==today())P.daily={d:today(),xp:0};P.daily.xp+=n;
   const t=today();if(P.streak.last!==t){P.streak.n=P.streak.last===addDays(-1)?P.streak.n+1:1;P.streak.last=t}try{eggTick(n)}catch(e){}save();notifSoon()}
@@ -1256,7 +1619,7 @@ function renderHsk(){
     +(n?'<div class="muted" style="font-size:13px">Одоо уншиж чадах үг: '+readable(new Set(learned())).length+'</div>':'');
 }
 /* ---------- path screen ---------- */
-function show(id){['s-path','s-basics','s-sess','s-pro','s-me','s-board'].forEach(s=>$(s).hidden=s!==id);{const nv=$('bnav');if(nv){nv.hidden=!['s-path','s-pro','s-me','s-board'].includes(id);nv.querySelectorAll('button').forEach(b=>b.classList.toggle('on',('s-'+b.dataset.go)===id))}}if(typeof navPro==='function')navPro();if(typeof snow==='function')snow()}
+function show(id){['s-path','s-basics','s-sess','s-pro','s-me','s-board'].forEach(s=>$(s).hidden=s!==id);{const nv=$('bnav');if(nv){nv.hidden=!['s-path','s-pro','s-me','s-board'].includes(id);document.body.classList.toggle('nv',!nv.hidden);document.body.classList.add('world');if(typeof navPet==='function')navPet();nv.querySelectorAll('button').forEach(b=>b.classList.toggle('on',('s-'+b.dataset.go)===id))}}if(typeof navPro==='function')navPro();if(typeof snow==='function')snow()}
 function curNode(){const i=NODES.findIndex(n=>!P.done[n.id]);return i<0?NODES.length:i}
 
 /* ---- main pet on the learning path ---- */
@@ -1274,10 +1637,12 @@ function pathPet(p){const c=p.querySelector('.node.cur');if(!c)return;const w=c.
   el.onclick=e=>{if(petOK()){homeOpen();return}if(e.target.closest('.pbub2')||!petOK()){location.hash='me';return}const f=el.querySelector('.pfg');f.classList.remove('jmp');void f.offsetWidth;f.classList.add('jmp');petCry(P.pet.sp,true)}}
 function renderPath(){
   show('s-path');
-  $('tStreak').textContent=streakNow();$('tXp').textContent=P.xp;$('tHearts').textContent=P.pro?'∞':hearts();renderToday();
+  $('tStreak').textContent=streakNow();$('tXp').textContent=P.xp;$('tHearts').textContent=isPro()?'∞':hearts();renderToday();
   const dx=dailyXp();$('gTxt').innerHTML=Math.min(dx,20)+' / 20 XP'+(dx>=20?' <span style="color:var(--jade)">'+IC.check+'</span>':'');$('gBar').style.width=Math.min(100,dx/20*100)+'%';
-  renderHsk();renderDash();
-  const cur=curNode();const p=$('path');p.innerHTML='';
+  renderHsk();renderDash();railRender();
+  const cur=curNode();const p=$('path');p.innerHTML='';p.style.height='';p.classList.remove('wpath');
+  if(WORLD){if(!WS.stars){let st='';for(let i=0;i<70;i++)st+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*45).toFixed(1)+'%;--s:'+(Math.random()*2+1).toFixed(1)+'px;--d:'+(Math.random()*4).toFixed(1)+'s"></i>';WS.stars=st}
+    }
   const OFF=[0,44,70,44,0,-44,-70,-44];let k=0;
   LESSONS.forEach((l,ui)=>{
     const [c,cd]=COLORS[ui%COLORS.length];
@@ -1295,12 +1660,13 @@ function renderPath(){
       if(n.type==='review')b.innerHTML=IC.star;else b.textContent=n.chars[0];
       b.setAttribute('aria-label',(n.type==='review'?'Бүлгийн давтлага':'Хичээл: '+n.chars.join(' '))+(st==='lock'?' (түгжээтэй)':''));
       if(st==='cur'){b.insertAdjacentHTML('afterbegin','<span class="ring"></span><span class="bubble">ЭХЛЭХ</span>');}
-      b.onclick=()=>{if(st==='lock'){b.animate([{transform:b.style.transform+' translateX(-4px)'},{transform:b.style.transform+' translateX(4px)'},{transform:b.style.transform}],{duration:220});return}startNode(n)};
+      b.onclick=()=>{if(st==='lock'){b.animate([{transform:b.style.transform+' translateX(-4px)'},{transform:b.style.transform+' translateX(4px)'},{transform:b.style.transform}],{duration:220});return}wipeGo(b,()=>startNode(n))};
       const w=document.createElement('div');w.style.transform=b.style.transform;b.style.transform='';w.appendChild(b);path.appendChild(w);
     });
     p.appendChild(path);
   });
-  pathPet(p);signNudge();
+  pathPet(p);signNudge();pathReveal(p);if(WORLD)requestAnimationFrame(()=>pathRoads(p));
+  if(!renderPath.landed){renderPath.landed=1;setTimeout(maybeLand,30)}
   const c=p.querySelector('.node.cur');if(c&&!renderPath.scrolled){renderPath.scrolled=1;setTimeout(()=>c.scrollIntoView({block:'center'}),50)}
 }
 $('pracBtn').onclick=()=>startPractice();
@@ -1383,7 +1749,7 @@ function next(){SS.i++;renderEx()}
 
 
 /* ---------- New Year theme ---------- */
-function nyOn(){try{return localStorage.getItem('hanzi-ny')!=='off'}catch(e){return true}}
+function nyOn(){return false}
 const SNOWIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2 9.5 4.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>';
 function lightsSVG(){const n=16,c=['#ff5a4e','#ffd166','#4cc9f0','#7ae582','#f78cff'];let w='',b='';
   for(let i=0;i<n;i++){const x=(i+.5)/n*1000,y=6+Math.sin((i+.5)/n*Math.PI*8)*-4+5;b+='<g class="b" style="color:'+c[i%5]+'"><rect x="'+(x-2.5)+'" y="'+(y-3)+'" width="5" height="4" rx="1" fill="#2d3b33"/><ellipse cx="'+x+'" cy="'+(y+5)+'" rx="4.5" ry="6.5" fill="currentColor"/></g>'}
@@ -1407,9 +1773,9 @@ function nyApply(){document.body.classList.toggle('ny',nyOn());nyCard();if(typeo
 document.addEventListener('visibilitychange',snow);
 
 /* ---------- level dropdown ---------- */
-function pickLevel(id){const L=lvMeta(id);closeLvMenu();if(!L.ready)return;if(PRO_LEVELS.includes(L.id)&&!P.pro){location.hash='pro';return}if(L.id===CURLV)return;
+function pickLevel(id){const L=lvMeta(id);closeLvMenu();if(!L.ready)return;if(PRO_LEVELS.includes(L.id)&&!isPro()){location.hash='pro';return}if(L.id===CURLV)return;
   if(!LD[L.id])toast(L.name+' ачаалж байна…',4000);loadLevel(L.id).then(()=>{$('toast').classList.remove('on');setLevel(L.id);renderPath.scrolled=0;renderPath();scrollTo(0,0)}).catch(()=>toast('Ачаалж чадсангүй. Дахин оролдоно уу.'))}
-function renderLvMenu(){$('lvMenu').innerHTML=LEVELS.map(l=>{const lock=PRO_LEVELS.includes(l.id)&&!P.pro,got=LD[l.id]?lvLearned(l.id):0,pct=Math.round(got/l.n*100);
+function renderLvMenu(){$('lvMenu').innerHTML=LEVELS.map(l=>{const lock=PRO_LEVELS.includes(l.id)&&!isPro(),got=LD[l.id]?lvLearned(l.id):0,pct=Math.round(got/l.n*100);
   return '<button type="button" role="option" aria-selected="'+(l.id===CURLV)+'" class="'+(l.id===CURLV?'on ':'')+(l.ready?'':'soon')+'" data-lv="'+l.id+'"><span class="n">'+l.name+'</span>'+(lock?'<span><span class="pro">PRO</span></span>':'<span class="pb"><i style="width:'+pct+'%"></i></span>')+'<span class="c">'+(LD[l.id]?got+' / '+l.n:l.n+' ханз')+'</span></button>'}).join('');
   $('lvMenu').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();pickLevel(b.dataset.lv)})}
 function closeLvMenu(){$('lvMenu').hidden=true;$('lvSel').setAttribute('aria-expanded','false')}
@@ -1615,14 +1981,118 @@ function alertBox(h,s){show('s-sess');$('sBar').style.width='0';$('sBody').inner
 /* ================= V2: learning core ================= */
 const COMP={"二":"一一","三":"一二","四":"囗儿","六":"亠八","零":"雨令|雨|令","岁":"山夕","块":"土夬|土|夬","本":"木一","我":"扌戈","你":"亻尔","他":"亻也","她":"女也","们":"亻门|亻|门","谁":"讠隹|讠|隹","的":"白勺","爸":"父巴|父|巴","妈":"女马|女|马","子":"了一","家":"宀豕|宀|豕","姐":"女且|女|且","朋":"月月","大":"一人","多":"夕夕","高":"亠口冋","很":"彳艮|彳|艮","好":"女子","日":"口一","月":"冂二","天":"一大","明":"日月","昨":"日乍|日|乍","星":"日生|日|生","期":"其月|月|其","时":"日寸","候":"亻矦|亻|矦","分":"八刀","钟":"钅中|钅|中","点":"占灬|灬|占","上":"⺊一","下":"一卜","现":"王见","前":"丷一刖","里":"田土","东":"七小","西":"兀囗","来":"未丷","去":"土厶","回":"囗口","出":"屮凵","开":"一廾","坐":"从土","住":"亻主","起":"走己|走|己","看":"手目","见":"冂儿","听":"口斤","说":"讠兑|讠|兑","话":"讠舌","读":"讠卖","写":"冖与","叫":"口丩|口|丩","请":"讠青|讠|青","吃":"口乞|口|乞","喝":"口曷|口|曷","茶":"艹人木","菜":"艹采|艹|采","米":"丷木","饭":"饣反|饣|反","果":"田木","苹":"艹平|艹|平","做":"亻故","打":"扌丁|扌|丁","想":"相心|心|相","爱":"爫冖友","喜":"壴口","欢":"又欠","睡":"目垂|目|垂","觉":"⺍冖见|见|⺍","学":"⺍冖子","校":"木交|木|交","老":"耂匕","师":"刂帀","同":"凡口","字":"宀子","名":"夕口","汉":"氵又","语":"讠吾|讠|吾","国":"囗玉","认":"讠人|讠|人","识":"讠只|讠|只","生":"一土","先":"土儿","医":"匸矢|矢|匸","院":"阝完|阝|完","服":"月卩又","桌":"卓木","椅":"木奇|木|奇","杯":"木不|木|不","脑":"⺼亠凶","视":"礻见|见|礻","影":"景彡|彡|景","车":"七十","火":"丷人","机":"木几","租":"禾且","商":"亠丷冏|冏|章","钱":"钅戋|钅|戋","狗":"犭句|犭|句","猫":"犭苗|犭|苗","热":"执灬|灬|执","冷":"冫令|冫|令","漂":"氵票|氵|票","亮":"亠口冖几","样":"木羊|木|羊","吗":"口马|口|马","呢":"口尼|口|尼","什":"亻十","怎":"乍心|心|乍","哪":"口那|口|那","这":"辶文","些":"此二|二|此","是":"日疋","没":"氵殳|氵|殳","在":"才土|土|才","和":"禾口|口|禾","都":"者阝|阝|者","会":"人云","能":"厶⺼匕匕","谢":"讠射|讠|射","再":"一冉","对":"又寸","客":"宀各","喂":"口畏|口|畏","关":"丷天","工":"一丄","作":"亻乍","兴":"⺍一八","您":"你心","哥":"可可","弟":"丷弓","妹":"女未|女|未","孩":"子亥|子|亥","男":"田力","它":"宀匕","百":"一白|一|白","两":"一冂从","半":"丷牛","元":"二儿","第":"⺮弟","号":"口丂|口|丂","班":"王刂王","课":"讠果|讠|果","题":"是页|页|是","问":"门口|口|门","文":"亠乂","新":"亲斤","条":"夂木","房":"户方|户|方","间":"门日","床":"广木","口":"冂一","鸡":"又鸟","蛋":"疋虫|虫|延","奶":"女乃|女|乃","包":"勹巳","件":"亻牛","边":"辶力|辶|臱","外":"夕卜","市":"亠巾","超":"走召|走|召","公":"八厶","给":"纟合|纟|合","卖":"十买|买|买","穿":"穴牙|牙|穴","唱":"口昌|口|昌","歌":"哥欠|欠|哥","玩":"王元|王|元","找":"扌戈","要":"覀女","到":"至刂|至|刂","知":"矢口|口|矢","道":"辶首|辶|首","休":"亻木","息":"自心","贵":"中一贝","便":"亻更","宜":"宀且","忙":"忄亡","真":"直几","正":"一止","常":"尚巾|巾|尚","早":"日十","晚":"日免","雪":"雨彐|雨|彐","病":"疒丙|疒|丙","吧":"口巴|口|巴","可":"丁口|丁|口","还":"辶不","得":"彳旦寸","只":"口八","事":"一口彐","体":"亻本","头":"⺀大","眼":"目艮|目|艮","睛":"目青|目|青","疼":"疒冬|疒|冬","药":"艹约|艹|约","累":"田糸","舒":"舍予|舍|予","运":"辶云|辶|云","动":"云力","球":"王求|王|求","篮":"⺮监|⺮|监","踢":"足易|足|易","跑":"足包|足|包","跳":"足兆|足|兆","游":"氵斿","泳":"氵永|氵|永","舞":"無舛","颜":"彦页|页|彦","色":"⺈巴","红":"纟工|纟|工","绿":"纟录|纟|录","花":"艹化","鱼":"⺈田一","晴":"日青|日|青","阴":"阝月","爷":"父卩|父|耶","夫":"一大","丈":"一又","妻":"十彐女","姓":"女生|女|生","位":"亻立","店":"广占|广|占","馆":"饣官","站":"立占|立|占","楼":"木娄|木|娄","路":"足各|足|各","场":"土勿|土|昜","室":"宀至|宀|至","地":"土也|土|也","旁":"立方|立|方","近":"辶斤|辶|斤","远":"辶元|辶|元","离":"亠凶禸","往":"彳王|彳|王","进":"辶井|辶|井","过":"辶寸|辶|咼","从":"人人","跟":"足艮|足|艮","铁":"钅失|钅|失","旅":"方氏","票":"覀示","网":"冂乂乂","送":"辶关","拿":"合手|手|合","走":"土止","教":"孝攵|攵|孝","考":"耂丂|耂|丂","试":"讠式|讠|式","词":"讠司|讠|司","笔":"⺮毛","绍":"纟召|纟|召","记":"讠己","懂":"忄董|忄|董","笑":"⺮夭","希":"乂布","望":"亡月王","情":"忄青|忄|青","意":"音心|心|音","思":"田心","忘":"亡心|心|亡","快":"忄夬","慢":"忄曼|忄|曼","帮":"邦巾","洗":"氵先|氵|先","让":"讠上|讠|上","告":"牛口","诉":"讠斥","等":"⺮寺","留":"卯田","准":"冫隹|冫|隹","备":"夂田","交":"六乂","完":"宀元|宀|元","周":"冂土口","次":"冫欠","最":"日取","经":"纟工|纟|工","始":"女台|女|台","就":"京尤|尤|京","着":"羊目","因":"囗大","所":"户斤","但":"亻旦","虽":"口虫","然":"肰灬|灬|肰","比":"匕匕","别":"另刂","坏":"土不|土|不","错":"钅昔","啊":"口阿|口|阿","肉":"冂仌","酒":"氵酉","咖":"口加|口|加","啡":"口非|口|非","裤":"衤库|衤|库","画":"一凵田","表":"毛衣","把":"扌巴|扌|巴","被":"衤皮|衤|皮","该":"讠亥|讠|亥","更":"一曰乂","像":"亻象|亻|象","当":"⺌彐","带":"卅冖巾","种":"禾中|禾|中","成":"丁戈","行":"彳亍","放":"方攵|攵|方","或":"戈口一","张":"弓长|弓|长","总":"丷口心","受":"爫冖又","如":"女口","全":"入玉","信":"亻言","接":"扌妾|扌|妾","刚":"冈刂|刂|冈","干":"一十","求":"一氺","者":"耂日","变":"亦又","加":"力口","处":"夂卜","其":"甘一八","难":"又隹","讲":"讠井|讠|井","活":"氵舌|氵|舌","拍":"扌白|扌|白","越":"走戉|走|戉","定":"宀疋","选":"辶先|辶|先","句":"勹口","重":"千里","换":"扌奂|扌|奂","脸":"⺼佥|⺼|佥","区":"匸乂","双":"又又","卡":"上卜","办":"力八|力|八","特":"牛寺|牛|寺","算":"⺮具","辆":"车两","法":"氵去","挺":"扌廷|扌|廷","收":"丩攵|攵|丩","数":"娄攵|攵|娄","城":"土成|土|成","哭":"口口犬","怕":"忄白|忄|白","提":"扌是|扌|是","感":"咸心","满":"氵艹两|氵|㒼","报":"扌卩又","差":"羊工","短":"矢豆|矢|豆","应":"广⺍一","据":"扌居|扌|居","查":"木旦","清":"氵青|氵|青","脚":"⺼却|⺼|却","假":"亻叚","嘴":"口觜|口|觜","海":"氵每|氵|每","风":"几乂","照":"昭灬|灬|昭","根":"木艮|木|艮","赛":"宀贝|贝|宀","层":"尸云","腿":"⺼退","共":"廾一八","图":"囗冬","街":"行圭|行|圭","鞋":"革圭|革|圭","毛":"乇一","怪":"忄圣","空":"穴工|穴|工","船":"舟几口","养":"羊儿|儿|羊","遍":"辶扁|辶|扁","盘":"舟皿|皿|般","瓶":"并瓦|瓦|并","极":"木及|木|及","直":"十目一","级":"纟及|纟|及","饿":"饣我","调":"讠周|讠|周","树":"木对|木|对","烧":"火尧|火|尧","借":"亻昔|亻|昔","安":"宀女","封":"圭寸","季":"禾子","演":"氵寅|氵|寅","蓝":"艹监|艹|监","纸":"纟氏|纟|氏","需":"雨而","急":"刍心|心|刍","合":"亼口","丢":"王厶","平":"干丷","南":"十冂丷干","愿":"原心|心|原","理":"王里|王|里","板":"木反|木|反","戏":"又戈","黄":"由八","轻":"车又工|车|工","初":"衤刀","员":"口贝","香":"禾日","解":"角刀牛","屋":"尸至","灯":"火丁|火|丁","爬":"爪巴|爪|巴","化":"亻匕","冰":"冫水","糖":"米唐|米|唐","结":"纟吉|纟|吉","且":"月一","注":"氵主|氵|主","骑":"马奇|马|奇","响":"口向|口|向","河":"氵可|氵|可","搬":"扌般|扌|般","练":"纟柬|纟|柬","聊":"耳卯|耳|卯","箱":"⺮相|⺮|相","角":"⺈用","冒":"日目|目|冃","胖":"⺼半|⺼|半","除":"阝余","礼":"礻|礻|乚","闻":"门耳|耳|门","草":"艹早|艹|早","甜":"舌甘","银":"钅艮|钅|艮","瘦":"疒叟|疒|叟","害":"宀丰口","料":"米斗","环":"王不|王|不","答":"⺮合","熊":"能灬","码":"石马|石|马","遇":"辶禺|辶|禺","较":"车交|车|交","碗":"石宛|石|宛","护":"扌户","界":"田介|田|介","刷":"尸巾刂","静":"青争|青|争","咱":"口自|口|自","尝":"尚云|云|尚","持":"扌寺|扌|寺","末":"木一","刻":"亥刂|刂|亥","夏":"一自夂","刮":"舌刂|刂|舌","矮":"矢委|矢|委","迟":"辶尺|辶|尺","凉":"冫京|冫|京","附":"阝付|阝|付","须":"彡页","扫":"扌彐","脏":"⺼庄|⺼|庄","饱":"饣包|饣|包","园":"囗元|囗|元","朵":"几木","净":"冫争|冫|争","冬":"夂⺀","顾":"厄页|页|厄","担":"扌旦|扌|旦","秋":"禾火","矿":"石广|石|广","故":"古攵|攵|古","鲜":"鱼羊|鱼|羊","束":"木口","泉":"白水","铅":"钅几口|钅|几","迎":"辶卬|辶|卬","斤":"厂下","惯":"忄贯|忄|贯","渴":"氵曷|氵|曷","议":"讠义|讠|义","炼":"火柬|火|柬","姨":"女夷|女|夷","阿":"阝可|阝|可","典":"曲八","康":"广隶","婚":"女昏|女|昏","般":"舟殳","筷":"⺮快|⺮|快","激":"氵敫|氵|敫","锻":"钅段|钅|段","李":"木子|木|子","绩":"纟责","历":"厂力|厤|力","坚":"又土","宾":"宀兵","检":"木佥|木|佥","简":"⺮间|⺮|间","健":"亻建","参":"厶大彡","复":"亻日夂","蕉":"艹焦|艹|焦","邻":"令阝|阝|令","概":"木既|木|既","饺":"饣交|饣|交","凌":"冫夌|冫|夌","衬":"衤寸|衤|寸","糕":"米羔|米|羔","目":"口二","楚":"林疋","努":"奴力|力|奴","境":"土竟|土|竟","聪":"耳总|耳|总","居":"户古|户|古","啤":"口卑|口|卑","决":"冫夬","奇":"大可","邮":"由阝|阝|由","汽":"氵气","叔":"上小又","羽":"习习","育":"亠厶⺼","趣":"走取|走|取","梯":"木弟|木|弟","裙":"衤君|衤|君","澡":"氵喿|氵|喿","容":"宀谷","言":"亠二口","展":"尸衣","突":"穴犬","阳":"阝日","沙":"氵少|氵|少","衫":"衤彡|衤|彡","终":"纟冬|纟|冬","务":"夂力","易":"日勿","物":"牛勿|牛|勿","音":"立日","实":"宀头","助":"且力|力|且","史":"口乂","饮":"饣欠|饣|欠","适":"辶舌|辶|舌","相":"木目","将":"丬夕寸","并":"丷开","死":"歹匕","却":"去卩|卩|去","内":"冂人","美":"羊大","无":"一尢","此":"止匕|匕|止","使":"亻吏","连":"辶车","队":"阝人","部":"咅阝|阝|咅","拉":"扌立|扌|立","转":"车专|车|专","强":"弓虽|弓|虫","另":"口力","管":"⺮官|⺮|官","掉":"扌卓|扌|卓","组":"纟且|纟|且","份":"亻分","指":"扌旨","首":"丷自","按":"扌安|扌|安","线":"纟戋|纟|戋","台":"厶口","伤":"亻力","套":"大镸","克":"十兄","装":"壮衣|衣|壮","座":"广坐","停":"亻亭|亻|亭","性":"忄生|忄|生","倒":"亻到|亻|到","约":"纟勺","光":"⺌兀","金":"人王丷","项":"工页|页|工","底":"广氐|广|氐","谈":"讠炎|讠|炎","敢":"耳攵","梦":"林夕","随":"阝迶","支":"十又","度":"广廿又","至":"一厶土","低":"亻氐","弄":"玉廾","赢":"吂⺼贝","则":"贝刂","深":"氵罙","各":"夂口","秒":"禾少|禾|少","亲":"立一小","仍":"亻乃|乃|亻","改":"己攵","省":"少目|目|少","夜":"亠亻夕","仅":"亻又","陪":"阝咅|阝|咅","挂":"扌圭|扌|圭","通":"辶甬|辶|甬","够":"句多|多|句","原":"厂泉|厂|泉","排":"扌非|扌|非","祝":"礻兄","取":"耳又","待":"彳寺","棒":"木奉|木|奉","尽":"尺⺀","抱":"扌包","利":"禾刂","痛":"疒甬|疒|甬","破":"石皮|石|皮","推":"扌隹|扌|隹","反":"厂又","油":"氵由|氵|由","整":"敕正|敕|正","值":"亻直|亻|直","流":"氵㐬|氵|㐬","翻":"番羽|羽|番","嗯":"口恩|口|恩","倍":"亻咅","醒":"酉星|酉|星","输":"车俞|车|俞","牌":"片卑|片|卑","俩":"亻两","落":"艹洛|艹|洛","帅":"刂巾","式":"弋工","命":"令口","招":"扌召","科":"禾斗","保":"亻呆|亻|呆","紧":"又糸","证":"讠正","顿":"屯页|页|屯","背":"北⺼|⺼|北","货":"化贝|贝|化","幅":"巾畐","压":"厂土","格":"木各|木|各","建":"廴聿|廴|聿","篇":"⺮扁","断":"米斤","切":"七刀|刀|七","修":"攸彡|彡|攸","戴":"十異戈","付":"亻寸","困":"囗木","吹":"口欠|口|欠","躺":"身尚|身|尚","任":"亻壬|亻|壬","擦":"扌察|扌|察","费":"弗贝|贝|弗","许":"讠午|讠|午","喊":"口咸|口|咸","烦":"火页|火|页","剧":"居刂|刂|居","烟":"火因|火|因","赶":"走干|走|干","存":"才子|子|才","桥":"木乔|木|乔","迷":"辶米|辶|米","娘":"女良|女|良","量":"旦里|里|旦","闹":"门市","赚":"贝兼|贝|兼","猜":"犭青|犭|青","奖":"丬夕大|大|丬","列":"歹刂","汤":"氵昜|氵|昜","签":"⺮佥|⺮|佥","价":"亻介","供":"亻共","脱":"⺼兑|⺼|兑","举":"兴扌|扌|舉","苦":"艹古|艹|古","吸":"口及|口|及","批":"扌比|扌|比","土":"十一","负":"⺈贝","扔":"扌乃|扌|乃","村":"木寸|木|寸","缺":"缶夬|缶|夬","剩":"乘刂|刂|乘","弹":"弓单|弓|单","绝":"纟色|纟|色","稍":"禾肖","获":"艹犾","松":"木公|木|公","青":"龶月","顺":"川页|页|川","登":"癶豆|癶|豆","辣":"辛束|辛|束","围":"囗韦|囗|韦","寄":"宀奇|宀|奇","福":"礻畐|礻|畐","餐":"歺又食","族":"方矢","惊":"忄京|忄|京","降":"阝夅|阝|夅","袋":"代衣|衣|代","品":"口口口","计":"讠十|讠|十","精":"米青|米|青","盒":"合皿|皿|合","散":"⺼攵","产":"亠丷厂","乘":"禾北","争":"⺈彐","针":"钅十","订":"讠丁|讠|丁","划":"戈刂","富":"宀畐|宀|畐","熟":"孰灬|灬|孰","厅":"厂丁|广|丁","肯":"止⺼","趟":"走尚|走|尚","聚":"取乑","竟":"音儿","烤":"火考|火|考","章":"音十","虎":"虍几","云":"二厶","酸":"酉夋","险":"阝佥|阝|佥","折":"扌斤","判":"半刂|刂|半","汁":"氵十|氵|十","抬":"扌台|扌|台","堂":"尚土|土|尚","密":"宓山","桶":"木甬|木|甬","播":"扌番","社":"礻土","盐":"圤皿","减":"冫咸|冫|咸","细":"纟田|纟|田","标":"木示|木|票","厚":"厂日子","堵":"土者|土|者","笨":"⺮本|⺮|本","暖":"日爰|日|爰","饼":"饣并|饣|并","免":"⺈口儿","敲":"高攴|攴|高","伙":"亻火|亻|火","填":"土真|土|真","染":"氿木","棵":"木果|木|果","粗":"米且|米|且","败":"贝攵|攵|贝","浪":"氵良|氵|良","汗":"氵干|氵|干","购":"贝勾|贝|勾","讨":"讠寸","巧":"工丂|工|丂","增":"土曾|土|曾","逛":"辶狂|辶|狂","江":"氵工|氵|工","误":"讠吴|讠|吴","距":"足巨|足|巨","麻":"广林","优":"亻尤|亻|尤","功":"工力","琴":"玨今","耐":"而寸","消":"氵肖|氵|肖","键":"钅建|钅|建","景":"日京","鼓":"壴支|壴|支","钢":"钅冈|钅|冈","洋":"氵羊|氵|羊","严":"亚厂","继":"纟米|纟|米","扬":"扌昜|扌|昜","杂":"九木","懒":"忄赖|忄|赖","积":"禾只|禾|只","邀":"辶敫|辶|敫","评":"讠平|讠|平","账":"贝长|贝|长","傲":"亻敖|亻|敖","递":"辶弟|辶|弟","续":"纟卖|纟|卖","咸":"戊一口","咳":"口亥|口|亥","漫":"氵曼|氵|曼","拾":"扌合","验":"马佥|马|佥","泼":"氵发","暂":"斩日|日|斩","聘":"耳甹|耳|甹","序":"广予|广|予","脾":"⺼卑|⺼|卑","达":"辶大|辶|大","膏":"高⺼|⺼|高","案":"安木|木|安","胳":"⺼各|⺼|各","籍":"⺮耤|⺮|耤","纪":"纟己|纟|己","技":"扌支|扌|支","际":"阝示|阝|示","导":"巳寸","济":"氵齐|氵|齐","估":"亻古|亻|古","姑":"女古","鼻":"自畀|自|畀","毕":"比十|十|比","观":"又见","肚":"⺼土|⺼|土","博":"十尃|十|尃","规":"夫见|见|夫","膊":"⺼尃|⺼|尃","郊":"交阝|阝|交","骄":"马乔","尔":"⺈小","材":"木才|木|才","航":"舟亢|舟|亢","彩":"采彡|彡|采","何":"亻可","操":"扌喿|扌|喿","贺":"加贝","禁":"林示|示|林","厕":"厂则|厂|则","奋":"大田","京":"亠口小","察":"宀祭|宀|祭","呼":"口乎|口|乎","否":"不口|不|口","忽":"勿心|心|勿","肤":"⺼夫|⺼|夫","晨":"日辰|日|辰","符":"⺮付|⺮|付","警":"敬言|言|敬","诚":"讠成|讠|成","竞":"立兄","程":"禾呈|禾|呈","父":"八乂","怀":"忄不|忄|不","镜":"钅竟|钅|竟","厨":"厂豆寸|厂|豆","悔":"忄每|忄|每","究":"穴九|穴|九","础":"石出|石|出","窗":"穴囱|穴|囱","傅":"亻尃","拒":"扌巨|扌|巨","具":"目一八","圾":"土及|土|及","基":"其土|土|其","民":"巳戈","庆":"广大","嗽":"口欶|口|欶","默":"黑犬","速":"辶束|辶|束","塑":"朔土|土|朔","恐":"巩心|心|巩","慕":"莫⺗|⺗|莫","确":"石角|石|角","况":"冫兄","恼":"忄亠凶","孙":"子小","扰":"扌尤|扌|尤","垃":"土立|土|立","态":"太心|心|太","厉":"厂万","森":"木木木","丽":"一冂冂","偶":"亻禺|亻|禺","萄":"艹匋|艹|匋","励":"厉力|力|厉","例":"亻列|亻|列","摄":"扌聂|扌|聂","联":"耳关|耳|关","甚":"甘匹","庭":"广廷","谅":"讠京|讠|京","童":"立里","林":"木木","频":"步页","龄":"齿令|齿|令","食":"人良","示":"二小","论":"讠仑","袜":"衤末|衤|末","柿":"木市|木|市","危":"厃㔾","律":"彳聿","葡":"艹匍|艹|匍","释":"釆|釆|睪","微":"彳山兀攵","虑":"虍心","普":"並日","匙":"是匕|匕|是","戚":"戊尗","味":"口未|口|未","馒":"饣曼|饣|曼","弃":"亠厶廾","授":"扌受|扌|受","温":"氵昷|氵|昷","售":"隹口","污":"氵亏|氵|亏","帽":"巾冒|巾|冒","歉":"兼欠|欠|兼","貌":"豸皃","暑":"日者|日|者","悉":"釆心|心|釆","惜":"忄昔","硕":"石页","研":"石开|石|开","愉":"忄俞|忄|俞","职":"耳只|耳|只","羡":"羊次","厌":"厂犬|厂|犬","预":"予页|页|予","植":"木直|木|直","详":"讠羊|讠|羊","址":"土止|土|止","阅":"门兑","象":"⺈口豕","钥":"钅月|钅|月","允":"厶儿","志":"士心","效":"交攵|攵|交","叶":"口十","质":"厂十贝|贝|十","辛":"立十","仔":"亻子","众":"人人人","疑":"匕矢疋","洲":"氵州","幸":"土丷干","艺":"艹乙|艹|乙","忆":"忄乙|忄|乙","责":"龶贝","著":"艹者|艹|者","兄":"口儿","谊":"讠宜","羞":"羊丑","秀":"禾乃","资":"次贝|贝|次","勇":"甬力|力|甬","尊":"酋寸","幽":"山幺幺","亚":"一业","哦":"口我|口|我","搞":"扌高|扌|高","呀":"口牙|口|牙","曾":"丷日","靠":"告非|非|告","哈":"口合|口|合","局":"尺口","派":"氵氏","未":"一木","神":"礻申|礻|申","抓":"扌爪","某":"甘木","投":"扌殳|扌|殳","类":"米大","称":"禾尔","群":"君羊|羊|君","集":"隹木","抢":"扌仓|扌|仓","傻":"亻囟八夂","权":"木又|木|雚","救":"求攵|攵|求","追":"辶㠯|辶|㠯","传":"亻专|亻|专","冲":"冫中|冫|中","朝":"龺月|月|龺","副":"畐刂|刂|畐","型":"刑土|土|刑","架":"加木|木|加","颗":"果页|果|页","疯":"疒风|疒|风","代":"亻弋","藏":"艹臧|艹|臧","版":"片反|片|反","唯":"口隹","配":"酉己|酉|己","占":"⺊口","猪":"犭者|犭|者","团":"囗才","抽":"扌由|扌|由","胜":"⺼生|⺼|生","墙":"土啬|土|啬","退":"辶艮|辶|艮","替":"夫夫日","宝":"宀玉","骗":"马扁|马|扁","贴":"贝占|贝|占","防":"阝方|阝|方","灵":"彐火|火|彐","领":"令页|页|令","滚":"氵衮|氵|衮","撞":"扌童|扌|童","卷":"龹㔾","哎":"口艾|口|艾","治":"氵台","狂":"犭王|犭|王","欠":"⺈人","拖":"扌亻也","盖":"羊皿","炒":"火少|火|少","录":"彐氺","洞":"氵同|氵|同","制":"巾刂|刂|巾","凭":"任几","挑":"扌兆|扌|兆","碎":"石卒|石|卒","躲":"身朵|身|朵","醉":"酉卒|酉|卒","念":"今心","扣":"扌口|扌|口","拼":"扌并|扌|并","湖":"氵胡|氵|胡","硬":"石更|石|更","闭":"门才","唉":"口矣|口|矣","设":"讠殳|讠|殳","拨":"扌发","古":"十口","咬":"口交|口|交","刺":"朿刂|刂|朿","肥":"⺼巴|⺼|巴","湿":"氵显|氵|显","暗":"日音|日|音","诗":"讠寺|讠|寺","锁":"钅⺌贝|钅|⺌","造":"辶告|辶|告","素":"龶糸","立":"亠丷一","骂":"口口马|口|马","守":"宀寸","滑":"氵骨|氵|骨","忍":"刃心","摸":"扌莫|扌|莫","库":"广车","吵":"口少|口|少","形":"开彡","率":"亠幺十","碰":"石並|石|並","煮":"者灬|灬|者","补":"衤卜|衤|卜","插":"扌臿|扌|臿","圆":"囗员|囗|员","臭":"自犬","堆":"土隹|土|隹","弱":"弓冫弓冫","移":"禾多","测":"氵则|氵|则","剪":"前刀|刀|前","挤":"扌齐|扌|齐","炸":"火乍","胃":"田⺼","置":"罒直|罒|直","档":"木当|木|当","摇":"扌䍃|扌|䍃","软":"车欠|车|欠","挡":"扌当","届":"尸由","亿":"亻乙|亻|乙","含":"今口|口|今","创":"仓刂|刂|仓","致":"至攵|攵|至","摔":"扌率|扌|率","稳":"禾急|禾|㥯","绕":"纟尧|纟|尧","幕":"莫巾|巾|莫","腰":"⺼要|⺼|要","罚":"罒讠刂","拆":"扌斥|扌|斥","蛇":"虫它|虫|它","隔":"阝鬲|阝|鬲","宽":"宀苋|宀|苋","善":"羊丷一口","县":"且厶","伴":"亻半|亻|半","显":"日业|日|业","寻":"彐寸|彐|寸","税":"禾兑","独":"犭虫|犭|虫","搜":"扌叟|扌|叟","佛":"亻弗|亻|弗","晒":"日西|日|西","依":"亻衣|亻|衣","属":"尸禹|尸|禹","劝":"又力","扇":"户羽","匹":"匸儿","锅":"钅呙|钅|呙","丑":"刀二","冻":"冫东|冫|东","阵":"阝车","挥":"扌军","涨":"氵张|氵|张","吨":"口屯|口|屯","沉":"氵冗","捡":"扌佥|扌|佥","薄":"艹溥|艹|溥","漏":"氵屚","雾":"雨务|雨|务","伸":"亻申","穷":"穴力","驾":"加马|马|加","熬":"敖灬|灬|敖","握":"扌屋|扌|屋","扶":"扌夫|扌|夫","挣":"扌争","催":"亻崔|亻|崔","捐":"扌肙|扌|肙","敬":"苟攵","献":"南犬|犬|南","淡":"氵炎|氵|炎","采":"爫木","浓":"氵农|氵|农","沿":"氵几口","弯":"亦弓","浅":"氵戋|氵|戋","赔":"贝咅|贝|咅","摘":"扌啇","糟":"米曹|米|曹","押":"扌甲|扌|甲","闲":"门木","震":"雨辰|雨|辰","限":"阝艮|阝|艮","番":"米田","泪":"氵目","汇":"氵匚","训":"讠川|讠|川","胆":"⺼旦|⺼|旦","虚":"虍业","删":"册刂","织":"纟只|纟|只","席":"广廿巾","缩":"纟宿|纟|宿","盆":"分皿|皿|分","紫":"此糸|糸|此","避":"辶辟|辶|辟","辞":"舌辛","铃":"钅令|钅|令","征":"彳正|彳|正","洒":"氵西|氵|西","桃":"木兆|木|兆","沟":"氵勾|氵|勾","猴":"犭侯|犭|侯","损":"扌员|扌|员","扮":"扌分|扌|分","怨":"夗心|心|夗","充":"亠允","润":"氵闰|氵|闰","裹":"衣果|衣|果","缓":"纟爰|纟|爰","卧":"臣卜","享":"亠口子","斜":"余斗|斗|余","浇":"氵尧|氵|尧","梨":"利木|木|利","册":"冂冂一","俗":"亻谷|亻|谷","赏":"尚贝|贝|尚","宠":"宀龙|宀|龙","映":"日央|日|央","窄":"穴乍|穴|乍","赠":"贝曾|贝|曾","糊":"米胡|米|胡","裁":"十戈衣","筑":"⺮巩","仿":"亻方|亻|方","橙":"木登|木|登","销":"钅肖|钅|肖","扩":"扌广|广|扌","翅":"支羽|羽|支","访":"讠方|讠|方","惠":"心|心|叀","慧":"彗心|心|彗","纷":"纟分|纟|分","祸":"礻呙|礻|呙","肌":"⺼几|⺼|几","疾":"疒矢|疒|矢","膀":"⺼旁","府":"广付|广|付","辑":"车咠|车|咠","傍":"亻旁","触":"角虫|角|虫","腐":"广付肉|肉|付","妇":"女彐","迹":"辶亦|辶|亦","佳":"亻圭|亻|圭","暴":"日共水","嘉":"壴加|壴|加","贝":"冂人","彼":"彳皮|彳|皮","促":"亻足","措":"扌昔|扌|昔","恭":"共⺗|⺗|共","艰":"又艮|艮|堇","贡":"工贝|贝|工","玻":"王皮|王|皮","旦":"日一","构":"木勾|木|勾","荐":"艹存","渐":"氵斩|氵|斩","固":"囗古|囗|古","践":"足戋|足|戋","冠":"冖元寸","浆":"丬夕水|水|丬","蹈":"足舀|足|舀","瑰":"王鬼|王|鬼","敌":"舌攵|攵|啇","柜":"木巨|木|巨","阶":"阝介|阝|介","蝶":"虫枼|虫|枼","谨":"讠堇|讠|堇","豆":"一口丷一","憾":"忄感|忄|感","橘":"木矞|木|矞","倡":"亻昌","衡":"行角大","盾":"厂十目","胡":"古⺼|⺼|古","军":"冖车","彻":"彳切|切|彳","蝴":"虫胡|虫|胡","均":"土匀|土|匀","华":"化十|十|化","承":"了三","繁":"敏糸|糸|敏","控":"扌空|扌|空","返":"辶反","池":"氵也|氵|也","泛":"氵乏|氵|乏","范":"艹氾|艹|氾","齿":"止凵人","恢":"忄灰|忄|灰","款":"士示欠","模":"木莫|木|莫","索":"十冖糸","陌":"阝百","昆":"日比","漠":"氵莫|氵|莫","括":"扌舌|扌|舌","木":"十八","厦":"厂夏|厂|夏","郎":"良阝","奈":"大示","统":"纟充|纟|充","劳":"艹冖力","姥":"女老","途":"辶余|辶|余","擅":"扌亶|扌|亶","欧":"区欠","厘":"厂里|厂|里","培":"土咅|土|咅","舍":"人舌|人|舌","璃":"王离|王|离","威":"戌女","恋":"亦心|心|亦","违":"辶韦|辶|韦","慎":"忄真|忄|真","粮":"米良|米|良","维":"纟隹|纟|隹","疗":"疒了","伟":"亻韦|亻|韦","烈":"列灬|灬|列","尾":"尸毛","施":"方㐌","屏":"户并|户|并","婆":"波女|女|波","石":"厂口","慰":"尉心|心|尉","驶":"马史|马|史","企":"人止","似":"亻以","浏":"氵刘|氵|刘","器":"口口犬口口","势":"执力|力|执","饰":"饣巾|巾|饣","伍":"亻五","武":"一弋止","陆":"阝击|阝|击","殊":"歹朱|歹|朱","蔬":"艹疏|艹|疏","碌":"石录|石|录","悄":"忄肖|忄|肖","析":"木斤","逻":"辶罗|辶|罗","茄":"艹加|艹|加","络":"纟各|纟|各","勤":"堇力|力|堇","述":"辶术|辶|术","趋":"走刍|走|刍","私":"禾厶","玫":"王攵|王|攵","媒":"女某|女|某","厢":"厂相|厂|相","魅":"鬼未","秘":"禾必|禾|必","燃":"火然|火|然","橡":"木象|木|象","眠":"目民|目|民","宿":"宀佰","描":"扌苗|扌|苗","肖":"⺌⺼|⺼|⺌","敏":"每攵|攵|每","荣":"艹冖木","协":"十办|办|十","胁":"⺼办","赞":"兟贝|贝|兟","欣":"斤欠|欠|斤","义":"乂|⺷|乂","益":"水皿","智":"知日","营":"艹冖吕","绪":"纟者|纟|者","宣":"宀亘","拥":"扌用|扌|用","逐":"辶豕|辶|豕","询":"讠旬|讠|旬","悠":"攸心|心|攸","战":"占戈|戈|占","犹":"犭尤|犭|尤","迅":"辶卂","幼":"幺力","掌":"尚手|手|尚","召":"刀口|口|刀","状":"丬犬|犬|丬","鸭":"甲鸟|鸟|甲","娱":"女吴|女|吴","哲":"折口|口|折","珍":"王人彡|王|彡","域":"土或|土|或","诊":"讠㐱|讠|㐱","咨":"次口|口|次","喻":"口俞|口|俞","姿":"次女|女|次","寓":"宀禺|宀|禺","豫":"予象|象|予","综":"纟宗|纟|宗","阻":"阝且|阝|且","源":"氵原|氵|原","政":"正攵|攵|正","遵":"辶尊","遗":"辶贵","载":"哉车|车|哉","执":"扌丸","啦":"口拉|口|拉","杀":"乂木","嘛":"口麻|口|麻","哇":"口圭|口|圭","王":"一土","轮":"车仑|车|仑","逼":"辶畐|辶|畐","德":"彳十罒一心","枪":"木仓|木|仓","呆":"口木","雷":"雨田","圈":"囗卷|囗|卷","镇":"钅真|钅|真","顶":"丁页|页|丁","犯":"犭㔾|犭|㔾","恨":"忄艮|忄|艮","射":"身寸","股":"⺼殳|⺼|殳","剑":"佥刂|刂|佥","偷":"亻俞|亻|俞","岛":"鸟山","官":"宀㠯","混":"氵昆|氵|昆","摆":"扌罢|扌|罢","吓":"口下|口|下","编":"纟扁|纟|扁","爆":"火暴","毒":"龶母|龶|母","吐":"口土|口|土","罪":"罒非","滴":"氵啇|氵|啇","逃":"辶兆|辶|兆","透":"辶秀|辶|秀","酷":"酉告|酉|告","塞":"宀土","塔":"土荅|土|荅","搭":"扌荅|扌|荅","泡":"氵包|氵|包","胸":"⺼匈","探":"扌木","嫁":"女家|女|家","烂":"火兰|火|兰","端":"立耑|立|耑","狼":"犭良|犭|良","挖":"扌穵","兵":"丘八","侧":"亻则|亻|则","粉":"米分|米|分","托":"扌乇","艘":"舟叟|舟|叟","患":"串心|心|串","撒":"扌散","露":"雨路|雨|路","嘿":"口黑|口|黑","埋":"土里|土|里","野":"里予|里|予","闪":"门人","晕":"日军|日|军","瞧":"目焦|目|焦","踩":"足采|足|采","宫":"宀吕|宀|吕","田":"冂土","核":"木亥|木|亥","纯":"纟屯|纟|屯","撑":"扌掌|扌|掌","喷":"口贲|口|贲","肺":"⺼巿|⺼|巿","栋":"木东|木|东","砍":"石欠|石|欠","踏":"足沓|足|沓","夺":"大寸","恶":"亚心|心|亚","抛":"扌九力","港":"氵巷|氵|巷","粘":"米占|米|占","钻":"钅占|钅|占","夹":"夫丷","娶":"取女","拔":"扌犮|扌|犮","尚":"⺌冂口","狠":"犭艮|犭|艮","蹲":"足尊|足|尊","牵":"大冖牛","戒":"戈廾","趁":"走㐱|走|㐱","灭":"一火","兼":"丷彐禾禾","攻":"工攵|攵|工","铺":"钅甫|钅|甫","泥":"氵尼|氵|尼","跌":"足失","妙":"女少|女|少","肿":"⺼中|⺼|中","残":"歹戋|歹|戋","扑":"扌卜|扌|卜","肝":"⺼干|⺼|干","酱":"丬夕酉|酉|丬","浮":"氵孚|氵|孚","肩":"户⺼","烫":"汤火|火|汤","闯":"门马","割":"害刂|刂|害","吊":"口巾","粒":"米立|米|立","逗":"辶豆|辶|豆","飘":"票风|风|票","添":"氵忝|氵|忝","罐":"缶雚|缶|雚","铜":"钅同|钅|同","尖":"小大","箭":"⺮前|⺮|前","扭":"扌丑|扌|丑","蜜":"宓虫|虫|宓","焦":"隹灬","串":"口口","横":"木黄|木|黄","筹":"⺮寿|⺮|寿","掏":"扌匋|扌|匋","略":"田各|田|各","撤":"扌育攵","吞":"天口|口|天","歪":"不正","跪":"足危|足|危","棉":"木帛","潮":"氵朝|氵|朝","睁":"目争|目|争","氧":"气羊|气|羊","拦":"扌兰|扌|兰","赖":"剌贝|贝|剌","奔":"大卉","截":"十隹戈","愁":"秋心|心|秋","披":"扌皮","迈":"辶万","嫌":"女兼|女|兼","牢":"宀牛","肠":"⺼昜|⺼|昜","壮":"丬士|士|丬","审":"宀申|宀|申","捧":"扌奉","渡":"氵度|氵|度","砖":"石专|石|专","捉":"扌足|扌|足","筒":"⺮同|⺮|同","陷":"阝臽","抄":"扌少|扌|少","棍":"木昆|木|昆","盼":"目分|目|分","券":"龹刀|刀|龹","岸":"山厂干","歇":"曷欠|欠|曷","粥":"弓米弓","盛":"成皿|皿|成","拐":"扌另","栏":"木兰|木|兰","腔":"⺼空|⺼|空","臂":"辟⺼|⺼|辟","痒":"疒羊|疒|羊","耗":"耒毛|耒|毛","涌":"氵甬|氵|甬","淋":"氵林|氵|林","枝":"木支|木|支","钓":"钅勺","棋":"木其|木|其","碳":"石炭|石|炭","壶":"士冖业","垂":"士卄","醋":"酉昔","夸":"大亏|大|亏","坡":"土皮|土|皮","融":"鬲虫|鬲|虫","煤":"火某|火|某","淘":"氵匋|氵|匋","龟":"⺈电","捕":"扌甫|扌|甫","灾":"宀火","脆":"⺼危","株":"木朱|木|朱","竖":"刂又立","帆":"巾凡|巾|凡","拟":"扌以|扌|以","辈":"非车|车|非","仰":"亻卬","阔":"门活|门|活","淹":"氵奄|氵|奄","晾":"日京|日|京","瓷":"次瓦|瓦|次","筛":"⺮师|⺮|师","坛":"土云|土|云","旱":"日干","碍":"石㝵|石|㝵","储":"亻诸|亻|诸","氛":"气分|气|分","昂":"日卬|日|卬","愤":"忄贲|忄|贲","宏":"宀厷|宀|厷","峰":"山夆|山|夆","虹":"虫工|虫|工","蜂":"虫夆|虫|夆","洪":"氵共","拜":"手手","榜":"木旁","胞":"⺼包|⺼|包","辅":"车甫|车|甫","赋":"贝武","皇":"白王","悲":"非心|心|非","覆":"覀復|覀|復","绘":"纟会|纟|会","挫":"扌坐|扌|坐","尬":"尢介|尢|介","惑":"或心","尴":"尢监|尢|监","壁":"辟土|土|辟","贷":"代贝|贝|代","岗":"山冈|山|冈","饥":"饣几|饣|几","耽":"耳冘|耳|冘","吉":"士口","诞":"讠延|讠|延","稿":"禾高|禾|高","寂":"宀叔|宀|叔","脖":"⺼孛|⺼|孛","稻":"禾舀|禾|舀","稼":"禾家|禾|家","财":"贝才|贝|才","巩":"工凡|凡|工","抵":"扌氐|扌|氐","孤":"子瓜|子|瓜","帝":"立巾","仓":"人㔾","骨":"冎⺼","策":"⺮朿|⺮|朿","柴":"此木|木|此","贯":"毌贝|贝|毌","偿":"亻尝|亻|尝","胶":"⺼交","畅":"申昜|申|昜","督":"叔目|目|叔","椒":"木叔|木|叔","轨":"车九|车|九","嘲":"口朝|口|朝","杰":"木灬","洁":"氵吉|氵|吉","涵":"氵函|氵|函","捷":"扌疌|扌|疌","罕":"⺳干","尘":"小土","额":"客页|页|客","毫":"亠口冖毛","豪":"高豕|豕|高","呈":"口王","惩":"征心|心|征","径":"彳又工|彳|工","崇":"山宗|山|宗","妨":"女方|女|方","纠":"纟丩","肪":"⺼方|⺼|方","痕":"疒艮|疒|艮","舅":"臼男|男|臼","菊":"艹匊|艹|匊","矩":"矢巨|矢|巨","渠":"洰木","俱":"亻具|亻|具","弥":"弓尔|弓|尔","惧":"忄具|忄|具","菌":"艹囷|艹|囷","刊":"干刂|刂|干","勉":"免力|力|免","壤":"土襄|土|襄","徒":"彳走","绒":"纟戎|纟|戎","抗":"扌亢","枯":"木古","摩":"麻手|手|麻","柔":"矛木","寞":"宀莫|宀|莫","纳":"纟内|纟|内","娃":"女圭","馈":"饣贵","嗓":"口桑|口|桑","顽":"元页|页|元","怒":"奴心|心|奴","刹":"杀刂|刂|杀","兰":"丷三","诺":"讠若|讠|若","鲨":"沙鱼|鱼|沙","委":"禾女","庞":"广龙","谓":"讠胃|讠|胃","沃":"氵夭|氵|夭","舌":"千口","廊":"广郎|广|郎","佩":"亻凡巾","晰":"日析|日|析","朗":"良月|月|良","涉":"氵步","媳":"女息|女|息","甥":"生男|男|生","疲":"疒皮|疒|皮","怜":"忄令|忄|令","狮":"犭师|犭|师","祥":"礻羊|礻|羊","链":"钅连","贫":"分贝","寿":"丰寸","宵":"宀肖|宀|肖","梁":"氵刅木","薯":"艹署|艹|署","迫":"辶白|辶|白","谐":"讠皆|讠|皆","劣":"少力|少|力","漱":"氵欶","携":"扌隽|扌|隽","朴":"木卜|木|卜","衰":"衣口一","械":"木戒|木|戒","笼":"⺮龙|⺮|龙","瞬":"目舜|目|舜","薪":"艹新","欺":"其欠|欠|其","雄":"厷隹|隹|厷","履":"尸復","旗":"方其|方|其","袖":"衤由|衤|由","启":"户口","汰":"氵太|氵|太","叙":"余又|又|余","蚂":"虫马|虫|马","恰":"忄合|忄|合","蓄":"艹畜|艹|畜","旋":"方疋","谦":"讠兼|讠|兼","旬":"勹日","潜":"氵替|氵|替","循":"彳盾|彳|盾","麦":"龶夂","讯":"讠卂|讠|卂","盲":"亡目","讶":"讠牙|讠|牙","贸":"卯贝|贝|卯","眉":"尸目","倾":"亻顷|亻|顷","炎":"火火","梅":"木每|木|每","屈":"尸出|尸|出","艳":"丰色","宴":"宀妟","央":"冂大","忧":"忄尤|忄|尤","崭":"山斩|山|斩","诸":"讠者|讠|者","仗":"亻丈|亻|丈","浴":"氵谷|氵|谷","障":"阝章|阝|章","妆":"丬女|女|丬","欲":"谷欠|欠|谷","枕":"木冘|木|冘","庄":"广土|广|壯","遥":"辶䍃|辶|䍃","裕":"衤谷|衤|谷","誉":"兴言","椎":"木隹|木|隹","液":"氵夜|氵|夜","援":"扌爰","症":"疒正|疒|正","仪":"亻义","跃":"足夭|足|夭","棕":"木宗|木|宗","蚁":"虫义|虫|义","脂":"⺼旨|⺼|旨","踪":"足宗|足|宗","异":"巳廾","匀":"勹冫","侄":"亻至|亻|至","粽":"米宗|米|宗","抑":"扌卬|扌|卬","孕":"乃子","殖":"歹直|歹|直","疫":"疒殳","秩":"禾失|禾|失","祖":"礻且|礻|且","姻":"女因","遭":"辶曹|辶|曹","隐":"阝急","噪":"口喿","英":"艹央|艹|央","燥":"火喿|火|喿","婴":"贝贝女","骤":"马聚|马|聚","颖":"匕禾页|禾|匕","宅":"宀乇|宀|乇","珠":"王朱|王|朱","若":"艹右","罗":"罒夕","砸":"石匝|石|匝","党":"尚兄|兄|尚","爽":"大爻爻","盯":"目丁|目|丁","杆":"木干|木|干","枚":"木攵|木|攵","勒":"革力|力|革","哼":"口亨|口|亨","剂":"齐刂|刂|齐","吻":"口勿|口|勿","尿":"尸水","毁":"臼工殳","赌":"贝者|贝|者","蒙":"艹冡|艹|冡","偏":"亻扁|亻|扁","耍":"而女","惹":"若心|心|若","拳":"龹手|手|龹","蛮":"亦虫","猛":"犭孟|犭|孟","扯":"扌止|扌|止","吼":"口孔|口|孔","皆":"比白","惨":"忄参|忄|参","涂":"氵余|氵|余","乖":"千北","贼":"贝戎|戎|贝","瞎":"目害","坑":"土亢|土|亢","宗":"宀示","贱":"贝戋","肾":"又⺼","膜":"⺼莫|⺼|莫","跨":"足夸|足|夸","凶":"凵乂","桩":"木庄|木|庄","爹":"父多|父|多","窝":"穴呙|穴|呙","抹":"扌末|扌|末","缝":"纟逢|纟|逢","磨":"麻石|石|麻","裸":"衤果|衤|果","渣":"氵查|氵|查","捏":"扌圼|扌|圼","劫":"去力|力|去","绑":"纟邦|纟|邦","磅":"石旁|石|旁","趴":"足八|足|八","姜":"羊女","晃":"日光|日|光","闷":"门心|心|门","戳":"翟戈|戈|翟","钉":"钅丁","魂":"云鬼|鬼|云","债":"亻责","鹰":"广倠鸟","呵":"口可|口|可","缠":"纟㢆|纟|㢆","废":"广发","鹿":"广比","幢":"巾童|巾|童","兹":"八一幺幺","虾":"虫下|虫|下","翘":"尧羽|羽|尧","灌":"氵雚|氵|雚","谱":"讠普|讠|普","驻":"马主|马|主","宰":"宀辛","沾":"氵占|氵|占","捞":"扌劳|扌|劳","蠢":"春虫虫|虫|春","炮":"火包|火|包","钩":"钅勾","盗":"次皿","颇":"皮页|页|皮","溜":"氵留|氵|留","槽":"木曹|木|曹","挨":"扌矣|扌|矣","凑":"冫奏|冫|奏","撕":"扌斯|扌|斯","舱":"舟仓","壳":"士冗","煎":"前灬|灬|前","邪":"牙阝","垫":"执土|土|执","罩":"罒卓|罒|卓","勾":"勹厶","癌":"疒嵒|疒|嵒","捅":"扌甬|扌|甬","胎":"⺼台|⺼|台","搅":"扌觉|扌|觉","赐":"贝易|贝|易","揍":"扌奏|扌|奏","慌":"忄荒|忄|荒","喘":"口耑|口|耑","拽":"扌曳","墓":"莫土|土|莫","抖":"扌斗|扌|斗","霜":"雨相|雨|相","嫩":"女敕|女|敕","雇":"户隹|隹|户","憋":"敝心|心|敝","摊":"扌难|扌|难","轰":"车双","兜":"白儿","哄":"口共|口|共","祭":"⺼寸示","炖":"火屯|火|屯","谜":"讠迷","愈":"俞心|心|俞","瞒":"目艹两|目|㒼","裂":"列衣|衣|列","翼":"羽異|羽|異","蹦":"足崩|足|崩","瞪":"目登|目|登","辩":"辛讠辛","皱":"刍皮|皮|刍","豹":"豸勺|豸|勺","墨":"黑土","赴":"走卜|走|卜","掐":"扌臽|扌|臽","瘾":"疒隐|疒|隐","漆":"氵桼","舔":"舌忝|舌|忝","叠":"叒冝","悬":"县心","剥":"录刂|刂|录","旺":"日王|日|王","拧":"扌宁|扌|宁","垮":"土夸|土|夸","溪":"氵奚|氵|奚","鹅":"我鸟|鸟|我","仇":"亻九|亻|九","饶":"饣尧|饣|尧","扛":"扌工","啃":"口肯|口|肯","寺":"土寸","腾":"朕马|马|朕","妥":"爫女","挪":"扌那|扌|那","卸":"午止卩|止|卩","劈":"辟刀|刀|辟","昏":"氏日","塌":"土日羽","嚼":"口爵|口|爵","逮":"辶隶|辶|隶","钙":"钅丐|钅|丐","敷":"旉攵|攵|旉","俊":"亻夋|亻|夋","纱":"纟少|纟|少","栽":"戈木|木|戈","遮":"辶庶|辶|庶","扒":"扌八|扌|八","坠":"队土|土|队","弦":"弓玄|弓|玄","窜":"穴串","挠":"扌尧|扌|尧","稀":"禾希|禾|希","盏":"戋皿","揉":"扌柔","削":"肖刂|刂|肖","铲":"钅产|钅|产","逆":"辶屰","巷":"共巳","粪":"米共|米|共","框":"木匡|木|匡","捆":"扌困|扌|困","蒸":"艹烝","搂":"扌娄|扌|娄","缴":"纟敫|纟|敫","咽":"口因|口|因","揪":"扌秋|扌|秋","锡":"钅易|钅|易","筋":"⺮肋","斩":"车斤|斤|车","蹭":"足曾|足|曾","葱":"艹怱|艹|怱","亩":"亠田","撬":"扌毳|扌|毳","逢":"辶夆|辶|夆","溅":"氵贱|氵|贱","疤":"疒巴|疒|巴","叼":"口刁|口|刁","磕":"石盍|石|盍","丙":"一内","堤":"土是|土|是","拌":"扌半|扌|半","攀":"樊手|手|樊","掺":"扌参|扌|参","榨":"木窄|木|窄","痰":"疒炎|疒|炎","揭":"扌曷|扌|曷","眨":"目乏","庙":"广由","锤":"钅垂|钅|垂","屑":"尸肖|尸|肖","酥":"酉禾|禾|酉","玄":"亠幺","泄":"氵世|氵|世","贪":"今贝|贝|今","雕":"周隹|隹|周","踹":"足耑|足|耑","梳":"木㐬|木|㐬","苗":"艹田","拣":"扌柬|扌|柬","拎":"扌令|扌|令","绷":"纟朋|纟|朋","扳":"扌反|扌|反","攒":"扌赞|扌|赞","驯":"马川|马|川","撇":"扌敝|扌|敝","搓":"扌差|扌|差","愣":"忄罒方|忄|罒","秤":"禾平","缸":"缶工|缶|工","呛":"口仓|口|仓","赎":"贝卖","捂":"扌吾","掰":"手分手","葬":"艹死廾","蒜":"艹祘|艹|祘","坟":"土文|土|文","迁":"辶千|辶|千","揽":"扌览|扌|览","胀":"⺼长|⺼|长","蹬":"足登|足|登","聋":"龙耳|耳|龙","芽":"艹牙|艹|牙","绣":"纟秀|纟|秀","剃":"弟刂|刂|弟","僵":"亻畺|亻|畺","哨":"口肖|口|肖","捎":"扌肖|扌|肖","哑":"口亚|口|亚","矣":"厶矢","绞":"纟交|纟|交","蜡":"虫昔|虫|昔","溢":"氵益|氵|益","搁":"扌阁|扌|阁","镶":"钅襄|钅|襄","炭":"山灰|灰|山","嚷":"口襄|口|襄","拴":"扌全|扌|全","拱":"扌共|扌|共","缕":"纟娄|纟|娄","掀":"扌欣|扌|欣","闸":"门甲|门|甲","忌":"己心|心|己","渗":"氵参|氵|参","蘸":"艹醮","桨":"丬夕木|木|丬","煲":"保火|火|保","挽":"扌免|扌|免","眯":"目米|目|米","窑":"穴缶","黏":"黍占|黍|占","荒":"芒川|芒|川","瞅":"目秋|目|秋","涮":"氵刷|氵|刷","揣":"扌耑|扌|耑","秃":"禾几","耸":"从耳|耳|从","丛":"从一|一|从","腥":"⺼星|⺼|星","抠":"扌区|扌|区","曰":"口一","泻":"氵写|氵|写","捶":"扌垂|扌|垂","屡":"尸娄|尸|娄","淌":"氵尚|氵|尚","碑":"石卑|石|卑","锈":"钅秀|钅|秀","筐":"⺮匡|⺮|匡","畔":"田半","瘫":"疒难|疒|难","凿":"凵丵","冤":"冖兔","梢":"木肖|木|肖","刨":"包刂|刂|包","遛":"辶留|辶|留","烘":"火共|火|共","坝":"土贝|土|贝","倚":"亻奇|亻|奇","瘸":"疒加肉|疒|加","抡":"扌仑|扌|仑","稠":"禾周|禾|周","陡":"阝走|阝|走","熨":"尉火|火|尉","霞":"雨叚|雨|叚","岔":"分山","馋":"饣兔|饣|饣","倔":"亻屈","枣":"朿⺀","挎":"扌夸|扌|夸","拄":"扌主|扌|主","驮":"马大|马|大","搀":"扌免⺀","豁":"害谷|谷|害","沏":"氵切|氵|切","涝":"氵劳|氵|劳","哀":"衣口|口|衣","鄙":"啚阝|阝|啚","嘈":"口曹|口|曹","矗":"直直直","庇":"广比|广|比","毙":"比死|死|比","蔼":"艹谒|艹|谒","痹":"疒畀|疒|畀","艾":"艹乂|艹|乂","碧":"珀石","诧":"讠宅|讠|宅","隘":"阝益|阝|益","蔽":"艹敝|艹|敝","暧":"日爱|日|爱","弊":"敝廾","炊":"火欠|火|欠","鞭":"革便|革|便","奥":"宀米大","贬":"贝乏","禅":"礻单","唇":"辰口|口|辰","叭":"口八|口|八","辨":"辛刂辛","淳":"氵享|氵|享","芭":"艹巴|艹|巴","阐":"门单|门|单","醇":"酉享","辫":"辛纟辛|纟|辛","颤":"亶页|页|亶","靶":"革巴|革|巴","飙":"猋风","昌":"日曰","猖":"犭昌|犭|昌","绰":"纟卓|纟|卓","罢":"罒去","彬":"林彡|彡|林","敞":"尚攵|攵|尚","疵":"疒此|疒|此","霸":"雨革月","滨":"氵宾|氵|宾","钞":"钅少|钅|少","慈":"兹心|心|兹","缤":"纟宾|纟|宾","巢":"巛果","磁":"石兹|石|兹","柏":"木白|木|白","濒":"氵频|氵|频","雌":"此隹|隹|此","澈":"氵育攵","伺":"亻司|亻|司","颁":"分页","秉":"禾彐","辰":"厂二","斑":"王文王","柄":"木丙|木|丙","陈":"阝东","囱":"囗夂","波":"氵皮|氵|皮","澄":"氵登|氵|登","绊":"纟半|纟|半","逞":"辶呈|辶|呈","瓣":"辛瓜辛|瓜|\n\n\n\n\n\n\n\n辡","伯":"亻白|亻|白","驳":"马爻|马|爻","痴":"疒知|疒|知","簇":"⺮族|⺮|族","谤":"讠旁|讠|旁","勃":"孛力|力|孛","弛":"弓也|弓|也","舶":"舟白|舟|白","驰":"马也|马|也","摧":"扌崔|扌|崔","搏":"扌尃|扌|尃","侈":"亻多","璀":"王崔|王|崔","褒":"衣保|衣|保","簸":"⺮其皮|⺮|皮","耻":"耳止|耳|止","悴":"忄卒|忄|卒","雹":"雨包|雨|包","粹":"米卒|米|卒","堡":"保土","哺":"口甫|口|甫","赤":"土火","翠":"羽卒|羽|卒","怖":"忄布|忄|布","憧":"忄童|忄|童","卑":"白十","睬":"目采|目|采","磋":"石差|石|差","惭":"忄斩|忄|斩","绸":"纟周|纟|周","瘩":"疒荅|疒|荅","狈":"犭贝|犭|贝","畴":"田寿|田|寿","歹":"一夕","惫":"夂思|思|夂","灿":"火山|火|山","酬":"酉州|酉|州","焙":"火咅|火|咅","璨":"王粲","怠":"台心|心|台","崩":"山朋|山|朋","苍":"艹仓|艹|仓","丹":"冂亠","沧":"氵仓|氵|仓","锄":"钅助","惮":"忄单|忄|单","迸":"辶并|辶|并","橱":"木厨","糙":"米造|米|造","畜":"玄田|田|玄","荡":"艹汤","叨":"口刀|口|刀","妒":"女户|女|户","辐":"车畐|车|畐","捣":"扌岛|扌|岛","兑":"丷兄","抚":"扌无|扌|无","桂":"木圭|木|圭","祷":"礻寿|礻|寿","敦":"享攵|享|攵","斧":"父斤|斤|父","骇":"马亥|马|亥","盹":"目屯|目|屯","俯":"亻府|亻|府","酣":"酉甘|酉|甘","悼":"忄卓|忄|卓","咐":"口付|口|付","憨":"敢心|心|敢","钝":"钅屯|钅|屯","函":"凵了","凳":"登几|几|登","哆":"口多|口|多","腹":"⺼复|⺼|复","捍":"扌旱|扌|旱","舵":"舟它|舟|它","缚":"纟尃|纟|尃","撼":"扌感|扌|感","堕":"陏土|土|陏","瀚":"氵翰|氵|翰","迪":"辶由","惰":"忄左⺼|忄|左","夯":"大力","涤":"氵条|氵|条","讹":"讠化|讠|化","溉":"氵既|氵|既","浩":"氵告|氵|告","笛":"⺮由","甘":"卄二","嘀":"口啇|口|啇","厄":"厂㔾","蒂":"艹帝|艹|帝","遏":"辶曷|辶|曷","竿":"⺮干|⺮|干","阂":"门亥|门|亥","缔":"纟帝|纟|帝","噩":"王口口口口","纲":"纟冈|纟|冈","荷":"艹何|艹|何","颠":"真页|页|真","鳄":"鱼咢|鱼|咢","赫":"赤赤","巅":"山颠","恩":"因心|心|因","杠":"木工","鹤":"隺鸟|鸟|隺","甸":"勹田|勹|田","饵":"饣耳|饣|耳","伐":"亻戈","疙":"疒乞|疒|乞","恒":"忄亘","淀":"氵定|氵|定","阀":"门伐|门|伐","鸽":"合鸟|鸟|合","惦":"忄店|忄|店","贩":"贝反|贝|反","奠":"酋大","坊":"土方|土|方","阁":"门各|门|各","殿":"尸共殳","芳":"艹方|艹|方","骼":"骨各|骨|各","弘":"弓厶","纺":"纟方|纟|方","耕":"耒井|耒|井","喉":"口侯|口|侯","绯":"纟非|纟|非","耿":"耳火","凋":"冫周|冫|周","匪":"匚非|匚|非","哽":"口更|口|更","狐":"犭瓜|犭|瓜","诽":"讠非|讠|非","唬":"口虎|口|虎","躬":"身弓","哗":"口华|口|华","迭":"辶失|辶|失","沸":"氵弗|氵|弗","猾":"犭骨|犭|骨","谍":"讠枼|讠|枼","芬":"艹分|艹|分","徊":"彳回","吩":"口分|口|分","槐":"木鬼|木|鬼","碟":"石枼","苟":"艹句|艹|句","唤":"口奂|口|奂","焚":"林火","咕":"口古|口|古","焕":"火奂|火|奂","叮":"口丁|口|丁","菇":"艹姑|艹|姑","痪":"疒奂|疒|奂","锋":"钅夆|钅|夆","辜":"古辛|辛|古","谷":"八人口","讽":"讠风|讠|风","凰":"几皇|几|皇","董":"艹重|艹|重","凤":"几又|又|凡","寡":"宀頁刀","煌":"火皇|火|皇","卦":"圭卜|卜|圭","恍":"忄光|忄|光","孵":"卵孚","棺":"木官|木|官","谎":"讠荒|讠|荒","伏":"亻犬","辉":"光军|光|军","睹":"目者|目|者","俘":"亻孚|亻|孚","闺":"门圭|门|圭","徽":"彳山系攵","杜":"木土|木|土","袱":"衤伏","诡":"讠危|讠|危","卉":"十艹","矫":"矢乔|矢|乔","慨":"忄既|忄|既","唠":"口劳|口|劳","讳":"讠韦|讠|韦","楷":"木皆","贿":"贝有","勘":"甚力|力|甚","酪":"酉各|酉|各","秽":"禾岁|禾|岁","轿":"车乔","堪":"土甚","酵":"酉孝|酉|孝","坎":"土欠|土|欠","垒":"厽土|土|厽","荤":"艹军|艹|军","侃":"亻口川","磊":"石石石","浑":"氵军|氵|军","槛":"木监|木|监","蕾":"艹雷|艹|雷","慷":"忄康|忄|康","棱":"木夌|木|夌","竭":"立曷|立|曷","霍":"雨隹","诫":"讠戒","苛":"艹可|艹|可","狸":"犭里|犭|里","讥":"讠几|讠|几","津":"氵聿|氵|聿","缉":"纟咠|纟|咠","鲤":"鱼里|鱼|里","畸":"田奇","锦":"钅帛","坷":"土可|土|可","吏":"丈口","稽":"禾尤旨|禾|旨","晋":"亚日","垦":"艮土|土|艮","隶":"彐氺","汲":"氵及|氵|及","浸":"氵彐冖又|氵|彐","恳":"艮心|心|艮","莉":"艹利|艹|利","棘":"朿朿|朿|朿","莅":"艹位","嫉":"女疾","荆":"艹开刂","帘":"穴巾","脊":"人⺼","晶":"日日日","吭":"口亢|口|亢","莲":"艹连|艹|连","兢":"克克","廉":"广兼","鲸":"鱼京|鱼|京","敛":"佥攵|攵|佥","阱":"阝井","窟":"穴屈|穴|屈","辽":"辶了|辶|了","暨":"既旦|旦|既","憬":"忄景|忄|景","僚":"亻尞|亻|尞","颊":"夹页","窘":"穴君|穴|君","寥":"宀翏|宀|翏","贾":"覀贝|贝|覀","潦":"氵尞|氵|尞","奸":"女干|女|干","灸":"久火|火|久","咧":"口列|口|列","歼":"歹千","拘":"扌句|扌|句","旷":"日广","猎":"犭昔|犭|昔","鞠":"革匊|革|匊","咀":"口且|口|且","眶":"目匡|目|匡","柬":"束八","沮":"氵且|氵|且","窥":"穴规|穴|规","麟":"鹿粦|鹿|粦","俭":"亻佥|亻|佥","炬":"火巨|火|巨","魁":"鬼斗","吝":"文口","倦":"亻卷","溃":"氵贵|氵|贵","赁":"任贝","舰":"舟见|舟|见","诀":"讠夬","愧":"忄鬼|忄|鬼","陵":"阝夌","抉":"扌夬","聆":"耳令|耳|令","廓":"广郭|广|郭","岭":"山令|山|令","掘":"扌屈|扌|屈","喇":"口剌|口|剌","疆":"弓土畺","崛":"山屈|山|屈","腊":"⺼昔","瘤":"疒留|疒|留","柳":"木卯|木|卯","匠":"匚斤","君":"尹口","睐":"目来|目|来","娇":"女乔|女|乔","钧":"钅匀|钅|匀","婪":"林女|女|林","咙":"口龙|口|龙","跤":"足交|足|交","澜":"氵阑|氵|阑","胧":"月龙|月|龙","礁":"石焦|石|焦","峻":"山夋|山|夋","侥":"亻尧|亻|尧","骏":"马夋|马|夋","缆":"纟览|纟|览","隆":"阝夂一生","狡":"犭交|犭|交","竣":"立夋|立|夋","滥":"氵监|氵|监","窿":"穴隆|穴|隆","凯":"岂几","拢":"扌龙|扌|龙","垄":"龙土|土|龙","腻":"⺼贰|⺼|贰","譬":"辟言|言|辟","溺":"氵弱|氵|弱","陋":"阝丙","觅":"爫见","炉":"火户","泌":"氵必|氵|必","撵":"扌辇|扌|辇","坪":"土平|土|平","卤":"⺊囗乂","绵":"纟帛","酿":"酉良|酉|良","萍":"艹泙|艹|泙","虏":"虍力|力|虍","缅":"纟面|纟|面","泊":"氵白|氵|白","鲁":"鱼日","腼":"⺼面|⺼|面","赂":"贝各","宁":"宀丁|宀|丁","粕":"米白|米|白","瞄":"目苗|目|苗","魄":"白鬼|鬼|白","孪":"亦子","渺":"氵眇|氵|眇","凝":"冫疑|冫|疑","剖":"咅刂|刂|咅","藐":"艹貌","泞":"氵宁","仆":"亻卜|亻|卜","纽":"纟丑|纟|丑","菩":"艹咅|艹|咅","伦":"亻仑","蔑":"艹罒戍","钮":"钅丑|钅|丑","啰":"口罗|口|罗","鸣":"口鸟","奴":"女又","瀑":"氵暴","铭":"钅名","虐":"虍彐","曝":"日暴|日|暴","萝":"艹罗|艹|罗","谬":"讠翏|讠|翏","螺":"虫累|虫|累","殴":"区殳|殳|区","栖":"木西|木|西","呕":"口区|口|区","凄":"冫妻|冫|妻","侣":"亻吕|亻|吕","蘑":"艹磨|艹|磨","魔":"麻鬼|鬼|麻","帕":"巾白","蹊":"足奚|足|奚","徘":"彳非|彳|非","歧":"止支|止|支","滤":"氵虑|氵|虑","茉":"艹末|艹|末","湃":"氵拜|氵|拜","祈":"礻斤|礻|斤","掠":"扌京|扌|京","沫":"氵末|氵|末","崎":"山奇|山|奇","脉":"⺼永","莫":"艹旲","叛":"半反|反|半","岂":"山己","谋":"讠某|讠|某","螃":"虫旁|虫|旁","迄":"辶乞|辶|乞","蔓":"艹曼","牡":"牛土|牛|土","泣":"氵立|氵|立","芒":"艹亡|艹|亡","袍":"衤包","契":"丰刀大","氓":"亡民|民|亡","拇":"扌母|扌|母","砌":"石切","茫":"艹汒|艹|汒","姆":"女母|女|母","胚":"⺼丕|⺼|丕","莽":"艹犬廾","沐":"氵木|氵|木","沛":"氵巿","洽":"氵合","髦":"髟毛|髟|毛","牧":"牛攵","抨":"扌平|扌|平","茂":"艹戊|艹|戊","募":"莫力|力|莫","烹":"亨灬|灬|亨","虔":"虍文","棚":"木朋|木|朋","遣":"辶中一㠯","霉":"雨每|雨|每","睦":"目坴|目|坴","蓬":"艹逢|艹|逢","谴":"讠遣|讠|遣","昧":"日未|日|未","暮":"莫日|日|莫","鹏":"朋鸟|鸟|朋","嵌":"山甘欠|山|欠","寐":"宀爿未","呐":"口内|口|内","澎":"氵彭|氵|彭","媚":"女眉|女|眉","篷":"⺮逢|⺮|逢","跷":"足尧|足|尧","囊":"口襄|口|襄","膨":"⺼彭|⺼|彭","侨":"亻乔|亻|乔","萌":"艹明|艹|明","憔":"忄焦|忄|焦","馁":"饣妥|饣|妥","屁":"尸比|尸|比","俏":"亻肖","盟":"明皿|皿|明","辟":"尸口辛","峭":"山肖|山|肖","朦":"月蒙|月|蒙","窍":"穴巧|穴|巧","匿":"匸若|匸|若","僻":"亻辟|亻|辟","煽":"火扇","祀":"礻巳|礻|巳","剔":"易刂|刂|易","怯":"忄去|忄|去","膳":"⺼善|⺼|善","饲":"饣司|饣|司","屉":"尸世","窃":"穴切|穴|切","赡":"贝詹|贝|詹","肆":"镸聿","惬":"忄匚夹|忄|夹","裳":"尚衣|衣|尚","怂":"从心|心|从","涕":"氵弟|氵|弟","锲":"钅契","惕":"忄易|忄|易","钦":"钅欠|钅|欠","讼":"讠公|讠|公","嚏":"口疐|口|疐","侵":"亻彐冖又","诵":"讠甬|讠|甬","腆":"⺼典|⺼|典","禽":"人离","奢":"大者|大|者","颂":"公页|页|公","寝":"宀丬彐冖又","慑":"忄聂|忄|聂","苏":"艹办|艹|稣","眺":"目兆|目|兆","擎":"敬手|手|敬","呻":"口申|口|申","帖":"巾占","顷":"匕页","绅":"纟申|纟|申","溯":"氵朔","廷":"廴壬","丘":"斤一","亭":"亠口冖丁","囚":"囗人","髓":"骨|骨|遀","艇":"舟廷|舟|廷","岖":"山区|山|区","牲":"牛生|牛|生","隧":"阝遂|阝|遂","驱":"马区|马|区","绳":"纟黾|纟|黾","邃":"辶穴㒸|穴|㒸","躯":"身区|身|区","圣":"又土","唆":"口夋|口|夋","诠":"讠全|讠|全","梭":"木夋|木|夋","蚀":"饣虫","嗦":"口索|口|索","屠":"尸者|尸|者","琐":"王⺌贝|王|⺌","颓":"秃页","屎":"尸米","豚":"⺼豕","雀":"小隹","侍":"亻寺|亻|寺","拓":"扌石|扌|石","臀":"殿⺼|⺼|殿","攘":"扌襄|扌|襄","逝":"辶折|辶|折","蹋":"足日羽|足|日","嗜":"口耆|口|耆","誓":"折言","椭":"木陏|木|陏","兽":"丷田一口","唾":"口垂|口|垂","仁":"亻二","抒":"扌予|予|扌","蛙":"虫圭|虫|圭","韧":"韦刃|韦|刃","枢":"木区|木|区","滩":"氵难","饪":"饣壬|饣|壬","湾":"氵弯|氵|弯","溶":"氵容|氵|容","疏":"疋㐬","冗":"冖几","潭":"氵覃|氵|覃","署":"罒者|罒|者","坦":"土旦|土|旦","惋":"忄宛|忄|宛","乳":"孚|乚|孚","曙":"日署|日|署","毯":"毛炎|毛|炎","婉":"女宛|女|宛","辱":"辰寸","恕":"如心|心|如","叹":"口又","腕":"⺼宛|⺼|宛","锐":"钅兑|钅|兑","墅":"野土|野|土","汪":"氵王|氵|王","瑞":"王耑|王|耑","唐":"广肀口","枉":"木王|木|王","塘":"土唐|土|唐","妄":"亡女|女|亡","萨":"艹阝产","膛":"⺼堂","桑":"叒木","倘":"亻尚|亻|尚","帷":"巾隹|巾|隹","骚":"马蚤","伪":"亻为|亻|为","嫂":"女叟|女|叟","涛":"氵寿|氵|寿","纬":"纟韦|纟|韦","涩":"氵刃止","烁":"火乐","滔":"氵舀|氵|舀","萎":"艹委|艹|委","啬":"土丷回","陶":"阝匋","畏":"田一","僧":"亻曾|亻|曾","蔚":"艹尉|艹|尉","藤":"艹滕|艹|滕","瘟":"疒昷|疒|昷","纹":"纟文|纟|文","宪":"宀先|宀|先","炫":"火玄|火|玄","役":"彳殳","蚊":"虫文|虫|文","馅":"饣臽","靴":"革化|革|化","弈":"亦廾|廾|亦","紊":"文糸|糸|文","翔":"羊羽|羽|羊","穴":"宀八","逸":"辶兔","翁":"公羽|羽|公","勋":"员力|力|员","裔":"衣冏|冏|衣","涡":"氵呙","萧":"艹肃|肃|艹","潇":"氵萧|氵|萧","巡":"辶巛","毅":"豙殳|殳|豙","幄":"巾屋","嚣":"口口页口口","汛":"氵卂|氵|卂","呜":"口乌|口|乌","淆":"氵肴|氵|肴","荫":"艹阴","诬":"讠巫","晓":"日尧|日|尧","逊":"辶孙|辶|孙","殷":"㐆殳","侮":"亻每","孝":"耂子","吟":"口今|口|今","啸":"口肃|口|肃","鸦":"牙鸟|鸟|牙","兀":"一儿","挟":"扌夹","崖":"山厓","荧":"艹冖火","悟":"忄吾|忄|吾","涯":"氵厓|氵|厓","盈":"夃皿","晤":"日吾|日|吾","莹":"艹冖玉","昔":"廿日","雅":"牙隹|隹|牙","蝇":"虫黾","牺":"牛西|牛|西","揠":"扌匽|扌|匽","佣":"亻用","奚":"爫幺大","懈":"忄解|忄|解","岩":"山石","庸":"广彐用","蟹":"解虫|虫|解","阎":"门臽|门|臽","恿":"甬心|心|甬","犀":"尾牛","芯":"艹心","檐":"木詹|木|詹","踊":"足甬|足|甬","馨":"殸香|香|殸","衍":"行氵","佑":"亻右|亻|右","衅":"血半|血|半","掩":"扌奄|扌|奄","诱":"讠秀","熙":"巸灬|灬|巸","猩":"犭星|犭|星","淤":"氵於|氵|於","熄":"火息","雁":"厂倠","渔":"氵鱼","膝":"⺼桼|⺼|桼","刑":"开刂","焰":"火臽|火|臽","逾":"辶俞|辶|俞","嬉":"女喜|女|喜","燕":"廿口北灬","愚":"禺心|心|禺","袭":"龙衣|龙|衣","汹":"氵凶|氵|凶","殃":"歹央|歹|央","舆":"舁车","徙":"彳歨","朽":"木丂","秧":"禾央|禾|央","屿":"山与|山|与","隙":"阝小日小","杨":"木昜","宇":"宀于|宀|于","漾":"氵羕|氵|羕","驭":"马又|马|又","嗅":"口臭","妖":"女夭|女|夭","郁":"有阝|阝|有","侠":"亻夹|亻|夹","吁":"口于|口|于","肴":"乂有|⺼|乂","狱":"犭讠犬","峡":"山夹","墟":"土虚|土|虚","御":"彳卸|彳|卸","狭":"犭夹|犭|夹","徐":"彳余|彳|余","谣":"讠䍃|讠|䍃","瑕":"王叚|王|叚","旭":"九日|日|九","耀":"光翟","辖":"车害|车|害","恤":"忄血|忄|血","椰":"木耶|木|耶","渊":"氵米","酗":"酉凶","冶":"冫台","缘":"纟彖|纟|彖","仙":"亻山|亻|山","絮":"如糸|糸|如","夷":"大弓","辕":"车袁|车|袁","纤":"纟千|纟|千","婿":"女胥|女|胥","怡":"忄台|忄|台","喧":"口宣|口|宣","岳":"丘山","贤":"又贝","暄":"日宣|日|宣","悦":"忄兑|忄|兑","屹":"山乞|山|乞","耘":"耒云|耒|云","衔":"行钅|钅|行","陨":"阝员|阝|员","酝":"酉云|酉|云","拯":"扌丞","瞩":"目属|目|属","韵":"音匀","瞻":"目詹|目|詹","郑":"关阝","贮":"贝宀一","蕴":"艹缊|艹|缊","芝":"艹之|艹|之","肢":"⺼支|⺼|支","柱":"木主|木|主","辗":"车展|车|展","旨":"匕日","蛀":"虫主|虫|主","绽":"纟定|纟|定","帜":"巾只|巾|只","铸":"钅寿|钅|寿","湛":"氵甚","峙":"山寺|山|寺","挚":"执手","撰":"扌巽|扌|巽","赃":"贝庄|贝|庄","彰":"章彡|彡|章","掷":"扌郑|扌|郑","杖":"木丈|木|丈","窒":"穴至|穴|至","帐":"巾长|巾|长","滞":"氵带|氵|带","缀":"纟叕","稚":"禾隹|禾|隹","赘":"敖贝|敖|贝","藻":"艹澡|艹|澡","忠":"中心|心|中","拙":"扌出|扌|出","皂":"白七","沼":"氵召|氵|召","衷":"衣中","灼":"火勺|火|勺","灶":"火土","仲":"亻中","茁":"艹出","躁":"足喿|足|喿","卓":"⺊早","肇":"户攵聿","轴":"车由|车|由","浊":"氵虫","帚":"彐冖巾","酌":"酉勺|酉|勺","辙":"车育攵","宙":"宀由|宀|由","贞":"⺊贝","昼":"尺旦","滋":"氵兹|氵|兹","侦":"亻贞|亻|贞","籽":"米子","诈":"讠乍|讠|乍","斟":"甚斗|斗|甚","朱":"一木","振":"扌辰|扌|辰","烛":"火虫|火|虫","纵":"纟从|纟|从","筝":"⺮争|⺮|争","寨":"宀木","嘱":"口属|口|属","琢":"王豖|王|豖"};
 const RAD={'口':'ам','扌':'гар','氵':'ус','木':'мод','亻':'хүн','艹':'өвс, ургамал','土':'шороо','讠':'үг, яриа','纟':'утас','⺼':'мах, бие','日':'нар, өдөр','辶':'явах, зам','忄':'сэтгэл','女':'эмэгтэй','贝':'хясаа, мөнгө','宀':'дээвэр','心':'зүрх','阝':'толгод, хот','火':'гал','又':'баруун гар','钅':'металл','目':'нүд','刂':'хутга','禾':'тариа','十':'арав','大':'том','力':'хүч','山':'уул','王':'хаан, хаш','⺮':'хулс','人':'хүн','广':'саравч','攵':'цохих, үйлдэл','石':'чулуу','足':'хөл','亠':'таг','页':'толгой','虫':'хорхой','巾':'алчуур','米':'будаа','田':'талбай','冖':'бүтээлэг','疒':'өвчин','车':'тэрэг','马':'морь','厂':'хад','八':'найм','寸':'ямх','犭':'амьтан','隹':'шувуу','彳':'алхам','尸':'бие','冫':'мөс','几':'жижиг ширээ','工':'ажил','门':'хаалга','冂':'хүрээ','厶':'хувийн','饣':'хоол','穴':'нүх','二':'хоёр','白':'цагаан','欠':'дутах','羊':'хонь','酉':'дарсны сав','子':'хүүхэд','灬':'гал','方':'зүг, дөрвөлжин','立':'зогсох','囗':'хашаа','月':'сар','戈':'жад','干':'хуурай','弓':'нум','衣':'хувцас','耳':'чих','斤':'сүх','止':'зогсох','儿':'хүү, хөл','雨':'бороо','夕':'орой','小':'жижиг','丁':'хадаас','匕':'халбага','礻':'тахил, сүнс','殳':'зэвсэг','牛':'үхэр','夂':'алхах','户':'өрх, хаалга','衤':'хувцас','皿':'таваг','刀':'хутга','卜':'мэргэ','走':'явах','舌':'хэл','皮':'арьс','犬':'нохой','中':'дунд','廾':'хоёр гар','手':'гар','矢':'сум','彡':'үс','鸟':'шувуу','勹':'боох','舟':'завь','古':'эртний','少':'цөөн','羽':'өд','罒':'тор','文':'бичиг','云':'үүл','糸':'утас','里':'дотор','辛':'гашуун','龙':'луу','见':'харах','青':'хөх ногоон','示':'үзүүлэх','士':'эрдэмтэн','鬼':'чөтгөр','生':'төрөх','己':'өөрөө','牙':'шүд','毛':'үс, ноос','水':'ус','鱼':'загас','歹':'муу','九':'ес','自':'өөрөө','千':'мянга','川':'гол','夫':'эр хүн','食':'хоол','金':'алт, металл','言':'үг','竹':'хулс','身':'бие','一':'нэг','丷':'','彐':'гар','艮':'','乂':'','⺈':'','凵':'сав','卩':'тамга','亡':'алдах','幺':'өчүүхэн','疋':'хөл','爫':'сарвуу','⺌':'жижиг','勺':'халбага','斗':'хэмжүүр','谷':'хөндий','虍':'бар','支':'мөчир','甘':'амтат','廿':'хорь','韦':'арьс'};
-const SENT=[['你 好','Сайн уу'],['我 很 好','Би сайн байна'],['他 很 高','Тэр их өндөр'],['我 八 岁','Би найман настай'],['你 几 岁','Чи хэдэн настай вэ?'],['我们 的 家 很 大','Манай гэр их том'],['她 的 朋友 很 多','Түүний найз их олон'],['我 的 爸爸 很 高','Миний аав их өндөр'],['他 的 儿子 六 岁','Түүний хүү зургаан настай'],['你 家 几 个 人','Танайх хэдэн хүнтэй вэ?'],
-['今天 星期 几','Өнөөдөр хэддэх өдөр вэ?'],['明天 星期 天','Маргааш ням гараг'],['今天 几 月 几 日','Өнөөдөр хэдэн сарын хэдэн бэ?'],['下午 三 点 十 分','Үдээс хойш гурван цаг арван минут'],
-['我 去 朋友 家','Би найзындаа очно'],['他 明天 回 家','Тэр маргааш гэртээ харина'],['我 来 看 你','Би чамайг эргэхээр ирлээ'],['请 坐','Суугаарай'],
-['我 想 喝 茶','Би цай уумаар байна'],['她 爱 吃 苹果','Тэр алим идэх дуртай'],['我 喜欢 吃 米饭','Би будаа идэх дуртай'],['妈妈 去 买 菜','Ээж хүнсний ногоо авахаар явна'],['我 想 睡觉','Би унтмаар байна'],
-['我 学习 汉语','Би хятад хэл сурдаг'],['他 去 学校','Тэр сургууль руу явна'],['我 认识 他','Би түүнийг таньдаг'],['她 去 医院 看 医生','Тэр эмчид үзүүлэхээр эмнэлэг явна'],['老师 很 好','Багш маш сайн'],
-['我 看 电视','Би зурагт үздэг'],['他 坐 飞机 去 中国','Тэр онгоцоор Хятад явна'],['今天 很 冷','Өнөөдөр их хүйтэн байна'],['明天 下 雨','Маргааш бороо орно'],['她 很 漂亮','Тэр их хөөрхөн'],['我 家 的 狗 很 小','Манай нохой их жижиг'],
-['你 叫 什么 名字','Таны нэр хэн бэ?'],['这 是 什么','Энэ юу вэ?'],['你 是 哪 国 人','Та аль улсын хүн бэ?'],['我 是 学生','Би сурагч'],['他 不 是 老师','Тэр багш биш'],['我 没有 钱','Надад мөнгө байхгүй'],['你 家 在 哪儿','Танай гэр хаана байдаг вэ?'],['我 会 说 汉语','Би хятадаар ярьж чадна'],['现在 几 点','Одоо хэдэн цаг болж байна?'],['你 好 吗','Сайн байна уу?'],['我 和 朋友 都 喜欢 喝 茶','Би найзтайгаа хоёулаа цай уух дуртай'],['那 个 人 是 谁','Тэр хүн хэн бэ?'],['这些 书 都 是 我 的','Эдгээр ном бүгд минийх'],['你 怎么 去 学校','Чи сургуульдаа яаж явдаг вэ?'],['太 好 了','Маш сайн байна!'],
-['谢谢 你','Чамд баярлалаа'],['我 在 公司 工作','Би компанид ажилладаг'],['很 高兴 认识 你','Тантай танилцсандаа таатай байна'],['这 件 衣服 太 贵 了','Энэ хувцас хэтэрхий үнэтэй'],['我 想 给 妈妈 打 电话','Би ээж рүүгээ утасдмаар байна'],['你 知道 他 在 哪儿 吗','Чи түүнийг хаана байгааг мэдэх үү?'],['我 要 去 超市 买 东西','Би супермаркет орж юм авна'],['他 也 是 我 的 同学','Тэр ч бас миний ангийн найз'],['我们 休息 一下 吧','Жаахан амарцгаая'],['你 可以 坐 这儿','Та энд сууж болно'],['今天 我 很 忙','Өнөөдөр би их завгүй'],['我 弟弟 喜欢 唱歌','Миний дүү дуулах дуртай'],['桌子 上 有 一 本 书','Ширээн дээр нэг ном байна'],['我 早上 喝 牛奶','Би өглөө сүү уудаг'],['她 病 了','Тэр өвдсөн'],['外面 下 雪 了','Гадаа цас орж байна']].map(([w,mn],i)=>({i,w:w.split(' '),mn}));
+const ROLE={S:['Хэн','#1cb0f6'],T:['Хэзээ','#a560e8'],P:['Хаана','#00a77e'],A:['Яаж','#ff9600'],V:['Үйл','#ff4b4b'],O:['Юуг','#58cc02'],D:['Ямар','#8fa3b8'],X:['Сул үг','#9aa1ad']};
+const SENT=`你/S 好/V|Сайн уу
+我/S 很/A 好/V|Би сайн байна
+他/S 很/A 高/V|Тэр их өндөр
+我/S 八/V 岁/V|Би найман настай
+你/S 几/V 岁/V|Чи хэдэн настай вэ?
+她/S 十/V 岁/V|Тэр арван настай
+我们/S 三/V 个/V 人/V|Бид гурвуулаа
+你们/S 几/V 个/V 人/V|Та нар хэдүүлээ вэ?
+我们/D 的/D 家/S 很/A 大/V|Манай гэр их том
+她/D 的/D 朋友/S 很/A 多/V|Түүний найз их олон
+我/D 的/D 爸爸/S 很/A 高/V|Миний аав их өндөр
+他/D 的/D 儿子/S 六/V 岁/V|Түүний хүү зургаан настай
+你/D 家/S 几/V 个/V 人/V|Танайх хэдэн хүнтэй вэ?
+我/D 家/S 五/V 个/V 人/V|Манайх таван хүнтэй
+你/D 姐姐/S 几/V 岁/V|Эгч чинь хэдэн настай вэ?
+我/D 的/D 女儿/S 很/A 小/V|Миний охин их бага
+他/D 的/D 妈妈/S 很/A 好/V|Түүний ээж их сайхан хүн
+今天/T 星期/V 几/V|Өнөөдөр гарагийн хэд вэ?
+今天/T 星期/V 一/V|Өнөөдөр даваа гараг
+明天/T 星期/V 天/V|Маргааш ням гараг
+今天/T 几/V 月/V 几/V 日/V|Өнөөдөр хэдэн сарын хэдэн бэ?
+下午/T 三/V 点/V 十/V 分/V|Үдээс хойш гурван цаг арван минут
+现在/T 几/V 点/V|Одоо хэдэн цаг болж байна?
+我/S 去/V 朋友/P 家/P|Би найзындаа очно
+他/S 明天/T 回/V 家/P|Тэр маргааш гэртээ харина
+妈妈/S 下午/T 回/V 家/P|Ээж үдээс хойш гэртээ ирнэ
+你/S 明天/T 来/V 我/P 家/P|Чи маргааш манайд ир
+我/S 来/V 看/V 你/O|Би чамайг эргэхээр ирлээ
+请/A 坐/V|Суугаарай
+我/S 想/A 喝/V 茶/O|Би цай уумаар байна
+她/S 爱/V 吃/V 苹果/O|Тэр алим идэх дуртай
+我/S 喜欢/V 吃/V 米饭/O|Би будаа идэх дуртай
+妈妈/S 去/V 买/V 菜/O|Ээж ногоо авахаар явна
+我/S 想/A 睡觉/V|Би унтмаар байна
+我们/S 吃/V 米饭/O|Бид будаа идье
+爸爸/S 爱/V 喝/V 茶/O|Аав цай уух дуртай
+他/S 想/A 吃/V 苹果/O|Тэр алим идмээр байна
+我/S 学习/V 汉语/O|Би хятад хэл сурдаг
+他/S 去/V 学校/P|Тэр сургууль руу явна
+我/S 认识/V 他/O|Би түүнийг таньдаг
+她/S 去/V 医院/P 看/V 医生/O|Тэр эмчид үзүүлэхээр эмнэлэг явна
+老师/S 很/A 好/V|Багш маш сайн
+我/S 看/V 电视/O|Би зурагт үздэг
+他/S 坐/V 飞机/O 去/V 中国/P|Тэр онгоцоор Хятад явна
+今天/T 很/A 冷/V|Өнөөдөр их хүйтэн байна
+明天/T 下/V 雨/O|Маргааш бороо орно
+她/S 很/A 漂亮/V|Тэр их хөөрхөн
+我/D 家/D 的/D 狗/S 很/A 小/V|Манай нохой их жижиг
+你/S 叫/V 什么/O 名字/O|Таны нэр хэн бэ?
+这/S 是/V 什么/O|Энэ юу вэ?
+你/S 是/V 哪/O 国/O 人/O|Та аль улсын хүн бэ?
+我/S 是/V 学生/O|Би сурагч
+他/S 不/A 是/V 老师/O|Тэр багш биш
+我/S 没有/V 钱/O|Надад мөнгө байхгүй
+你/D 家/S 在/V 哪儿/P|Танай гэр хаана байдаг вэ?
+我/S 会/A 说/V 汉语/O|Би хятадаар ярьж чадна
+你/S 好/V 吗/X|Сайн байна уу?
+我/S 和/S 朋友/S 都/A 喜欢/V 喝/V 茶/O|Би найзтайгаа хоёулаа цай уух дуртай
+那/D 个/D 人/S 是/V 谁/O|Тэр хүн хэн бэ?
+这些/D 书/S 都/A 是/V 我/O 的/O|Эдгээр ном бүгд минийх
+你/S 怎么/A 去/V 学校/P|Чи сургуульдаа яаж явдаг вэ?
+太/A 好/V 了/X|Маш сайн байна!
+谢谢/V 你/O|Чамд баярлалаа
+我/S 在/P 公司/P 工作/V|Би компанид ажилладаг
+很/A 高兴/V 认识/V 你/O|Тантай танилцсандаа таатай байна
+这/D 件/D 衣服/S 太/A 贵/V 了/X|Энэ хувцас хэтэрхий үнэтэй
+我/S 想/A 给/A 妈妈/A 打/V 电话/O|Би ээж рүүгээ утасдмаар байна
+你/S 知道/V 他/O 在/O 哪儿/O 吗/X|Чи түүнийг хаана байгааг мэдэх үү?
+我/S 要/A 去/V 超市/P 买/V 东西/O|Би супермаркет орж юм авна
+他/S 也/A 是/V 我/O 的/O 同学/O|Тэр ч бас миний ангийн найз
+我们/S 休息/V 一下/V 吧/X|Жаахан амарцгаая
+你/S 可以/A 坐/V 这儿/P|Та энд сууж болно
+今天/T 我/S 很/A 忙/V|Өнөөдөр би их завгүй
+我/D 弟弟/S 喜欢/V 唱歌/O|Миний дүү дуулах дуртай
+桌子/P 上/P 有/V 一/O 本/O 书/O|Ширээн дээр нэг ном байна
+我/S 早上/T 喝/V 牛奶/O|Би өглөө сүү уудаг
+她/S 病/V 了/X|Тэр өвдсөн
+外面/P 下/V 雪/O 了/X|Гадаа цас орж байна
+我/S 在/P 家/P 看/V 书/O|Би гэртээ ном уншдаг
+他/S 今天/T 在/V 学校/P|Тэр өнөөдөр сургууль дээрээ байна
+我/S 明天/T 去/V 医院/P|Би маргааш эмнэлэг явна
+妈妈/S 在/P 家/P 做/V 饭/O|Ээж гэртээ хоол хийж байна
+我/S 今天/T 不/A 去/V 学校/P|Би өнөөдөр сургууль явахгүй
+他们/S 都/A 是/V 学生/O|Тэд бүгд сурагчид
+我/S 也/A 喜欢/V 猫/O|Би ч бас муурд дуртай
+你/S 喝/V 水/O 吗/X|Чи ус уух уу?
+我/S 不/A 喝/V 茶/O|Би цай уудаггүй
+我/S 晚上/T 看/V 电视/O|Би орой зурагт үздэг
+她/S 早上/T 七/T 点/T 起床/V|Тэр өглөө долоон цагт босдог
+我们/S 下午/T 在/P 学校/P 学习/V|Бид үдээс хойш сургууль дээрээ хичээллэдэг
+我/S 有/V 一/O 个/O 姐姐/O|Би нэг эгчтэй
+他/S 没有/V 哥哥/O|Тэр ахгүй
+这/S 是/V 我/O 的/O 书/O|Энэ миний ном
+那/S 是/V 你/O 的/O 杯子/O|Тэр бол чиний аяга
+我/S 想/A 买/V 一/O 件/O 衣服/O|Би нэг хувцас авмаар байна
+你/S 什么/T 时候/T 来/V|Чи хэзээ ирэх вэ?
+你/S 在/P 哪儿/P 工作/V|Та хаана ажилладаг вэ?
+今天/T 天气/S 很/A 热/V|Өнөөдөр цаг агаар их халуун
+我/S 坐/V 出租车/O 回/V 家/P|Би таксигаар гэртээ харина
+你/S 会/A 写/V 汉字/O 吗/X|Чи ханз бичиж чадах уу?
+我/S 早上/T 吃/V 鸡蛋/O|Би өглөө өндөг иддэг
+她/S 找/V 她/O 的/O 狗/O|Тэр нохойгоо хайж байна
+我/S 到/V 家/P 了/X|Би гэртээ ирлээ
+这/D 个/D 苹果/S 很/A 便宜/V|Энэ алим их хямд
+我/S 爸爸/S 是/V 医生/O|Миний аав эмч
+我们/S 明天/T 见/V|Маргааш уулзъя
+他/S 在/P 家/P 睡觉/V|Тэр гэртээ унтаж байна
+我/S 很/A 喜欢/V 你/O|Би чамд их дуртай
+你/S 能/A 来/V 吗/X|Чи ирж чадах уу?
+我/S 不/A 认识/V 她/O|Би түүнийг танихгүй
+今天/T 是/V 我/O 的/O 生日/O|Өнөөдөр миний төрсөн өдөр`.trim().split('\n').map(l=>{const [a,mn]=l.split('|');const t=a.trim().split(/\s+/).map(x=>x.split('/'));const w=t.map(x=>x[0]);return{i:w.join(''),w,r:t.map(x=>x[1]),mn:mn.trim()}});
 
 /* ---- memory model: stability per character + per-skill strength ---- */
 const dnum=s=>Math.round(Date.parse(s+'T00:00')/864e5);
@@ -1673,8 +2143,35 @@ function weakSkill(ch,avoidW){const r=P.srs[ch]||{};const k=r.k||{};const s=r.s|
   const order=s<3?['m','l','c','p','w']:['w','p','c','l','m'];
   const sorted=order.slice().sort((a,b)=>(k[a]||0)-(k[b]||0)||order.indexOf(a)-order.indexOf(b));
   return avoidW&&sorted[0]==='w'?sorted[1]:sorted[0]}
-function pickSent(){const L=new Set(learned());const ok=SENT.filter(s=>[...s.w.join('')].every(c=>L.has(c)&&S[c]));if(!ok.length)return null;
-  const done=P.sdone||{};const fresh=ok.filter(s=>!done[s.i]);const pool=fresh.length?fresh.slice(0,4):ok;return pool[Math.random()*pool.length|0]}
+function sentPool(extra){const K=new Set(learned());(extra||[]).forEach(c=>K.add(c));return SENT.filter(s=>s.w.every(w=>[...w].every(c=>K.has(c)&&S[c])))}
+function pickSent(pool){const ok=pool||sentPool();if(!ok.length)return null;
+  const done=P.sdone||{};const fresh=ok.filter(s=>!done[s.i]);const pl=fresh.length?fresh.slice(0,6):ok;return pl[Math.random()*pl.length|0]}
+const CONF=[['他','她','它','他们','她们','我们','你们'],['你','您'],['这','那'],['这儿','那儿','哪儿']];
+const confus=(a,b)=>CONF.some(g=>g.includes(a)&&g.includes(b));
+function clozeEx(s,k,pool){const tw=s.w[k],tr=s.r[k];const all=[];(pool||SENT).forEach(x=>x.w.forEach((w,i)=>all.push([w,x.r[i]])));
+  const uniq=[];const seen=new Set([tw]);shuffle(all).forEach(([w,r])=>{if(seen.has(w)||confus(w,tw)||s.w.includes(w))return;seen.add(w);uniq.push([w,r])});
+  const same=uniq.filter(x=>x[1]===tr),diff=uniq.filter(x=>x[1]!==tr);const dis=('SVOP'.includes(tr)?same.slice(0,1):[]).concat(diff).slice(0,3).map(x=>x[0]);
+  if(dis.length<2)return null;return{type:'cloze',s,k,dis}}
+function slotEx(s){if(s.w.length<3)return null;const ks=s.r.map((r,i)=>(r==='A'||r==='T')&&!(r==='T'&&s.r[i-1]==='T')&&!(r==='T'&&s.r[i+1]==='T')&&!(r==='A'&&s.r[i+1]==='A')&&!(r==='A'&&s.r[i-1]==='A')?i:-1).filter(i=>i>=0);if(!ks.length)return null;
+  const k=ks[Math.random()*ks.length|0];const rr=s.r.filter((_,i)=>i!==k);const ok=new Set([k]);
+  if(s.r[k]==='T'){ok.add(0);let e=0;while(e<rr.length&&(rr[e]==='S'||rr[e]==='D'))e++;ok.add(e)}
+  return{type:'slot',s,k,ok:[...ok]}}
+function sentAlt(s){const g=sGroups(s),out=new Set();const ti=g.findIndex(x=>x.r==='T');if(ti<0)return[];const T=g[ti],rest=g.filter((_,i)=>i!==ti);
+  let e=0;while(e<rest.length&&(rest[e].r==='S'||rest[e].r==='D'))e++;
+  [0,e].forEach(p=>{const a=rest.slice();a.splice(p,0,T);out.add(a.map(x=>x.w.join('')).join(''))});out.delete(s.w.join(''));return[...out]}
+function sGroups(s){const g=[];s.w.forEach((w,i)=>{const r=s.r[i];const L=g[g.length-1];if(L&&L.r===r){L.w.push(w);L.ix.push(i)}else g.push({r,w:[w],ix:[i]})});return g}
+function roleEx(s){const g=sGroups(s);const cnt={};g.forEach(x=>cnt[x.r]=(cnt[x.r]||0)+1);const c=g.filter(x=>'STPVO'.includes(x.r)&&cnt[x.r]===1);if(g.length<2||!c.length)return null;
+  const pref=c.filter(x=>x.r!=='V');const L=pref.length&&Math.random()<.75?pref:c;const t=L[Math.random()*L.length|0];return{type:'role',s,r:t.r}}
+function sentExs(n,pool){pool=pool||sentPool();const out=[];const used=new Set();
+  for(let tries=0;out.length<n&&tries<12;tries++){const s=pickSent(pool.filter(x=>!used.has(x.i)));if(!s)break;used.add(s.i);
+    const kinds=shuffle(['sent','slot','role','cloze']);let e=null;
+    for(const k of kinds){e=k==='sent'?{type:'sent',s}:k==='slot'?slotEx(s):k==='role'?roleEx(s):clozeEx(s,Math.random()*s.w.length|0,pool);if(e)break}
+    if(e)out.push(e)}
+  return out}
+function learnSentEx(node){const pool=sentPool(node.chars);const nc=new Set(node.chars);const out=[];const used=new Set();
+  shuffle(node.chars.slice()).forEach(ch=>{if(out.length>=2)return;const cand=shuffle(pool.filter(s=>!used.has(s.i)&&s.w.some(w=>w.includes(ch))));
+    for(const s of cand){const k=s.w.findIndex(w=>w.includes(ch));const e=clozeEx(s,k,pool);if(e){used.add(s.i);out.push(e);break}}});
+  return out}
 function buildLearn(node,warm){
   const ts=node.chars.map(c=>CH[c]);const pool=poolFor(node.chars);const q=[];
   (warm||[]).forEach(c=>{const e=exFor(CH[c],weakSkill(c,true),pool);e.rev=1;q.push(e)});
@@ -1682,12 +2179,12 @@ function buildLearn(node,warm){
   q.push(exMC(ts[ts.length-1],'meaning',pool));
   if(ts.length>=2)q.push(exMatch(ts));
   const late=[];ts.forEach(t=>{late.push(exMC(t,Math.random()<.5?'char':'listen',pool));if(toneOf(t.py))late.push({type:'tone',t,graded:true});late.push(exWrite(t))});
-  return q.concat(shuffle(late))}
+  return q.concat(shuffle(late)).concat(learnSentEx(node))}
 function buildReview(chars,n){
   const ts=chars.map(c=>CH[c]).filter(Boolean).slice(0,n);const pool=poolFor(chars);let wr=0;
   const q=ts.map(t=>{const sk=weakSkill(t.ch,wr>=Math.ceil(ts.length*.35));if(sk==='w')wr++;return exFor(t,sk,pool)});
   if(ts.length>=4)q.splice(Math.min(4,q.length),0,exMatch(shuffle(ts).slice(0,4)));
-  const s=pickSent();if(s)q.push({type:'sent',s});
+  sentExs(ts.length>=6?2:1).forEach(e=>q.push(e));
   return q}
 
 /* ---- sessions ---- */
@@ -1726,19 +2223,44 @@ function rTiles(body,o){
   if(o.spk){$('sp').onclick=o.spk}
   const ans=$('tAns'),bank=$('tBank');let done=false;const need=o.answer.length;
   const upd=()=>{const n=ans.children.length;setFoot('','','Шалгах',n===need);
-    if(n===need)onAct=()=>{done=true;const got=[...ans.children].map(x=>x.dataset.w).join('');const ok=got===o.answer.join('');ans.classList.add(ok?'good':'bad');o.done(ok)}};
+    if(n===need)onAct=()=>{done=true;const got=[...ans.children].map(x=>x.dataset.w).join('');const ok=got===o.answer.join('')||!!(o.alt&&o.alt.includes(got));ans.classList.add(ok?'good':'bad');o.done(ok)}};
   shuffle(o.tiles).forEach(w=>{const b=document.createElement('button');b.type='button';b.className='tile2';b.dataset.w=w;b.innerHTML=hzG(w);
     b.onclick=()=>{if(done)return;if(b.parentNode===bank){if(ans.children.length>=need)return;ans.appendChild(b);if(o.tap)o.tap(w)}else bank.appendChild(b);upd()};
     bank.appendChild(b)})}
 function rWord(body,ex){const t=ex.t;const w=wordOf(t);const extra=pickOthers(t,'ch',3,ex.pool).map(x=>x.ch).filter(c=>!w.includes(c));
   rTiles(body,{title:'Үгийг бүтээ',prompt:t.em,answer:[...w],tiles:[...w,...extra],spk:()=>say(w),tap:c=>say(c),
     done:ok=>{say(w);result(ok,ex,(ok?'':'Зөв хариулт: ')+'<b>'+hzG(w)+'</b> · '+esc(t.ep)+' · '+esc(t.em))}})}
+const pyW=w=>[...w].map(c=>CH[c]?CH[c].py:'').join('');
+function structHTML(s){return '<div class="sbar">'+sGroups(s).map((g,k)=>'<span class="sbk" style="--rc:'+ROLE[g.r][1]+';--k:'+k+'"><small>'+ROLE[g.r][0]+'</small><b>'+hzG(g.w.join(''))+'</b><i>'+esc(g.w.map(pyW).join(' '))+'</i></span>').join('')+'</div>'}
+function showStruct(body,s){body.querySelector('.sbar')?.remove();body.insertAdjacentHTML('beforeend',structHTML(s));const b=body.querySelector('.sbar');setTimeout(()=>{try{b.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}catch(e){}},120)}
+function sentDone(body,ex,ok,extra){const s=ex.s;stat('sent',ok);if(ok){P.sdone=P.sdone||{};P.sdone[s.i]=1;save()}say(s.w.join(''));showStruct(body,s);
+  result(ok,ex,(ok?'':'Зөв хариулт: <b>'+hzG(s.w.join(''))+'</b><br>')+esc(s.mn))}
+function sentHead(s,title){return '<div class="title">'+title+'</div><div class="prompt"><span class="t">'+esc(s.mn)+'</span><button class="spk" type="button" id="sp">'+IC.speaker+'</button></div>'}
+function rCloze(body,ex){const s=ex.s,k=ex.k,tw=s.w[k];const opts=ex.opts||(ex.opts=shuffle([tw,...ex.dis]));
+  body.innerHTML=sentHead(s,'Хоосныг нөхөөрэй')+'<div class="csent">'+s.w.map((w,i)=>i===k?'<span class="cgap" id="cGap"></span>':'<span class="cw">'+hzG(w)+'</span>').join('')+'</div><div class="opts copts"></div>';
+  $('sp').onclick=()=>say(s.w.join(''));const box=body.querySelector('.copts'),gap=$('cGap');let sel=null;
+  opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt hz';b.innerHTML=hzG(o);
+    b.onclick=()=>{if(box.dataset.done)return;[...box.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=o;say(o);gap.innerHTML=hzG(o);gap.classList.remove('fill');void gap.offsetWidth;gap.classList.add('fill');setFoot('','','Шалгах',true);
+      onAct=()=>{box.dataset.done=1;const ok=sel===tw;[...box.children].forEach((x,i)=>{x.classList.remove('sel');if(opts[i]===tw)x.classList.add('good');else if(opts[i]===sel)x.classList.add('bad')});
+        gap.classList.add(ok?'good':'bad');if(!ok)setTimeout(()=>{gap.classList.remove('bad','fill');gap.innerHTML=hzG(tw);void gap.offsetWidth;gap.classList.add('good','fill')},650);sentDone(body,ex,ok)}};
+    box.appendChild(b)})}
+function rSlot(body,ex){const s=ex.s,k=ex.k,tw=s.w[k];const rest=s.w.filter((_,i)=>i!==k);let pos=-1;
+  body.innerHTML=sentHead(s,'Хаана нь орох вэ?')+'<div class="slw"><span class="tile2 slpick" style="--rc:'+ROLE[s.r[k]][1]+'">'+hzG(tw)+'</span></div><div class="csent slrow" id="slRow"></div>';
+  $('sp').onclick=()=>say(s.w.join(''));const row=$('slRow');
+  const draw=(fin,ok)=>{let h='';for(let p=0;p<=rest.length;p++){h+=p===pos?'<span class="slin'+(fin?(ok?' good':' bad'):'')+'">'+hzG(tw)+'</span>':(fin?'':'<button type="button" class="sgap" data-p="'+p+'" aria-label="'+(p+1)+'"></button>');if(p<rest.length)h+='<span class="cw">'+hzG(rest[p])+'</span>'}
+    row.innerHTML=h;row.querySelectorAll('.sgap').forEach(b=>b.onclick=()=>{if(row.dataset.done)return;pos=+b.dataset.p;draw();say(tw);setFoot('','','Шалгах',true);
+      onAct=()=>{row.dataset.done=1;const ok=ex.ok.includes(pos);draw(true,ok);if(!ok)setTimeout(()=>{pos=k;draw(true,true)},650);sentDone(body,ex,ok)}})};
+  draw()}
+function rRole(body,ex){const s=ex.s,g=sGroups(s),R=ROLE[ex.r];let sel=-1;
+  body.innerHTML='<div class="title"><span class="rtag" style="--rc:'+R[1]+'">'+R[0]+'?</span></div><div class="prompt"><span class="t">'+esc(s.mn)+'</span><button class="spk" type="button" id="sp">'+IC.speaker+'</button></div><div class="csent rrowg" id="rgRow"></div>';
+  $('sp').onclick=()=>say(s.w.join(''));const row=$('rgRow');
+  g.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='tile2 rgp';b.innerHTML=hzG(x.w.join(''));
+    b.onclick=()=>{if(row.dataset.done)return;[...row.children].forEach(y=>y.classList.remove('sel'));b.classList.add('sel');sel=i;say(x.w.join(''));setFoot('','','Шалгах',true);
+      onAct=()=>{row.dataset.done=1;const ok=g[sel].r===ex.r;[...row.children].forEach((y,j)=>{y.classList.remove('sel');if(g[j].r===ex.r)y.classList.add('good');else if(j===sel)y.classList.add('bad')});sentDone(body,ex,ok)}};
+    row.appendChild(b)})}
 function rSent(body,ex){const s=ex.s;let tiles=s.w.slice();
-  if(s.w.length<=3){const oth=shuffle(SENT.filter(x=>x!==s&&[...x.w.join('')].every(c=>S[c])).flatMap(x=>x.w).filter(w=>!s.w.includes(w)));tiles=tiles.concat([...new Set(oth)].slice(0,2))}
-  rTiles(body,{title:'Өгүүлбэр бүтээ',prompt:s.mn,answer:s.w,tiles,
-    done:ok=>{stat('sent',ok);if(ok){P.sdone=P.sdone||{};P.sdone[s.i]=1;save()}
-      const py=s.w.map(w=>[...w].map(c=>CH[c]?CH[c].py:'').join('')).join(' ');
-      result(ok,ex,(ok?'':'Зөв хариулт: ')+'<b>'+hzG(s.w.join(''))+'</b><br>'+esc(py)+' · '+esc(s.mn))}})}
+  if(s.w.length<=3){const pool=sentPool();const oth=shuffle((pool.length>3?pool:SENT).filter(x=>x!==s).flatMap(x=>x.w).filter(w=>!s.w.includes(w)&&[...w].every(c=>S[c])&&!s.w.some(v=>confus(v,w))));tiles=tiles.concat([...new Set(oth)].slice(0,2))}
+  rTiles(body,{title:'Өгүүлбэр бүтээ',prompt:s.mn,answer:s.w,alt:sentAlt(s),tiles,spk:()=>say(s.w.join('')),tap:w=>say(w),done:ok=>sentDone(body,ex,ok)})}
 function rIntro(body,ex){
   const t=ex.t;
   body.innerHTML='<div class="newtag">Шинэ ханз</div><div class="card"><div class="wbox" id="wb">'+GRID+'</div><div class="meta"><div class="py">'+esc(t.py)+'</div><div class="mn">'+esc(t.mn)+'</div>'+compHTML(t.ch)+'<div class="ex">Жишээ: <b>'+hzG(t.ew)+'</b> '+esc(t.ep)+' · '+esc(t.em)+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="spk" type="button" id="p1">'+IC.speaker+' '+hzG(t.ch)+'</button><button class="spk" type="button" id="p2">'+IC.speaker+' '+hzG(t.ew.replace('…',''))+'</button><button class="spk" type="button" id="p3">'+IC.replay+' Дахин</button></div></div></div>';
@@ -1760,6 +2282,9 @@ function renderEx(){
   if(ex.type==='tone')return rTone(body,ex);
   if(ex.type==='word')return rWord(body,ex);
   if(ex.type==='sent')return rSent(body,ex);
+  if(ex.type==='cloze')return rCloze(body,ex);
+  if(ex.type==='slot')return rSlot(body,ex);
+  if(ex.type==='role')return rRole(body,ex);
   return rMC(body,ex)}
 
 /* ---- home hero ---- */
@@ -1790,7 +2315,156 @@ function renderDash(){const el=$('dash');if(!el)return;
 /* ================= ACCOUNT (Supabase: Google · Facebook · Apple · email code) ================= */
 // Fill in after creating the Supabase project (Project Settings → API). The anon key is public by design.
 const SB=Object.assign({url:'',key:'',apple:false,google:true,fb:true,mail:true},window.HANZ_CFG||{});
+const APP_VER='1.1.0';
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+/* ================= cinematic web landing: «Ханзны хот» ================= */
+const LND={};
+const lc=(v,a,b)=>Math.max(a,Math.min(b,v)),lseg=(p,a,b)=>lc((p-a)/(b-a),0,1),lmix=(a,b,t)=>a+(b-a)*t;
+const eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eOut=t=>1-Math.pow(1-t,3),eIn=t=>t*t*t,eBack=t=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixHex=(a,b,t)=>{const A=hx(a),B=hx(b);return'rgb('+A.map((v,i)=>Math.round(lmix(v,B[i],t))).join(',')+')'};
+function glyphInner(c){return S[c]?'<g transform="translate(0,900) scale(1,-1)">'+S[c].strokes.map(p=>'<path d="'+p+'"/>').join('')+'</g>':'<text x="512" y="820" font-size="880" text-anchor="middle">'+esc(c)+'</text>'}
+function g3(c,o){o=o||{};const n=o.n||10,d=o.d||5,inner=o.inner||glyphInner(c);let h='';
+  for(let i=n-1;i>=0;i--){const t=i/Math.max(1,n-1);const col=i===0?(o.front||'#ffd27a'):mixHex(o.s1||'#d8553c',o.s2||'#3a0f0a',t);
+    h+='<svg viewBox="0 0 1024 1024" aria-hidden="true" style="transform:translateZ('+(-i*d).toFixed(1)+'px);fill:'+col+'"'+(i===0?' class="gf"':'')+'>'+inner+'</svg>'}
+  return '<div class="g3'+(o.cls?' '+o.cls:'')+'"'+(o.id?' id="'+o.id+'"':'')+' style="--gs:'+(o.s||200)+'px'+(o.st?';'+o.st:'')+'">'+h+'</div>'}
+const CITY=[['汉',0,0,300],['学',-430,-250,170],['中',390,-290,190],['国',-320,300,150],['人',340,270,140],['大',-640,40,160],['好',620,30,170],['明',-140,-580,210],['天',200,-640,150],['家',-580,-540,140],['书',580,-560,130],['爱',-90,590,140],['字',150,440,120],['语',-700,-260,130],['水',700,-260,120]];
+function maybeLand(){try{if(NATIVE||RM||P.landSeen||learned().length||(P.xp|0)>0||$('landM'))return;landOpen()}catch(e){}}
+function landOpen(){if($('landM'))return;const lite=innerWidth<760||(navigator.hardwareConcurrency||8)<=4;LND.lite=lite;const N=lite?6:9;
+  const pd=(()=>{try{const L=PETS.map((p,i)=>[p,i]).filter(x=>x[0].r===0);return L[Math.random()*L.length|0][1]}catch(e){return 0}})();
+  const city=CITY.filter((_,i)=>!lite||i<10).map(([c,x,y,s])=>'<div class="lbld" style="left:'+(800+x-s/2)+'px;top:'+(800+y-s)+'px;width:'+s+'px;height:'+s+'px">'+g3(c,{n:c==='汉'?N+3:N,d:c==='汉'?7:5,s,cls:c==='汉'?'han':''})+'<i class="lsh" style="width:'+s+'px"></i></div>').join('');
+  const C=c=>CH[c]||{py:'',mn:''};
+  const words=[['我','S'],['今天','T'],['去','V'],['学校','P']];
+  let parts='';for(let i=0;i<18;i++){const a=i/18*Math.PI*2+Math.random()*.3,r=180+Math.random()*160;parts+='<i class="lpt" style="--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r).toFixed(0)+'px;--c:'+['#ffd27a','#ff6b4a','#58cc02','#1cb0f6','#ce82ff'][i%5]+'"></i>'}
+  let stars='';for(let i=0;i<(lite?50:110);i++)stars+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*70).toFixed(1)+'%;--s:'+(Math.random()*2+1).toFixed(1)+'px;--d:'+(Math.random()*4).toFixed(1)+'s"></i>';
+  const title=[...'Ханз'].map((ch,i)=>'<span style="--i:'+i+'">'+(ch===' '?'&nbsp;':esc(ch))+'</span>').join('');
+  const html='<div class="land" id="landM" role="dialog" aria-modal="true" aria-label="Ханз" tabindex="-1"><div class="lscroll"><div class="lstage" id="lStage">'
+   +'<div class="lsky" id="lSky"><div class="lstars">'+stars+'</div></div><div class="lbar"><i id="lBar"></i></div>'
+   +'<i class="lflash" id="lFlash"></i><button type="button" class="lskip" id="lSkip">Алгасах</button>'
+   +'<section class="lsec" id="ls1"><div class="lcam" id="lCam"><div class="lcity" id="lCity"><div class="lfloor"></div>'+city+'</div></div>'
+   +'<h1 class="ltitle" id="lTitle">'+title+'</h1><div class="lhint" id="lHint"><span></span></div></section>'
+   +'<section class="lsec" id="ls2"><div class="lmg" id="lMg">'
+   +'<div class="lmA" id="lA">'+g3('日',{n:lite?6:12,d:6,s:0,cls:'lgm',front:'#fff4d6',s1:'#f2a23a',s2:'#5a2a08'})+'<b class="lcap">'+esc(C('日').py)+'<small>'+esc(C('日').mn)+'</small></b></div>'
+   +'<div class="lplus" id="lPlus">+</div>'
+   +'<div class="lmB" id="lB">'+g3('月',{n:lite?6:12,d:6,s:0,cls:'lgm',front:'#e8f1ff',s1:'#6aa8ff',s2:'#0d2350'})+'<b class="lcap">'+esc(C('月').py)+'<small>'+esc(C('月').mn)+'</small></b></div>'
+   +'<div class="lmC" id="lCc">'+g3('明',{n:lite?7:14,d:6,s:0,cls:'lgm',front:'#ffffff',s1:'#ffd27a',s2:'#4a2a5a'})+'<b class="lcap">'+esc(C('明').py)+'<small>'+esc(C('明').mn)+'</small></b></div>'
+   +'<i class="lring" id="lRing"></i></div></section>'
+   +'<section class="lsec" id="ls3"><div class="lsent" id="lSent">'+words.map(([w,r],i)=>'<div class="lw" style="--rc:'+ROLE[r][1]+'"><b>'+hzG(w)+'</b><small>'+ROLE[r][0]+'</small></div>').join('')+'</div><p class="lmn" id="lMn">Би өнөөдөр сургууль явна</p></section>'
+   +'<section class="lsec" id="ls4"><div class="legg" id="lEgg"><div class="lego" id="lEo">'+petSVG(0,0)+'<svg class="lcrk" id="lCrk" viewBox="0 0 26 26"><path d="M9 13l2 2 2-3 2 3 2-2" fill="none" stroke="#2a2433" stroke-width=".8" stroke-linejoin="round"/></svg></div><div class="lpts" id="lPts">'+parts+'</div><div class="lpet" id="lPet">'+petSVG(pd,1)+'</div></div></section>'
+   +'<section class="lsec" id="ls5"><div class="lcta">'+g3('汉',{n:lite?6:10,d:5,s:0,cls:'lgc'})+'<div class="lnums"><div><b data-n="'+(ALL.length||246)+'">0</b><small>ханз</small></div><div><b data-n="'+SENT.length+'">0</b><small>өгүүлбэр</small></div><div><b data-n="'+PETS.length+'">0</b><small>амьтан</small></div></div><button type="button" class="btn go lgo" id="lGo">Эхлэх</button></div></section>'
+   +'</div></div></div>';
+  document.body.insertAdjacentHTML('beforeend',html);
+  const M=$('landM');LND.M=M;LND.tp=0;LND.p=0;LND.mx=0;LND.my=0;LND.tmx=0;LND.tmy=0;LND.cnt=0;
+  M.addEventListener('scroll',()=>{LND.tp=M.scrollTop/Math.max(1,M.scrollHeight-M.clientHeight)},{passive:true});
+  M.addEventListener('pointermove',e=>{LND.tmx=e.clientX/innerWidth*2-1;LND.tmy=e.clientY/innerHeight*2-1},{passive:true});
+  $('lSkip').onclick=landClose;$('lGo').onclick=landClose;
+  M.addEventListener('keydown',e=>{if(e.key==='Escape')landClose()});
+  document.documentElement.classList.add('landing');
+  requestAnimationFrame(()=>{M.classList.add('in');M.focus({preventScroll:true})});
+  LND.raf=requestAnimationFrame(landTick)}
+function landClose(){const M=LND.M;if(!M||M.classList.contains('out'))return;P.landSeen=1;save();M.classList.add('out');document.documentElement.classList.remove('landing');
+  setTimeout(()=>{cancelAnimationFrame(LND.raf);M.remove();LND.M=null},700)}
+function landTick(now){const M=LND.M;if(!M||!M.isConnected)return;LND.raf=requestAnimationFrame(landTick);
+  const k=LND.lite?.12:.085;LND.p+=(LND.tp-LND.p)*k;LND.mx+=(LND.tmx-LND.mx)*.06;LND.my+=(LND.tmy-LND.my)*.06;
+  const p=LND.p,t=now/1000,mx=LND.mx,my=LND.my,st=(id,v)=>{const e=$(id);if(e)e.style.cssText+=';'+v};
+  $('lBar').style.transform='scaleX('+p.toFixed(4)+')';
+  // sky colour per act
+  const sky=p<.3?mixHex('#05060c','#140a1c',lseg(p,0,.3)):p<.52?mixHex('#0a0f2e','#101634',lseg(p,.3,.52)):p<.67?mixHex('#0c0e14','#0f1420',lseg(p,.52,.67)):p<.83?mixHex('#1a0d14','#22101a',lseg(p,.67,.83)):mixHex('#08090f','#0b0d14',lseg(p,.83,1));
+  $('lSky').style.background='radial-gradient(120% 80% at 50% 110%,'+sky+' 0%,#05060a 70%)';
+  const vis=(id,a,b,f)=>{f=f||.035;const o=Math.min(lseg(p,a-f,a),1-lseg(p,b-f,b));const e=$(id);e.style.opacity=o.toFixed(3);e.style.visibility=o<=.001?'hidden':'visible';return o};
+  // ACT 1: city flythrough
+  const o1=vis('ls1',0,.31,.001);if(o1>0){const q=lseg(p,0,.31),e=eIO(lseg(q,0,.8)),f=eIn(lseg(q,.62,1));
+    const rx=lmix(62,40,e)-my*4,rz=lmix(-34,0,e)+mx*7+Math.sin(t*.25)*2*(1-e),tz=lmix(-520,220,e)+f*800,ty=lmix(150,30,e)-f*120;
+    $('lCam').style.transform='translate3d(0,'+ty.toFixed(1)+'px,'+tz.toFixed(1)+'px) rotateX('+rx.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg)';
+    $('lTitle').style.opacity=(1-lseg(p,.015,.09)).toFixed(3);$('lTitle').style.transform='translateY('+(-lseg(p,0,.09)*80).toFixed(1)+'px) scale('+(1+lseg(p,0,.09)*.15).toFixed(3)+')';
+    $('lHint').style.opacity=(1-lseg(p,0,.02)).toFixed(3);$('ls1').style.opacity=(1-lseg(p,.275,.31)).toFixed(3)}
+  {const fl=Math.max(0,1-Math.abs(p-.3)/.025);$('lFlash').style.opacity=(fl*.85).toFixed(3)}
+  // ACT 2: 日 + 月 = 明
+  const o2=vis('ls2',.3,.53);if(o2>0){const q=lseg(p,.3,.53),G=Math.min(innerHeight*.36,innerWidth*.3);
+    const intro=eOut(lseg(q,0,.25)),m=eIO(lseg(q,.28,.66)),c=lseg(q,.6,.78),ce=eBack(c);
+    $('lMg').style.transform='rotateX('+(-my*10).toFixed(2)+'deg) rotateY('+(mx*16+Math.sin(t*.7)*5).toFixed(2)+'deg)';
+    $('lA').style.transform='translate3d('+lmix(-innerWidth*.27,-G*.2,m).toFixed(1)+'px,0,'+lmix(-600,0,intro).toFixed(0)+'px) rotateY('+lmix(-50,0,intro).toFixed(1)+'deg) scale('+lmix(1,.52,m).toFixed(3)+','+lmix(1,.9,m).toFixed(3)+')';
+    $('lB').style.transform='translate3d('+lmix(innerWidth*.27,G*.21,m).toFixed(1)+'px,0,'+lmix(-600,0,intro).toFixed(0)+'px) rotateY('+lmix(50,0,intro).toFixed(1)+'deg) scale('+lmix(1,.58,m).toFixed(3)+','+lmix(1,.95,m).toFixed(3)+')';
+    $('lA').style.opacity=$('lB').style.opacity=(intro*(1-c)).toFixed(3);$('lPlus').style.opacity=(intro*(1-lseg(q,.3,.5))).toFixed(3);
+    [...M.querySelectorAll('.lmA .lcap,.lmB .lcap')].forEach(x=>x.style.opacity=(1-lseg(q,.25,.4)).toFixed(3));
+    $('lCc').style.opacity=c.toFixed(3);$('lCc').style.transform='scale('+lmix(.7,1,ce).toFixed(3)+') translateZ('+lmix(-200,0,ce).toFixed(0)+'px)';
+    const rg=lseg(q,.6,.85);$('lRing').style.opacity=(rg>0&&rg<1?(1-rg):0).toFixed(3);$('lRing').style.transform='translate(-50%,-50%) scale('+lmix(.2,3,eOut(rg)).toFixed(3)+')';
+    M.querySelector('#lCc .lcap').style.opacity=lseg(q,.75,.88).toFixed(3);M.style.setProperty('--G',G.toFixed(0)+'px')}
+  // ACT 3: sentence flies together
+  const o3=vis('ls3',.53,.665);if(o3>0){const q=lseg(p,.53,.68);
+    [...M.querySelectorAll('.lw')].forEach((w,i)=>{const a=lseg(q,.04+i*.11,.3+i*.11),e=eBack(a);
+      w.style.transform='translate3d(0,'+lmix(i%2?-120:120,0,e).toFixed(1)+'px,'+lmix(-1400,0,eOut(a)).toFixed(0)+'px) rotateY('+lmix(i%2?75:-75,0,e).toFixed(1)+'deg) rotateX('+lmix(35,0,e).toFixed(1)+'deg)';w.style.opacity=lseg(a,0,.3).toFixed(3);
+      w.querySelector('small').style.opacity=lseg(q,.55+i*.04,.68+i*.04).toFixed(3)});
+    $('lSent').style.transform='rotateX('+(-my*8).toFixed(2)+'deg) rotateY('+(mx*12).toFixed(2)+'deg)';
+    $('lMn').style.opacity=lseg(q,.7,.82).toFixed(3);$('lMn').style.transform='translateY('+lmix(20,0,eOut(lseg(q,.7,.82))).toFixed(1)+'px)'}
+  // ACT 4: egg → pet
+  const o4=vis('ls4',.70,.84);if(o4>0){const q=lseg(p,.68,.84),w=lseg(q,0,.55),b=lseg(q,.55,.68),pt=lseg(q,.58,.8);
+    $('lEo').style.transform='rotate('+(Math.sin(q*70+t*2)*w*w*16).toFixed(2)+'deg) scale('+(1+w*.1+b*.5).toFixed(3)+')';$('lEo').style.opacity=(1-b).toFixed(3);
+    $('lCrk').style.opacity=lseg(q,.25,.5).toFixed(3);
+    $('lPts').style.setProperty('--b',eOut(lseg(q,.55,.8)).toFixed(3));$('lPts').style.opacity=(b>0?1-lseg(q,.7,.88):0).toFixed(3);
+    $('lPet').style.transform='translateY('+(Math.sin(t*3)*6*pt).toFixed(1)+'px) scale('+eBack(pt).toFixed(3)+')';$('lPet').style.opacity=lseg(pt,0,.2).toFixed(3);
+    $('lEgg').style.transform='rotateY('+(mx*14).toFixed(2)+'deg) rotateX('+(-my*8).toFixed(2)+'deg)'}
+  // ACT 5: CTA
+  const o5=vis('ls5',.84,1.2);if(o5>0){const q=lseg(p,.84,.97);
+    const g=M.querySelector('.lgc');g.style.transform='rotateY('+(mx*22+Math.sin(t*.6)*10).toFixed(2)+'deg) rotateX('+(-my*12+8).toFixed(2)+'deg) scale('+lmix(.6,1,eBack(lseg(q,0,.5))).toFixed(3)+')';
+    if(q>.3&&!LND.cnt){LND.cnt=1;M.querySelectorAll('.lnums b').forEach(b=>{const to=+b.dataset.n,t0=performance.now();const f=n=>{const z=Math.min(1,(n-t0)/1100);b.textContent=Math.round(to*eOut(z));if(z<1&&b.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+    M.querySelector('.lnums').style.opacity=lseg(q,.25,.5).toFixed(3);$('lGo').style.opacity=lseg(q,.4,.65).toFixed(3);$('lGo').style.transform='translateY('+lmix(30,0,eOut(lseg(q,.4,.65))).toFixed(1)+'px)'}
+}
+/* ================= 3D world path «Ханзны хот» (web) ================= */
+const WORLD=true;
+const WS={u:0,tu:0,raf:0,step:300,amp:190,ss:130,mx:0,my:0,tmx:0,tmy:0,zoom:0,tz:0,items:[]};
+const wX=u=>Math.sin(u*.62)*WS.amp,wY=u=>-u*WS.step;
+const STAR_IN='<path d="M512 96l118 246 270 36-198 186 50 268-240-130-240 130 50-268-198-186 270-36z"/>';
+function wTop(){return innerWidth>=1100?0:(document.querySelector('#s-path>.top')?.offsetHeight||56)}
+function wCalcU(){const p=$('path');if(!p||!WS.n)return 0;const top=p.getBoundingClientRect().top+scrollY;return lc((scrollY+wTop()-top)/WS.ss,0,WS.n-1)}
+function worldRender(p,cur){WS.amp=innerWidth<760?150:190;if(!$('landM'))document.documentElement.classList.remove('landing');p.classList.add('wpath');const lite=innerWidth<760;const N=lite?4:7;WS.lite=lite;
+  let k=0;const items=[];
+  LESSONS.forEach((l,ui)=>{const [c,cd]=COLORS[ui%COLORS.length];const un=NODES.filter(n=>n.u===ui),ud=un.filter(n=>P.done[n.id]).length;
+    items.push({sign:1,ui,l,c,i:k-.35,ud,un:un.length});
+    un.forEach(n=>{const st=P.done[n.id]?'done':n.i===cur?'cur':n.i<cur?'done':'lock';items.push({n,st,c,cd,i:k,ui});k++})});
+  WS.n=k;let h='',road='';
+  const nodes=items.filter(x=>x.n);
+  for(let j=0;j<nodes.length-1;j++){const a=nodes[j],b=nodes[j+1],x1=wX(a.i),y1=wY(a.i),x2=wX(b.i),y2=wY(b.i),L=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+    road+='<i class="wroad'+(b.st!=='lock'?' lit':'')+'" data-i="'+a.i+'" style="left:'+((x1+x2)/2-L/2).toFixed(1)+'px;top:'+((y1+y2)/2-17).toFixed(1)+'px;width:'+L.toFixed(1)+'px;transform:rotate('+ang.toFixed(2)+'deg)"></i>'}
+  items.forEach((it,ix)=>{const x=wX(it.i),y=wY(it.i);
+    if(it.sign){const side=(Math.round(it.i)%2?1:-1);const sx=x+side*(lite?165:300);
+      h+='<div class="wsign'+(lite?' sm':'')+'" data-i="'+it.i+'" style="left:'+(sx-(lite?95:130))+'px;top:'+(y-150)+'px;--uc:'+it.c+'"><div class="wsp"><small>'+(it.ui+1)+'-р бүлэг</small><b class="nohz"></b><span>'+(it.ud===it.un?'✓':it.ud+' / '+it.un)+'</span></div><i class="wleg"></i><i class="wleg r"></i></div>';return}
+    const n=it.n,s=n.type==='review'?120:138,ch=n.type==='review'?'★':n.chars[0];
+    const col=it.st==='done'?{front:'#ffd27a',s1:'#d8553c',s2:'#3a0f0a'}:it.st==='cur'?{front:'#ffffff',s1:it.c,s2:'#10131c'}:{front:'#7d879e',s1:'#3a4255',s2:'#151924'};
+    h+='<i class="wpad '+it.st+'" data-i="'+it.i+'" style="left:'+(x-82)+'px;top:'+(y-82)+'px;--uc:'+it.c+'"></i>';
+    h+='<button type="button" class="wb '+it.st+'" data-k="'+ix+'" data-i="'+it.i+'" style="left:'+(x-s/2)+'px;top:'+(y-s)+'px;width:'+s+'px;height:'+s+'px;--uc:'+it.c+'" aria-label="'+(n.type==='review'?'Бүлгийн давтлага':'Хичээл: '+n.chars.join(' '))+(it.st==='lock'?' (түгжээтэй)':'')+'">'
+      +g3(ch,{n:it.st==='lock'?Math.max(3,N-2):N,d:6,s,inner:n.type==='review'?STAR_IN:null,...col,cls:it.st==='cur'?'wcur':''})
+      +(it.st==='cur'?'<span class="wbub">ЭХЛЭХ</span><i class="wbeam"></i>':'')+'</button>'});
+  p.innerHTML='<div class="wstage" id="wStage"><div class="wsky"><div class="lstars">'+WS.stars+'</div></div><div class="wplane" id="wPlane"><div class="wfloor"></div>'+road+h+'</div></div>';
+  p.style.height=(k*WS.ss+innerHeight)+'px';WS.items=[...p.querySelectorAll('[data-i]')].map(e=>({e,i:+e.dataset.i,v:-1}));
+  p.querySelectorAll('.wsign').forEach(e=>{const it=items.find(x=>x.sign&&x.i===+e.dataset.i);e.querySelector('b').textContent=it.l.t});
+  p.querySelectorAll('.wb').forEach(b=>{const it=items[+b.dataset.k];b.onclick=()=>{if(it.st==='lock'){b.querySelector('.g3').animate([{translate:'-6px 0'},{translate:'6px 0'},{translate:'0 0'}],{duration:240});return}
+      WS.tu=it.i;WS.tz=1;wKick();const go=()=>startNode(it.n);setTimeout(()=>wipeGo(b.querySelector('.gf')||b,go),380)}});
+  worldPet(p,items.find(x=>x.st==='cur'));
+  WS.tz=0;WS.zoom=0;
+  if(!WS.wired){WS.wired=1;addEventListener('scroll',()=>{if(!$('wPlane'))return;WS.tu=wCalcU();wKick()},{passive:true});addEventListener('resize',()=>{if($('wPlane')){WS.tu=wCalcU();wKick()}});
+    addEventListener('pointermove',e=>{if(!$('wPlane')||e.pointerType!=='mouse')return;WS.tmx=e.clientX/innerWidth*2-1;WS.tmy=e.clientY/innerHeight*2-1;wKick()},{passive:true})}
+  const ci=(items.find(x=>x.st==='cur')||items[items.length-1]).i;
+  if(!renderPath.scrolled){renderPath.scrolled=1;requestAnimationFrame(()=>{const top=p.getBoundingClientRect().top+scrollY;scrollTo(0,top-wTop()+Math.max(0,ci-.1)*WS.ss);WS.u=WS.tu=wCalcU();wKick()})}
+  else{WS.tu=wCalcU();WS.u=WS.tu}
+  wKick(true)}
+function worldPet(p,it){if(!it)return;const x=wX(it.i),y=wY(it.i),side=wX(it.i+.5)>x?-1:1;
+  const el=document.createElement('button');el.type='button';el.className='wpet';el.dataset.i=it.i;el.style.left=(x+side*130-45)+'px';el.style.top=(y-90)+'px';
+  let msg='';if(!petOK()){el.innerHTML=petSVG(0,0);msg='Намайг нээгээрэй!'}else{const hungry=dailyXp()<=0,egg=P.eggs&&P.eggs[0]&&P.eggs[0].xp>=EGG_NEED;el.innerHTML=PX().trip?'':petSVGx(P.pet.sp,Math.max(1,petSt()),{mood:hungry?'sad':'happy'});
+    msg=PX().trip?(tripLeft()>0?'Аялж байна…':'Аяллаас ирлээ!'):giftLeft()?'Бэлэг авчирлаа!':egg?'Өндөг хагарахад бэлэн!':hungry?'Өлсөж байна…':''}
+  if(msg)el.insertAdjacentHTML('beforeend','<span class="wpbub">'+msg+'</span>');
+  el.onclick=()=>{if(petOK())homeOpen();else location.hash='me'};$('wPlane').appendChild(el);WS.items.push({e:el,i:it.i,v:-1})}
+function wKick(force){if(!WS.raf)WS.raf=requestAnimationFrame(wTick)}
+function wTick(now){WS.raf=0;const pl=$('wPlane');if(!pl||$('s-path').hidden)return;
+  WS.u+=(WS.tu-WS.u)*.11;WS.mx+=(WS.tmx-WS.mx)*.07;WS.my+=(WS.tmy-WS.my)*.07;WS.zoom+=(WS.tz-WS.zoom)*.09;
+  const u=WS.u,st=$('wStage'),W=st.clientWidth,H=st.clientHeight;
+  const dx=Math.cos(u*.62)*.62*WS.amp,yaw=Math.atan2(dx,WS.step)*180/Math.PI*.55;
+  const rx=56-WS.my*3-WS.zoom*14,zz=WS.zoom*620,sc=lc(Math.min(W/640,H/720),.5,1);
+  pl.style.setProperty('--wyaw',(-(yaw+WS.mx*5)).toFixed(2)+'deg');pl.style.setProperty('--wtilt',(-(rx-14)).toFixed(2)+'deg');pl.style.setProperty('--wface',(-rx).toFixed(2)+'deg');
+  pl.style.transform='translate3d('+(W/2).toFixed(1)+'px,'+(H*.66).toFixed(1)+'px,'+zz.toFixed(1)+'px) scale3d('+sc.toFixed(3)+','+sc.toFixed(3)+','+sc.toFixed(3)+') rotateX('+rx.toFixed(2)+'deg) rotateZ('+(yaw+WS.mx*5).toFixed(2)+'deg) translate3d('+(-wX(u)).toFixed(1)+'px,'+(-wY(u)).toFixed(1)+'px,0)';
+  for(const it of WS.items){const d=it.i-u;let o=d<-1.4||d>8.5?0:Math.min(1,(d+1.4)/.8,(8.5-d)/2.5);o=Math.round(o*20)/20;if(o!==it.v){it.v=o;it.e.style.opacity=o;it.e.style.visibility=o?'visible':'hidden'}}
+  const busy=Math.abs(WS.tu-WS.u)>.0005||Math.abs(WS.tmx-WS.mx)>.002||Math.abs(WS.tmy-WS.my)>.002||Math.abs(WS.tz-WS.zoom)>.002;
+  if(busy)WS.raf=requestAnimationFrame(wTick)}
 const PLAT=NATIVE&&Capacitor.getPlatform?Capacitor.getPlatform():'web';
 const OAUTH_CB='mn.hanzehlel.app://auth';
 var AUTH={on:false,sb:null,user:null,ready:null,pushT:0,syncing:0,lastPush:''};
@@ -1857,7 +2531,7 @@ function openAuth(first){if(!AUTH.on||AUTH.user)return;const old=$('authM');if(o
   const M=$('authM'),B=$('authB');const close=()=>{M.remove();if(!P.authAsk){P.authAsk=1;save()}};
   M.onclick=e=>{if(e.target===M)close()};
   const fine='<p class="afine">Үргэлжлүүлснээр та <a href="privacy.html" target="_blank" rel="noopener">Нууцлалын бодлого</a>-ыг зөвшөөрч байна.</p>';
-  const main=()=>{B.innerHTML='<div class="authhd"><span class="alogo nohz">汉</span><h3 id="authT">'+(first?'Ханз эхлэлд тавтай морил':'Ахицаа хадгалаарай')+'</h3><p>Нэвтэрвэл ахиц тань хадгалагдаж, утас солиход ч алга болохгүй. Тэргүүлэгчдийн самбарт ч гарна.</p></div>'
+  const main=()=>{B.innerHTML='<div class="authhd"><span class="alogo nohz">汉</span><h3 id="authT">'+(first?'Ханзад тавтай морил':'Ахицаа хадгалаарай')+'</h3><p>Нэвтэрвэл ахиц тань хадгалагдаж, утас солиход ч алга болохгүй. Тэргүүлэгчдийн самбарт ч гарна.</p></div>'
       +(SB.google?'<button type="button" class="abtn" data-p="google">'+GIC+'Google-ээр үргэлжлүүлэх</button>':'')
       +(SB.fb?'<button type="button" class="abtn abfb" data-p="facebook">'+FIC+'Facebook-ээр үргэлжлүүлэх</button>':'')
       +(PLAT==='ios'&&SB.apple?'<button type="button" class="abtn abap" data-p="apple">'+AIC+'Apple-аар үргэлжлүүлэх</button>':'')
@@ -1996,7 +2670,8 @@ const PETS=[
  {k:'golddragon',n:'Алтан луу',r:4,b:'#f2c94c',l:'#fff4c2',d:'#b8860b',p:'#ffb0a0',ear:'horn',pat:'dragon',wing:'#d9a520',q:'#e8cf7a',horn:'#e2483d'},
  {k:'firefox',n:'Галт үнэг',r:4,b:'#e2483d',l:'#ffd166',d:'#8f2820',p:'#ffc2a6',ear:'tri',pat:'fox',eye:'#2a1a12'},
  {k:'cosmic',n:'Сансрын муур',r:5,b:'#3a2f6b',l:'#9a7bff',d:'#f2c94c',p:'#ff8fd0',ear:'tri',pat:'cosmic',eye:'#7fffd4'}];
-const RAR=[['Common','#8a93a6',50],['Uncommon','#1fa577',25],['Rare','#2f8fd8',13],['Epic','#9a5bd6',7],['Legendary','#e0a21a',4],['Secret','#d6457f',1]];
+// blind-box style odds: Secret ≈ 1 in 144 eggs
+const RAR=[['Common','#8a93a6',52],['Uncommon','#1fa577',26],['Rare','#2f8fd8',13.8],['Epic','#9a5bd6',5.5],['Legendary','#e0a21a',2],['Secret','#d6457f',0.7]];
 function rollPet(){let x=Math.random()*100,r=0;for(;r<RAR.length-1;r++){if(x<RAR[r][2])break;x-=RAR[r][2]}const L=PETS.map((p,i)=>i).filter(i=>PETS[i].r===r);return L[Math.random()*L.length|0]}
 const PSTAGE=[[0,'Өндөг'],[0,'Нялх'],[150,'Бага'],[600,'Өсвөр'],[1800,'Том'],[5000,'Домогт']];
 const petStage=fed=>{let s=1;for(let i=1;i<PSTAGE.length;i++)if(fed>=PSTAGE[i][0])s=i;return s};
@@ -2301,9 +2976,74 @@ function eggHalf(top){const ec={k:'#2a2433',w:'#fbf3df',s:'#f2b632'};let s='';
     const edge=(top&&y===cut-1)||(!top&&y===cut);s+='<rect x="'+(x+6)+'" y="'+(y+10)+'" width="1.02" height="1.02" fill="'+(edge&&c!=='k'?'#d9c9a6':ec[c])+'"/>'}));
   return '<svg viewBox="0 0 26 26" shape-rendering="crispEdges" aria-hidden="true">'+s+'</svg>'}
 const CRACKS=['M10 15l1 1 1-1 1 1','M14 12l1 1-1 1 1 1 1-1','M12 18l1-1 1 1 1-1 1 1 1-1','M8 19l1 1 1-1'];
-function shards(box,n,cols){if(RM)return;for(let i=0;i<n;i++){const d=document.createElement('i');const a=Math.random()*Math.PI*2,r=70+Math.random()*90;
+function shards(box,n,cols){if(RM||!box)return;for(let i=0;i<n;i++){const d=document.createElement('i');const a=Math.random()*Math.PI*2,r=70+Math.random()*90;
   d.style.cssText='--dx:'+Math.cos(a)*r+'px;--dy:'+(Math.sin(a)*r-40)+'px;--rt:'+(Math.random()*720-360)+'deg;background:'+cols[i%cols.length]+';animation-delay:'+(Math.random()*.08).toFixed(2)+'s';box.appendChild(d)}
   setTimeout(()=>box.innerHTML='',1400)}
+/* ---------- realistic egg / gift FX ---------- */
+const EZ=[[14,122],[30,110],[46,126],[62,108],[80,126],[98,106],[116,126],[134,108],[152,126],[168,110],[186,122]];
+const EGGP='M100 12 C152 12 180 88 180 148 C180 200 146 230 100 230 C54 230 20 200 20 148 C20 88 48 12 100 12Z';
+function eggArt(rc){const zz=EZ.map(p=>p.join(' ')).join(' L');
+  const art='<path d="'+EGGP+'" fill="url(#egB)"/><path d="'+EGGP+'" fill="url(#egR)"/>'
+    +'<ellipse cx="66" cy="78" rx="9" ry="12" fill="'+rc+'" opacity=".28" transform="rotate(-18 66 78)"/><ellipse cx="128" cy="62" rx="6" ry="8" fill="'+rc+'" opacity=".24"/><ellipse cx="140" cy="150" rx="11" ry="9" fill="'+rc+'" opacity=".26"/><ellipse cx="72" cy="176" rx="8" ry="6" fill="'+rc+'" opacity=".22"/><ellipse cx="106" cy="196" rx="6" ry="5" fill="'+rc+'" opacity=".2"/><circle cx="96" cy="128" r="4" fill="'+rc+'" opacity=".22"/>'
+    +'<path d="'+EGGP+'" fill="url(#egAO)"/><ellipse cx="70" cy="62" rx="16" ry="26" fill="#fff" opacity=".55" transform="rotate(-24 70 62)" filter="url(#egBl)"/><ellipse cx="64" cy="54" rx="5" ry="9" fill="#fff" opacity=".9" transform="rotate(-24 64 54)"/>';
+  const cr=['M80 126 L98 106 L116 126 M98 106 L94 92 L100 84 M116 126 L120 140',
+            'M46 126 L62 108 L80 126 M116 126 L134 108 L152 126 M62 108 L58 96 M134 108 L142 98 L140 90',
+            'M14 122 L30 110 L46 126 M152 126 L168 110 L186 122 M30 110 L26 100 M46 126 L44 140'];
+  return '<svg class="esv" viewBox="0 0 200 240" aria-hidden="true"><defs>'
+   +'<radialGradient id="egB" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#f6e9cc"/><stop offset="1" stop-color="#d8bf93"/></radialGradient>'
+   +'<radialGradient id="egR" cx="85%" cy="80%" r="55%"><stop offset="0" stop-color="'+rc+'" stop-opacity=".45"/><stop offset="1" stop-color="'+rc+'" stop-opacity="0"/></radialGradient>'
+   +'<linearGradient id="egAO" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#6b4f2a" stop-opacity="0"/><stop offset="1" stop-color="#6b4f2a" stop-opacity=".3"/></linearGradient>'
+   +'<filter id="egBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><filter id="egGl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>'
+   +'<clipPath id="egTop"><path d="M0 0 H200 V122 L'+EZ.slice().reverse().map(p=>p.join(' ')).join(' L')+' L0 122Z"/></clipPath>'
+   +'<clipPath id="egBot"><path d="M0 240 H200 V122 L'+EZ.slice().reverse().map(p=>p.join(' ')).join(' L')+' L0 122Z"/></clipPath>'
+   +'<g id="egArt">'+art+'</g></defs>'
+   +'<ellipse class="esh" cx="100" cy="232" rx="62" ry="8" fill="#000" opacity=".35" filter="url(#egBl)"/>'
+   +'<g class="ebot" clip-path="url(#egBot)"><use href="#egArt"/><path d="M'+zz+'" fill="none" stroke="#7a5c34" stroke-width="0" class="eedge"/></g>'
+   +'<g class="etop" clip-path="url(#egTop)"><use href="#egArt"/></g>'
+   +'<g class="ecr">'+cr.map((d,i)=>'<path class="eglow" data-k="'+i+'" d="'+d+'" pathLength="1" stroke="'+rc+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#egGl)"/><path class="eline" data-k="'+i+'" d="'+d+'" pathLength="1" stroke="#5b4224" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>').join('')+'</g></svg>'}
+function fxBits(host,x,y,n,o){if(RM||!host||!host.animate)return;o=o||{};for(let i=0;i<n;i++){const d=document.createElement('i');d.className='fxbit'+(o.cls?' '+o.cls:'');
+    const s=(o.size||10)*(.6+Math.random()*.8);d.style.width=s+'px';d.style.height=(s*(.7+Math.random()*.6))+'px';d.style.left=(x-s/2)+'px';d.style.top=(y-s/2)+'px';
+    const a=(o.ang!=null?o.ang:-Math.PI/2)+(Math.random()-.5)*(o.spread||Math.PI*1.6),v=(o.v||260)*(.55+Math.random()*.7),vx=Math.cos(a)*v,vy=Math.sin(a)*v,g=o.g||900,T=o.t||1.1,rot=(Math.random()-.5)*900;
+    const kf=[];for(let k=0;k<=14;k++){const t=k/14*T;kf.push({transform:'translate('+(vx*t).toFixed(1)+'px,'+(vy*t+.5*g*t*t).toFixed(1)+'px) rotate('+(rot*t).toFixed(0)+'deg)',opacity:k<10?1:1-(k-10)/4})}
+    host.appendChild(d);const an=d.animate(kf,{duration:T*1000,easing:'linear',fill:'forwards'});an.onfinish=()=>d.remove()}}
+function eggCrack(svg,k){svg.querySelectorAll('[data-k="'+k+'"]').forEach(p=>{p.style.strokeDasharray='1';p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'})});
+  svg.querySelectorAll('.eglow').forEach(p=>p.style.opacity=Math.min(1,.35+k*.3))}
+function eggHit(w,k){if(RM||!w.animate)return;w.animate([{transform:'scale(1,1)'},{transform:'scale(1.08,.88)',offset:.18},{transform:'scale(.95,1.07) translateY(-6px)',offset:.45},{transform:'scale(1.02,.98)',offset:.72},{transform:'scale(1,1)'}],{duration:420,easing:'ease-out'})}
+function eggWobble(w){if(RM||!w.animate)return;w.animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:900,easing:'ease-in-out'})}
+function eggSplit(svg,host){if(RM||!svg.animate)return;const t=svg.querySelector('.etop'),b=svg.querySelector('.ebot'),c=svg.querySelector('.ecr'),sh=svg.querySelector('.esh');
+  c.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});
+  const dir=Math.random()<.5?-1:1,kf=[];for(let k=0;k<=16;k++){const s=k/16,tt=s*1.1;kf.push({transform:'translate('+(dir*120*tt).toFixed(1)+'px,'+(-330*tt+520*tt*tt).toFixed(1)+'px) rotate('+(dir*-200*tt).toFixed(0)+'deg)',opacity:s<.75?1:1-(s-.75)/.25})}
+  t.style.transformBox='fill-box';t.style.transformOrigin='50% 100%';t.animate(kf,{duration:1100,easing:'linear',fill:'forwards'});
+  b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';b.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(6px) scale(1.04,.94)',offset:.15},{transform:'translateY(0) scale(1)',offset:.35},{transform:'translateY(0) scale(1)',opacity:1,offset:.7},{transform:'translateY(40px) scale(.9)',opacity:0}],{duration:1300,easing:'ease-in-out',fill:'forwards'});
+  sh&&sh.animate([{opacity:.35},{opacity:0}],{duration:1300,fill:'forwards'})}
+function giftArt(rc){return '<svg class="gsv" viewBox="0 0 200 200" aria-hidden="true"><defs>'
+   +'<linearGradient id="gfF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2594c"/><stop offset="1" stop-color="#c7362c"/></linearGradient>'
+   +'<linearGradient id="gfS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b52f26"/><stop offset="1" stop-color="#8d221b"/></linearGradient>'
+   +'<linearGradient id="gfT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a6d"/><stop offset="1" stop-color="#e2483d"/></linearGradient>'
+   +'<linearGradient id="gfR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f7c948"/><stop offset="1" stop-color="#d9a520"/></linearGradient>'
+   +'<filter id="gfBl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>'
+   +'<ellipse class="gsh" cx="104" cy="186" rx="76" ry="9" fill="#000" opacity=".35" filter="url(#gfBl)"/>'
+   +'<g class="gbody"><path d="M34 98 H140 V180 H34Z" fill="url(#gfF)"/><path d="M140 98 L172 84 V164 L140 180Z" fill="url(#gfS)"/>'
+   +'<path d="M78 98 H96 V180 H78Z" fill="url(#gfR)"/><path d="M150 93.6 L160 89.3 V169 L150 175Z" fill="#c9951c"/>'
+   +'<path d="M34 98 H140 V108 H34Z" fill="#000" opacity=".14"/><path d="M140 98 L172 84 V92 L140 106Z" fill="#000" opacity=".16"/></g>'
+   +'<path class="gseam" d="M32 98 H140 L174 84" stroke="'+rc+'" stroke-width="5" fill="none" filter="url(#gfBl)" opacity="0"/>'
+   +'<g class="glid3"><path d="M26 78 H146 V100 H26Z" fill="url(#gfF)"/><path d="M146 78 L180 63 V85 L146 100Z" fill="url(#gfS)"/><path d="M26 78 L60 63 H180 L146 78Z" fill="url(#gfT)"/>'
+   +'<path d="M76 78 H98 V100 H76Z" fill="url(#gfR)"/><path d="M76 78 L110 63 H132 L98 78Z" fill="#ffd866"/><path d="M146 78 L180 63 V70 L146 85Z" fill="#000" opacity=".0"/><path d="M152 75.4 L164 70.2 V92 L152 97.4Z" fill="#c9951c"/>'
+   +'<path d="M40 70.6 L52 65.3 H170 L158 70.6Z" fill="#ffd866" opacity=".0"/>'
+   +'<g class="gbow"><path d="M104 66 C82 40 58 44 66 62 C70 72 92 70 104 66Z" fill="url(#gfR)"/><path d="M104 66 C126 40 152 46 142 64 C136 74 116 70 104 66Z" fill="url(#gfR)"/><path d="M104 66 C88 54 74 54 74 60" stroke="#c9951c" stroke-width="2" fill="none"/><path d="M104 66 C120 54 134 56 136 62" stroke="#c9951c" stroke-width="2" fill="none"/>'
+   +'<path d="M100 68 L90 90 L96 88 L98 96Z" fill="#e0ae2e"/><path d="M108 68 L120 88 L114 87 L113 95Z" fill="#e0ae2e"/><ellipse cx="104" cy="66" rx="9" ry="7" fill="#f7c948"/><ellipse cx="101" cy="64" rx="3" ry="2" fill="#fff6c8"/></g>'
+   +'<path d="M30 80 H60" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/></g></svg><i class="gbeam"></i>'}
+function giftOpenFX(M){const B=$('gB'),sv=B&&B.querySelector('.gsv');if(RM||!sv||!sv.animate)return 0;
+  const lid=sv.querySelector('.glid3'),seam=sv.querySelector('.gseam'),body=sv.querySelector('.gbody'),bow=sv.querySelector('.gbow');
+  B.style.animation='none';
+  B.animate([{transform:'translate(0,0) scale(1,1)'},{transform:'translate(0,8px) scale(1.06,.9)',offset:.2},{transform:'translate(-4px,6px) scale(1.05,.92) rotate(-2deg)',offset:.35},{transform:'translate(4px,6px) scale(1.05,.92) rotate(2deg)',offset:.5},{transform:'translate(-5px,6px) scale(1.06,.9) rotate(-3deg)',offset:.65},{transform:'translate(5px,6px) scale(1.06,.9) rotate(3deg)',offset:.8},{transform:'translate(0,-4px) scale(.97,1.05)'}],{duration:650,easing:'ease-in-out',fill:'forwards'});
+  seam.animate([{opacity:0},{opacity:.4,offset:.5},{opacity:1}],{duration:650,fill:'forwards'});
+  setTimeout(()=>{lid.style.transformBox='fill-box';lid.style.transformOrigin='50% 50%';const kf=[];for(let k=0;k<=16;k++){const t=k/16*1.05;kf.push({transform:'translate('+(150*t).toFixed(1)+'px,'+(-260*t+520*t*t).toFixed(1)+'px) rotate('+(200*t).toFixed(0)+'deg)',opacity:k<8?1:Math.max(0,1-(k-8)/5)})}
+    lid.animate(kf,{duration:1050,easing:'linear',fill:'forwards'});seam.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});
+    const bm=B.querySelector('.gbeam');bm&&bm.animate([{transform:'translateX(-50%) scaleY(0)',opacity:0},{transform:'translateX(-50%) scaleY(1)',opacity:1,offset:.35},{transform:'translateX(-50%) scaleY(1.1)',opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+    const r=B.getBoundingClientRect(),h=M.querySelector('.fxs').getBoundingClientRect();fxBits(M.querySelector('.fxs'),r.left-h.left+r.width*.45,r.top-h.top+r.height*.45,16,{cls:'spk',size:9,v:300,spread:Math.PI*1.2,g:700,t:1.2});
+    setTimeout(()=>body.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(40px)',opacity:0}],{duration:700,easing:'ease-in',fill:'forwards'}),650)},650);
+  return 650}
 function hatchShow(sp,res,own,onMain){const S=PETS[sp],A=PAB[S.k],C=RAR[S.r][1];const st=res==='star'||res==='food'?Math.max(1,petStage((own||{}).fed|0)):1;
   let body;
   if(res==='first'||res==='new')body='<p><b>Шинэ амьтан!</b> Чадвар нь <b>«'+esc(A.n)+'»</b>: '+esc(A.d)+'</p>';
@@ -2311,21 +3051,22 @@ function hatchShow(sp,res,own,onMain){const S=PETS[sp],A=PAB[S.k],C=RAR[S.r][1];
   else body='<p>'+esc(S.n)+' бүх одоо цуглуулсан тул <b>150 XP-ийн амттан</b> болж хувирлаа.</p>';
   const btns=res==='new'?'<div class="row3"><button type="button" class="btn" id="hLater">Дараа</button><button type="button" class="btn go" id="hMain">Гол амьтан болгох</button></div>':'<button type="button" class="btn go" id="hLater" style="width:100%">'+(res==='first'?'Танилцлаа!':'Сайхан байна!')+'</button>';
   document.body.insertAdjacentHTML('beforeend','<div class="rmodal fxm r'+S.r+'" id="hatchM" role="dialog" aria-modal="true" aria-labelledby="hT" style="--rc:'+C+'"><div class="fxs" id="hX"><div class="hrays"></div><div class="hglow" id="hG"></div>'
-    +'<div class="hegg" id="hEgg"><div class="eh">'+eggHalf(true)+'</div><div class="eh hb">'+eggHalf(false)+'</div><svg class="hcr" viewBox="0 0 26 26" id="hCr"></svg></div>'
+    +'<div class="hegg v2" id="hEgg"><div class="eggw" id="hEw">'+eggArt(C)+'</div><svg class="hcr" viewBox="0 0 26 26" id="hCr" hidden></svg></div>'
     +'<div class="hpet" id="hPet">'+petSVG(sp,st,{mood:'happy'})+'</div><div class="hshards" id="hSh"></div><div class="htap" id="hTap">Өндөг дээр дар!</div></div>'
     +'<div class="repbox fxcard" id="hCard"><span class="rtag" style="background:'+C+'">'+RAR[S.r][0]+'</span><h3 id="hT">'+esc(S.n)+'</h3>'+body+btns+'</div><div class="fxflash" id="hFl"></div></div>');
   const M=$('hatchM'),egg=$('hEgg'),G=$('hG');let hits=0,done=false,idle;
-  const reveal=()=>{if(done)return;done=true;clearTimeout(idle);$('hTap').remove();
+  const reveal=()=>{if(done)return;done=true;clearTimeout(idle);$('hTap')?.remove();
     M.classList.add('boom');tone([[300,0,.08,'triangle'],[450,.06,.08,'triangle'],[700,.12,.1,'triangle']]);
-    setTimeout(()=>{M.classList.add('open');shards($('hSh'),22,['#fbf3df','#f2b632',C,'#fff']);
+    setTimeout(()=>{M.classList.add('open');{const sv=egg.querySelector('.esv'),fx=M.querySelector('.fxs');eggSplit(sv,fx);const r=egg.getBoundingClientRect(),h=fx.getBoundingClientRect();fxBits(fx,r.left-h.left+r.width/2,r.top-h.top+r.height*.5,18,{cls:'shell',size:13,v:340,g:1000,t:1.3,spread:Math.PI*1.5});fxBits(fx,r.left-h.left+r.width/2,r.top-h.top+r.height*.5,14,{cls:'spk',size:7,v:280,g:500,t:1.2,spread:Math.PI*2})}
       if(!RM){const L=fxLayer(),r=$('hPet').getBoundingClientRect();confetti(L,r.left+r.width/2,r.top+r.height/2,S.r>=3?60:34,1.1);setTimeout(()=>L.remove(),2200)}
       setTimeout(()=>petCry(sp,true),250);
       if(S.r>=4)tone([[523,.1,.14],[659,.22,.14],[784,.34,.14],[1047,.46,.5],[1319,.62,.6]]);else if(S.r>=2)tone([[660,.1,.1],[880,.2,.12],[1175,.32,.3]]);
       setTimeout(()=>M.classList.add('card'),700)},RM?0:520)};
-  const hit=()=>{if(done)return;hits++;clearTimeout(idle);egg.classList.remove('hit');void egg.offsetWidth;egg.classList.add('hit');
-    $('hCr').insertAdjacentHTML('beforeend','<path d="'+CRACKS[hits-1]+'" class="ck"/>');G.style.opacity=(.25+hits*.25);M.style.setProperty('--hl',hits);
-    tone([[380+hits*160,0,.07,'triangle']]);shards($('hSh'),5,['#fbf3df','#f2b632']);
+  const hit=()=>{if(done||!$('hCr'))return;hits++;clearTimeout(idle);egg.classList.remove('hit');void egg.offsetWidth;egg.classList.add('hit');
+    const sv=egg.querySelector('.esv'),fx=M.querySelector('.fxs');eggCrack(sv,hits-1);eggHit($('hEw'),hits);G.style.opacity=(.25+hits*.25);M.style.setProperty('--hl',hits);
+    tone([[380+hits*160,0,.07,'triangle']]);{const r=egg.getBoundingClientRect(),h=fx.getBoundingClientRect();fxBits(fx,r.left-h.left+r.width*(.42+Math.random()*.16),r.top-h.top+r.height*.5,5+hits*2,{cls:'shell',size:11,v:220,g:950,t:1})}
     if(hits>=3)setTimeout(reveal,120);else idle=setTimeout(hit,2600)};
+  const wob=setInterval(()=>{if(done||!$('hEw')){clearInterval(wob);return}eggWobble($('hEw'))},2300);
   egg.onclick=hit;$('hX').onclick=e=>{if(e.target!==egg&&!egg.contains(e.target))hit()};idle=setTimeout(hit,2600);if(RM)reveal();
   const close=()=>{M.remove();if(location.hash==='#me')renderMe()};
   $('hLater').onclick=close;const hm=$('hMain');if(hm)hm.onclick=()=>{M.remove();onMain&&onMain()}}
@@ -2349,11 +3090,11 @@ function openGift(){if(!giftLeft()||$('giftM'))return;const g=rollGift();applyGi
   else{big='<span class="gbig ic2" style="color:'+G.c+'">'+G.ic()+'</span>';inner='<p>'+esc(giftText(g))+'</p>'}
   if(!acts)acts='<button type="button" class="btn go" id="giftOk" style="width:100%">'+(giftLeft()?'Дараагийн бэлэг':'Баярлалаа!')+'</button>';
   document.body.insertAdjacentHTML('beforeend','<div class="rmodal fxm gm" id="giftM" role="dialog" aria-modal="true" aria-labelledby="giftT" style="--rc:'+G.c+'"><div class="fxs" id="gX"><div class="hrays"></div><div class="hglow"></div>'
-    +'<div class="gbox2" id="gB"><span class="glid">'+GLID+'</span><span class="gbase">'+GBASE+'</span></div><div class="gitem">'+big+'</div><div class="hshards" id="gSh"></div><div class="htap" id="gTap">Бэлэг дээр дар!</div></div>'
+    +'<div class="gbox2 v2" id="gB">'+giftArt(G.c)+'</div><div class="gitem">'+big+'</div><div class="hshards" id="gSh"></div><div class="htap" id="gTap">Бэлэг дээр дар!</div></div>'
     +'<div class="repbox fxcard"><span class="rtag" style="background:'+G.c+'">Бэлэг</span><h3 id="giftT">'+esc(G.n)+(g.k==='hint'?' ×'+g.n:'')+'</h3>'+inner+acts+'</div><div class="fxflash"></div></div>');
   const M=$('giftM'),B=$('gB');let done=false;
-  const open=()=>{if(done)return;done=true;clearTimeout(idle);$('gTap').remove();B.classList.add('shk');tone([[520,0,.06,'triangle'],[600,.15,.06,'triangle'],[700,.3,.06,'triangle']]);
-    setTimeout(()=>{M.classList.add('open');shards($('gSh'),18,['#f7c948','#e2483d',G.c,'#fff']);tone([[784,0,.12],[988,.1,.12],[1175,.2,.12],[1568,.32,.4]]);
+  const open=()=>{if(done)return;done=true;clearTimeout(idle);$('gTap')?.remove();const fxd=giftOpenFX(M);if(!fxd)B.classList.add('shk');tone([[520,0,.06,'triangle'],[600,.15,.06,'triangle'],[700,.3,.06,'triangle']]);
+    setTimeout(()=>{M.classList.add('open');tone([[784,0,.12],[988,.1,.12],[1175,.2,.12],[1568,.32,.4]]);
       if(!RM){const L=fxLayer(),r=M.querySelector('.gitem').getBoundingClientRect();confetti(L,r.left+r.width/2,r.top+r.height/2,40,1);setTimeout(()=>L.remove(),2000)}
       setTimeout(()=>{M.classList.add('card');if(g.k==='char'){const wb=$('gWb');const w=wb&&writer(wb,g.ch,120,{showCharacter:false,showOutline:true});if(w){w.animateCharacter();wb.onclick=()=>w.animateCharacter()}say(g.ch)}},650)},RM?0:650)};
   B.onclick=open;$('gX').onclick=open;const idle=setTimeout(open,3500);if(RM)open();
@@ -2372,7 +3113,7 @@ function remindText(d){const opts=[];if(petOK())opts.push(petNm()+' өлсөж �
 async function notifSync(){if(!NATIVE)return;try{const L=lnP();await L.cancel({notifications:[0,1,2,3,4,5,6].map(i=>({id:100+i}))});
   if(P.remind===false||!(P.xp>0))return;const t=(P.remindAt||'20:00').split(':').map(Number),now=new Date(),list=[];
   for(let d=0;d<7;d++){const at=new Date();at.setDate(at.getDate()+d);at.setHours(t[0],t[1]||0,0,0);if(at<=now)continue;if(d===0&&dailyXp()>0)continue;
-    list.push({id:100+d,title:'Ханз эхлэл',body:remindText(d),schedule:{at,allowWhileIdle:false},isExactNotification:false})}
+    list.push({id:100+d,title:'Ханз',body:remindText(d),schedule:{at,allowWhileIdle:false},isExactNotification:false})}
   if(list.length)await L.schedule({notifications:list})}catch(e){}}
 const notifSoon=()=>{clearTimeout(NOTT);NOTT=setTimeout(notifSync,3000)};
 function remindRow(){if(!NATIVE)return '';const v=P.remind===false?'off':(P.remindAt||'20:00');const hrs=['07:00','08:00','09:00','12:00','18:00','19:00','20:00','21:00','22:00'];
@@ -2401,13 +3142,13 @@ const ico=(k,sz)=>'<span class="ico" style="width:'+(sz||24)+'px;height:'+(sz||2
 /* ================= TOP STAT POPOVERS (streak · XP · hearts) ================= */
 function statPop(k,anchor){const old=$('sPop');if(old){const same=old.dataset.k===k;spClose();if(same)return}
   const el=document.createElement('div');el.className='spop';el.id='sPop';el.dataset.k=k;el.setAttribute('role','dialog');el.innerHTML='<i class="sparr"></i><div class="spin" id="spIn"></div>';document.body.appendChild(el);
-  spFill(k);const r=anchor.getBoundingClientRect(),W=Math.min(340,innerWidth-20),left=Math.max(10,Math.min(innerWidth-W-10,r.left+r.width/2-W/2));
-  el.style.width=W+'px';el.style.left=left+'px';el.style.top=(r.bottom+10)+'px';el.querySelector('.sparr').style.left=(r.left+r.width/2-left-9)+'px';
+  spFill(k);spCount(el);el.addEventListener('pointerenter',()=>clearTimeout(spHT));el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')spLeave()});const r=anchor.getBoundingClientRect(),W=Math.min(340,innerWidth-20),left=Math.max(10,Math.min(innerWidth-W-10,r.left+r.width/2-W/2));
+  el.style.width=W+'px';el.style.left=left+'px';el.style.top=(r.bottom+10)+'px';el.querySelector('.sparr').style.left=(r.left+r.width/2-left-9)+'px';el.style.transformOrigin=(r.left+r.width/2-left)+'px -10px';
   setTimeout(()=>{document.addEventListener('pointerdown',spOut,true);document.addEventListener('keydown',spKey)},0);
   if(k==='hearts'){clearInterval(statPop.iv);statPop.iv=setInterval(()=>{if(!$('sPop'))return clearInterval(statPop.iv);const t=$('spT');if(t)spFill('hearts')},1000)}}
 function spOut(e){const p=$('sPop');if(p&&!p.contains(e.target)&&!e.target.closest('.chips>span'))spClose()}
 function spKey(e){if(e.key==='Escape')spClose()}
-function spClose(){const p=$('sPop');if(p)p.remove();clearInterval(statPop.iv);document.removeEventListener('pointerdown',spOut,true);document.removeEventListener('keydown',spKey)}
+function spClose(){const p=$('sPop');if(p){p.removeAttribute('id');p.querySelector('#spIn')?.removeAttribute('id');p.classList.add('out');p.style.pointerEvents='none';setTimeout(()=>p.remove(),RM?0:190)}clearTimeout(spHT);clearInterval(statPop.iv);document.removeEventListener('pointerdown',spOut,true);document.removeEventListener('keydown',spKey)}
 function spFill(k){const B=$('spIn');if(!B)return;
   if(k==='streak'){const n=streakNow(),done=P.streak.last===today(),xl=P.xplog||{},wd=['Да','Мя','Лх','Пү','Ба','Бя','Ня'];
     const t=new Date(today()+'T00:00'),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));let row='';
@@ -2434,8 +3175,17 @@ function spFill(k){const B=$('spIn');if(!B)return;
     const a=$('spPro');if(a)a.onclick=()=>{spClose();location.hash='pro'};
     const b=$('spPrac');if(b)b.onclick=()=>{spClose();startPractice()};
     const c=$('spAd');if(c)c.onclick=async()=>{c.disabled=true;if(await adShow()){adDay().heart++;P.hearts.n=Math.min(5,(P.hearts.n|0)+1);P.hearts.t=Date.now();save();$('tHearts').textContent=hearts();spFill('hearts')}else c.disabled=false}}}
+let spHT=0;const HOV=matchMedia('(hover:hover) and (pointer:fine)');
+function spLeave(){clearTimeout(spHT);spHT=setTimeout(()=>{const p=$('sPop');if(p&&p.dataset.hov&&!p.matches(':hover')&&!document.querySelector('.chips>span.tap:hover'))spClose()},280)}
+function spCount(root){if(RM)return;root.querySelectorAll('.spbig').forEach(b=>{const to=parseInt(b.textContent,10);if(!(to>0))return;const t0=performance.now(),D=Math.min(900,350+to*2);b.textContent='0';
+  const f=t=>{const q=Math.min(1,(t-t0)/D),e=1-Math.pow(1-q,3);b.textContent=Math.round(to*e);if(q<1&&b.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function statPopWire(){document.querySelectorAll('.chips>span').forEach(el=>{const k=el.classList.contains('f')?'streak':el.classList.contains('xp')?'xp':el.classList.contains('h')?'hearts':null;if(!k)return;
-  el.classList.add('tap');el.setAttribute('role','button');el.tabIndex=0;el.onclick=()=>statPop(k,el);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();statPop(k,el)}}})}
+  el.classList.add('tap');el.setAttribute('role','button');el.tabIndex=0;
+  el.onclick=()=>{const p=$('sPop');if(p&&p.dataset.k===k&&p.dataset.hov){delete p.dataset.hov;return}statPop(k,el)};
+  if(!el._hv){el._hv=1;
+    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!HOV.matches)return;clearTimeout(spHT);const o=$('sPop');if(o&&o.dataset.k===k)return;
+      spHT=setTimeout(()=>{const o2=$('sPop');if(o2&&o2.dataset.k===k)return;if(o2&&!o2.dataset.hov)return;statPop(k,el);const p=$('sPop');if(p)p.dataset.hov=1},o?40:120)});
+    el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')spLeave()})}el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();statPop(k,el)}}})}
 /* ================= PET PERSONALITY (consistent temperament) =================
    Every pet has 3 traits (one from its species + two of its own). The traits set
    temperament dimensions (0..1); every behaviour, reply, sleep habit and indoor/
@@ -2611,7 +3361,7 @@ function tripCheck(){const X=PX();if(!X.trip||Date.now()<X.trip.t1||$('tripM'))r
   document.body.insertAdjacentHTML('beforeend','<div class="rmodal" id="tripM" role="dialog" aria-modal="true"><div class="repbox tripbox"><h3>'+esc(petNm())+' '+esc(c.fr)+' ирлээ!</h3>'+postcardHTML(c,gl)+'<div class="pcbtns"><button type="button" class="btn" id="tripSay">Дуудлага сонсох</button><button type="button" class="btn go" id="tripOk">Цомогт хадгалах</button></div></div></div>');
   if(!RM){const L=fxLayer();confetti(L,innerWidth/2,innerHeight*.35,40,1.2);setTimeout(()=>L.remove(),1800)}
   $('tripSay').onclick=()=>{try{say(c.zh)}catch(e){}};
-  $('tripOk').onclick=()=>{$('tripM').remove();if($('homeM'))homeRender();else if(location.hash==='#me')renderMe()};return true}
+  $('tripOk').onclick=()=>{$('tripM')?.remove();if($('homeM'))homeRender();else if(location.hash==='#me')renderMe()};return true}
 function showCard(i){const c=CITIES[i];if(!c||$('tripM'))return;document.body.insertAdjacentHTML('beforeend','<div class="rmodal" id="tripM" role="dialog" aria-modal="true"><div class="repbox tripbox">'+postcardHTML(c,'<p class="muted">Нийт '+(PX().pc[c.id]|0)+' удаа очсон.</p>')+'<div class="pcbtns"><button type="button" class="btn" id="tripSay">Дуудлага сонсох</button><button type="button" class="btn go" id="tripOk">Хаах</button></div></div></div>');
   const m=$('tripM');m.onclick=e=>{if(e.target===m)m.remove()};$('tripSay').onclick=()=>{try{say(c.zh)}catch(e){}};$('tripOk').onclick=()=>m.remove()}
 
@@ -2714,18 +3464,47 @@ function roomSVG(ON){const w=WX||wxGuess(),night=isDark(),k=w.k;const sky=night?
 const BED='<svg viewBox="0 0 120 54" aria-hidden="true"><ellipse cx="60" cy="44" rx="56" ry="9" fill="#3B2416" opacity=".25"/><ellipse cx="60" cy="36" rx="56" ry="15" fill="#24507F"/><ellipse cx="60" cy="31" rx="56" ry="15" fill="#2F6FA8"/><ellipse cx="60" cy="29" rx="44" ry="10" fill="#5B9BD5"/><ellipse cx="60" cy="30" rx="50" ry="12.5" fill="none" stroke="#E8B04A" stroke-width="1.6" stroke-dasharray="3 3"/><ellipse cx="60" cy="27" rx="30" ry="5" fill="#fff" opacity=".18"/></svg>';
 function bowlSVG(full){return '<svg viewBox="0 0 40 24" aria-hidden="true"><ellipse cx="20" cy="21" rx="17" ry="3" fill="#3B2416" opacity=".25"/>'+(full?'<ellipse cx="20" cy="9" rx="13" ry="5.5" fill="#E8B04A"/><circle cx="14" cy="7.5" r="3" fill="#F7E3B5"/><circle cx="21" cy="6" r="3.2" fill="#FBF1DD"/><circle cx="27" cy="8.5" r="2.6" fill="#F0D49C"/>':'')+'<path d="M4 10 h32 q-2 10 -16 10 q-14 0 -16 -10z" fill="#F7F3EA"/><path d="M5.5 13 h29" stroke="#2F6FA8" stroke-width="2"/><path d="M9 16.5 h22" stroke="#2F6FA8" stroke-width="1" stroke-dasharray="2 2"/><ellipse cx="20" cy="10" rx="16" ry="2.6" fill="#E9E1CF" stroke="#2F6FA8" stroke-width="1.2"/></svg>'}
 const BALL='<svg viewBox="0 0 20 22" aria-hidden="true"><ellipse cx="10" cy="20.5" rx="7" ry="1.6" fill="#3B2416" opacity=".25"/><circle cx="10" cy="10" r="9" fill="#F7F3EA"/><path d="M10 1a9 9 0 0 1 0 18a5 9 0 0 0 0-18z" fill="#D9362F"/><path d="M1.2 8.5q8.8 3 17.6 0v3q-8.8 3-17.6 0z" fill="#E8B04A"/><circle cx="10" cy="10" r="9" fill="none" stroke="#5A2E14" stroke-width="1.1"/><ellipse cx="6.5" cy="5.5" rx="2.4" ry="1.4" fill="#fff" opacity=".7"/></svg>';
-function houseMini(L){L=L||petWhere();const night=isDark(),cold=(WX||wxGuess()).cold,away=L.w==='away',lit=L.w==='in'&&!L.sleep;
-  const win=x=>'<rect x="'+x+'" y="55" width="20" height="18" rx="1.5" fill="#F7F2EA"/><rect x="'+(x+2.5)+'" y="57.5" width="15" height="13" fill="'+(lit?'#FFD27A':night?'#2B3358':'#9FB7C9')+'"/><rect x="'+(x+9.2)+'" y="57.5" width="1.6" height="13" fill="#F7F2EA"/><rect x="'+(x+2.5)+'" y="63.2" width="15" height="1.6" fill="#F7F2EA"/><rect x="'+(x-1.5)+'" y="72.5" width="23" height="3" rx="1" fill="#E9DCC7"/>';
-  let pet='';if(lit&&petOK()){pet='<clipPath id="hmClip"><rect x="30.5" y="57.5" width="15" height="13"/></clipPath><g clip-path="url(#hmClip)"><g class="mpeek">'+petCur('happy').replace('<svg ','<svg x="29" y="57" width="18" height="18" ')+'</g></g>'}
-  return '<svg viewBox="0 0 120 104" aria-hidden="true"><ellipse cx="60" cy="99" rx="52" ry="5" fill="#2E4A1E" opacity=".22"/>'
-    +'<rect x="78" y="16" width="10" height="20" fill="#B5523C"/><rect x="76.5" y="14" width="13" height="4" rx="1" fill="#8E3B2C"/>'+(L.w!=='in'?'':'<g class="smoke" fill="#fff" opacity=".7"><circle cx="83" cy="9" r="3"/><circle cx="87" cy="3" r="4"/></g>')
-    +'<rect x="20" y="42" width="80" height="55" fill="#FBEBD0"/>'+[52,62,72,82].map(y=>'<line x1="20" y1="'+y+'" x2="100" y2="'+y+'" stroke="#E4CFAC" stroke-width=".8"/>').join('')+'<rect x="18.5" y="42" width="3.5" height="55" fill="#C98A4F"/><rect x="98" y="42" width="3.5" height="55" fill="#C98A4F"/>'
-    +'<path d="M10 46 L60 12 L110 46Z" fill="#B8433A"/><path d="M8 47 L60 10 L112 47" fill="none" stroke="#7E2F24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'+(cold?'<path d="M14 44 L60 13 L106 44 L100 43 Q80 28 60 17 Q40 28 20 43Z" fill="#fff" opacity=".92"/>':'')
-    +'<circle cx="60" cy="31" r="5.5" fill="#F7F2EA"/><circle cx="60" cy="31" r="4" fill="'+(lit?'#FFD27A':night?'#2B3358':'#9FB7C9')+'"/>'
-    +win(28)+win(72)+pet
-    +'<path d="M51 97 V73 a9 9 0 0 1 18 0 V97Z" fill="#2F6FA8"/><circle cx="66" cy="86" r="1.3" fill="#E8B04A"/><path d="M48 97 h24 l3 4 h-30Z" fill="#CDBBA3"/>'
-    +'<ellipse cx="22" cy="96" rx="10" ry="6" fill="'+(cold?'#E3ECF4':'#4E9E4A')+'"/><ellipse cx="98" cy="96" rx="9" ry="5.5" fill="'+(cold?'#E3ECF4':'#58A851')+'"/>'
-    +(lit?'<circle cx="38" cy="64" r="16" fill="#FFD27A" opacity=".22"/><circle cx="82" cy="64" r="16" fill="#FFD27A" opacity=".22"/>':'')+(L.sleep?'<text x="92" y="34" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif" class="zz">z<tspan dx="1" dy="-5" font-size="9">z</tspan></text>':'')+'</svg>'}
+function houseMini(L){L=L||petWhere();const night=isDark(),cold=(WX||wxGuess()).cold,lit=L.w==='in'&&!L.sleep;
+  const gl=lit?'#FFD27A':night?'#2B3358':'#A9C4D8',gl2=lit?'#FFB648':night?'#1E2647':'#8DAEC6';
+  const win=(x,y)=>'<rect x="'+(x-1.5)+'" y="'+(y-1.5)+'" width="19" height="17" rx="2" fill="#FFF8EC"/><rect x="'+x+'" y="'+y+'" width="16" height="14" fill="'+gl+'"/><path d="M'+x+' '+(y+14)+' L'+(x+16)+' '+y+' V'+(y+14)+'Z" fill="'+gl2+'" opacity=".55"/><rect x="'+(x+7.2)+'" y="'+y+'" width="1.6" height="14" fill="#FFF8EC"/><rect x="'+x+'" y="'+(y+6.2)+'" width="16" height="1.6" fill="#FFF8EC"/><rect x="'+(x-3)+'" y="'+(y+14.5)+'" width="22" height="3" rx="1" fill="'+(cold?'#fff':'#E4D3B6')+'"/>';
+  let pet='';if(lit&&petOK()){pet='<clipPath id="hmClip"><rect x="27" y="58" width="16" height="14"/></clipPath><g clip-path="url(#hmClip)"><g class="mpeek">'+petCur('happy').replace('<svg ','<svg x="26" y="57" width="18" height="18" ')+'</g></g>'}
+  return '<svg viewBox="0 0 130 108" aria-hidden="true"><defs>'
+    +'<linearGradient id="hmWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(night?'#C9B89C':'#FCEFD8')+'"/><stop offset="1" stop-color="'+(night?'#A8977C':'#F1DDBA')+'"/></linearGradient>'
+    +'<linearGradient id="hmSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+(night?'#8F7F68':'#E3C99E')+'"/><stop offset="1" stop-color="'+(night?'#7A6B57':'#D2B486')+'"/></linearGradient>'
+    +'<linearGradient id="hmRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(night?'#9A3A33':'#D4513F')+'"/><stop offset="1" stop-color="'+(night?'#6E2722':'#A83A2E')+'"/></linearGradient>'
+    +'<linearGradient id="hmAO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1a" stop-opacity=".28"/><stop offset="1" stop-color="#3a2a1a" stop-opacity="0"/></linearGradient>'
+    +'<radialGradient id="hmLit" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient></defs>'
+    // ground shadow
+    +'<path d="M10 101 Q40 95 86 96 L122 92 Q128 97 118 101 Q70 108 14 105Z" fill="#0d1a10" opacity=".22"/>'
+    // chimney (behind roof plane, on side)
+    +'<path d="M93 18 h9 v22 h-9Z" fill="'+(night?'#7a3328':'#B5523C')+'"/><path d="M102 18 l4 -1.5 v21 l-4 1.5Z" fill="'+(night?'#5c251d':'#8E3B2C')+'"/><path d="M91.5 15.5 h12 l4 -1.5 v3.5 l-4 1.5 h-12Z" fill="'+(night?'#5c251d':'#7E2F24')+'"/>'+(cold?'<path d="M91.5 15.5 h12 l4-1.5 c-3-2-12-2-16 1.5Z" fill="#fff"/>':'')
+    +(L.w!=='in'?'':'<g class="smoke" fill="#fff" opacity=".7"><circle cx="98" cy="9" r="3"/><circle cx="102" cy="3" r="4"/></g>')
+    // side wall
+    +'<path d="M82 52 L114 45 V91 L82 98Z" fill="url(#hmSide)"/><path d="M82 52 L114 45 V52 L82 59Z" fill="#3a2a1a" opacity=".18"/>'
+    +'<path d="M91 64 l14 -3 v13 l-14 3Z" fill="#FFF8EC"/><path d="M92.5 65.2 l11 -2.4 v10 l-11 2.4Z" fill="'+gl+'"/><path d="M98 64 v10.6" stroke="#FFF8EC" stroke-width="1.3"/>'
+    // front wall
+    +'<path d="M16 52 L49 27 L82 52 V98 H16Z" fill="url(#hmWall)"/>'+[62,70,78,86].map(y=>'<line x1="16" y1="'+y+'" x2="82" y2="'+y+'" stroke="'+(night?'#9a8a70':'#E6CFA9')+'" stroke-width=".7"/>').join('')
+    +'<path d="M16 52 L49 27 L82 52 V60 L49 35 L16 60Z" fill="url(#hmAO)"/>'
+    +'<rect x="14.5" y="52" width="3" height="46" fill="'+(night?'#8a6640':'#C98A4F')+'"/><rect x="80.5" y="52" width="3" height="46" fill="'+(night?'#6e5233':'#B47A42')+'"/>'
+    +'<rect x="14" y="95" width="70" height="4" fill="'+(night?'#5f5448':'#B9A68A')+'"/><path d="M84 95 l30 -6.5 v4 l-30 6.5Z" fill="'+(night?'#4e453b':'#9C8A70')+'"/>'
+    // roof plane + gable trim
+    +'<path d="M49 25 L83 17 L119 44 L85 53Z" fill="url(#hmRoof)"/>'+[0,1,2,3,4].map(i=>{const t=(i+1)/6;return '<path d="M'+(49+36*t).toFixed(1)+' '+(25+28*t).toFixed(1)+' L'+(83+36*t).toFixed(1)+' '+(17+27*t).toFixed(1)+'" stroke="#000" stroke-opacity=".1" stroke-width="1"/>'}).join('')
+    +(cold?'<path d="M49 25 L83 17 L106 34 C96 33 84 38 72 40 C64 35 56 31 49 29Z" fill="#fff" opacity=".95"/>':'')
+    +'<path d="M49 25 L83 17" stroke="'+(night?'#c25a4c':'#F07A62')+'" stroke-width="2" stroke-linecap="round"/>'
+    +'<path d="M11 55 L49 24 L87 55" fill="none" stroke="'+(night?'#5c221c':'#7E2F24')+'" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 55 L49 24 L87 55" fill="none" stroke="'+(night?'#8a3a30':'#B8433A')+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+    +(cold?'<path d="M12 53 L49 23 L86 53" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>':'')
+    // attic window
+    +'<circle cx="49" cy="40" r="6" fill="#FFF8EC"/><circle cx="49" cy="40" r="4.3" fill="'+gl+'"/><path d="M45 40 h8 M49 36 v8" stroke="#FFF8EC" stroke-width="1"/>'
+    +win(27,58)+win(55,58)+pet
+    // door + step
+    +'<path d="M40 98 V77 a9 9 0 0 1 18 0 V98Z" fill="'+(night?'#24507a':'#2F6FA8')+'"/><path d="M43.5 96 V79 a5.5 5.5 0 0 1 11 0 V96Z" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="1.2"/><circle cx="54.5" cy="88" r="1.4" fill="#E8B04A"/>'
+    +'<path d="M36 98 h26 l3 3.5 h-32Z" fill="'+(night?'#8f816f':'#D8C7AD')+'"/><path d="M33 101.5 h32 v2.5 h-32Z" fill="'+(night?'#6e6355':'#B9A68A')+'"/>'
+    // bushes
+    +'<ellipse cx="12" cy="97" rx="10" ry="6.5" fill="'+(cold?'#E8EEF6':night?'#2f5a3a':'#4E9E4A')+'"/><ellipse cx="9" cy="95" rx="5" ry="3" fill="'+(cold?'#fff':night?'#3c6a45':'#6BB860')+'"/>'
+    +'<ellipse cx="120" cy="92" rx="8" ry="5.5" fill="'+(cold?'#E8EEF6':night?'#2f5a3a':'#58A851')+'"/>'
+    +(lit?'<ellipse cx="35" cy="66" rx="20" ry="16" fill="url(#hmLit)"/><ellipse cx="63" cy="66" rx="20" ry="16" fill="url(#hmLit)"/><ellipse cx="49" cy="104" rx="34" ry="5" fill="url(#hmLit)"/>':'')
+    +(L.sleep?'<text x="104" y="34" font-size="13" font-weight="900" fill="#fff" font-family="sans-serif" class="zz">z<tspan dx="1" dy="-5" font-size="9">z</tspan></text>':'')+'</svg>'}
+
 function homeMoodUI(){const el=$('hMood');if(!el)return;const m=moodNow();el.innerHTML='<span class="hmh">'+IC.heart+'</span><span class="hmb"><i style="width:'+m+'%"></i></span><span class="hml">'+moodName(m)+'</span>'}
 function petCur(mood){const hungry=dailyXp()<=0;return petSVGx(P.pet.sp,Math.max(1,petSt()),{mood:mood||(hungry?'sad':'')})}
 function homeOpen(view){if(!petOK()||$('homeM'))return;PX();if(tripCheck()){}
@@ -2834,8 +3613,8 @@ function hStroke(e){if(HM.fled)return;const D=PD();if(HM.strokes===0&&(D.ext<.25
 function hFeed(){const pend=petPend(),D0=PD();if(!pend){toast('Таваг хоосон байна. Хичээл хийж хоол цуглуулаарай.',2400);return}if(!$('hPet')||HM.busy)return;if(HM.sleep)hWake();HM.busy=1;
   hWalk(31,()=>{hFace(20);if(D0.appetite<.35){hSay(pick(['Хм… энэ юу вэ?','Энэ биш…']),1200)}hClass('eat');let k=0;const iv=setInterval(()=>{hFxAt(24+Math.random()*6,74,'·','crumb');if(++k>5)clearInterval(iv)},260);
     setTimeout(()=>{const st0=petSt();P.pet.fed=(P.pet.fed|0)+pend;P.pet.seen=P.xp|0;P.pet.snack=0;if(petSt()>=5&&!P.pet.egged){P.pet.egged=1;eggAdd('big',3)}save();boardPush();
-      $('hBowl').innerHTML=bowlSVG(false);moodAdd(8);const st1=petSt();HM.busy=0;
-      if(st1>st0){$pf().innerHTML=petCur('happy');hClass('tr-star',2000,()=>{$pf().innerHTML=petCur()});hSnd('fan');toast(petNm()+' томорлоо: '+PSTAGE[st1][1]+'!',2600);$('hSub').textContent=PSTAGE[st1][1]+' '+PETS[P.pet.sp].n+' · '+RAR[PETS[P.pet.sp].r][0];if(HM.tab==='trick')homeTab('trick',true)}
+      $('hBowl')&&($('hBowl').innerHTML=bowlSVG(false));moodAdd(8);const st1=petSt();HM.busy=0;
+      if(st1>st0){$pf().innerHTML=petCur('happy');hClass('tr-star',2000,()=>{$pf().innerHTML=petCur()});hSnd('fan');toast(petNm()+' томорлоо: '+PSTAGE[st1][1]+'!',2600);if($('hSub'))$('hSub').textContent=PSTAGE[st1][1]+' '+PETS[P.pet.sp].n+' · '+RAR[PETS[P.pet.sp].r][0];if(HM.tab==='trick')homeTab('trick',true)}
       else{$pf().innerHTML=petCur('happy');hClass('hop',640,()=>{$pf().innerHTML=petCur();if(hasT('food'))hClass('hop',640)});const D=PD();if(hasT('speed'))hSay(pick(['THIS IS FIRE!','W FOOD!','SIUUUU!']),2000);else if(D.ext>.25||D.appetite>.8)hSay(fillL(D.appetite<.35?pick(['Хм… за яахав.','Болох юм.']):pick(['Ммм, {f} шиг амттай!','Баярлалаа!','Амттай байлаа!'])),2200)}},D0.appetite<.35?2600:1700)})}
 function hTrick(id){if(!$('hPet')||HM.busy)return;if(HM.sleep)hWake();if(hasT('stubborn')&&Math.random()<.3){hFace(HM.x<50?10:90);hSay(pick(['Үгүй.','Дараа, одоо биш.']),1600);return}HM.busy=1;hWalk(50,()=>{hFace(60);$pf().innerHTML=petCur('happy');const ms={wave:1400,spin:1000,dance:1800,flip:1100,star:2000}[id];
   hClass('tr-'+id,ms,()=>{$pf().innerHTML=petCur();HM.busy=0;hEmote('♥');if(dayCap('t',10))moodAdd(2)});hSnd(id==='star'||id==='flip'?'fan':'good');
@@ -2865,13 +3644,13 @@ function gamePool(){let L=learned().filter(c=>CH[c]&&CH[c].mn);if(L.length<6)L=[
 const mn1=c=>String(CH[c].mn).split(/[;；,，]/)[0].trim();
 function hGame(){const pool=gamePool();const P2=$('hPanel');if(pool.length<4){P2.innerHTML='<p class="htip">Тоглохын тулд эхлээд хэдэн ханз сураарай.</p>';return}
   const Q=shuffle(pool).slice(0,6);let i=0,score=0;HM.busy=1;if(HM.sleep)hWake(),HM.busy=1;hWalk(50,()=>hFace(60));
-  const next=()=>{if(i>=Q.length)return end();const ch=Q[i],right=mn1(ch);const wrong=shuffle(pool.filter(c=>c!==ch&&mn1(c)!==right)).map(mn1).filter((v,k,a)=>a.indexOf(v)===k).slice(0,3);const opts=shuffle([right,...wrong]);
+  const next=()=>{if(!$('hScene'))return;if(i>=Q.length)return end();const ch=Q[i],right=mn1(ch);const wrong=shuffle(pool.filter(c=>c!==ch&&mn1(c)!==right)).map(mn1).filter((v,k,a)=>a.indexOf(v)===k).slice(0,3);const opts=shuffle([right,...wrong]);
     const sc=$('hScene');sc.querySelector('.hthrow')?.remove();sc.insertAdjacentHTML('beforeend','<div class="hthrow"><span class="nohz">'+esc(ch)+'</span></div>');hClass('kick',380);try{say(ch)}catch(e){}
     P2.innerHTML='<h4>Ханз барих <small>'+(i+1)+' / '+Q.length+'</small></h4><div class="hopts">'+opts.map(o=>'<button type="button" class="opt hopt">'+esc(o)+'</button>').join('')+'</div>';
     P2.querySelectorAll('.hopt').forEach(b=>b.onclick=()=>{P2.querySelectorAll('.hopt').forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add('good')});const ok=b.textContent===right;const th=sc.querySelector('.hthrow');
       if(ok){score++;th&&th.classList.add('catch');hSnd('good');setTimeout(()=>{hClass('hop',640);hFxAt(50,38,'♥')},380)}else{b.classList.add('bad');th&&th.classList.add('miss');hSnd('bad');hClass('shake',420)}
       i++;setTimeout(next,ok?1000:1500)})};
-  const end=()=>{$('hScene').querySelector('.hthrow')?.remove();HM.busy=0;const X=PX();X.plays=(X.plays|0)+1;let rew='';
+  const end=()=>{if(!$('homeM'))return;$('hScene').querySelector('.hthrow')?.remove();HM.busy=0;const X=PX();X.plays=(X.plays|0)+1;let rew='';
     if(dayCap('g',3)&&score>0){const n=score*3;P.pet.snack=(P.pet.snack|0)+n;rew=ico('bowl',26)+' +'+n+' XP';$('hBowl').innerHTML=bowlSVG(true)}else rew='<i class="emh">'+IC.heart+'</i> +'+(6+score*2);
     moodAdd(6+score*2);save();$pf().innerHTML=petCur(score>=4?'happy':'');hClass(score>=5?'tr-dance':'hop',score>=5?1800:640,()=>{$pf()&&($pf().innerHTML=petCur())});
     $('hPanel').innerHTML='<h4>'+(score===6?'Төгс!':score>=4?'Сайн байна!':'Дахиад тоглоё!')+' '+score+' / 6</h4><p class="htip">'+rew+'</p><div class="row3"><button type="button" class="btn" id="hgX">Хаах</button><button type="button" class="btn go" id="hgR">Дахин тоглох</button></div>';
@@ -2957,7 +3736,7 @@ function petTick(){if(!PW||PW.busy||!petLiveOn()||(PW.loc&&PW.loc.w!=='out'))ret
   if(r<.62)petGo(18+Math.random()*46,()=>wait(900,2800));
   else{if(joy||r>.85)petHop();wait(1400,3000)}}
 function petLive(){if(PW){clearTimeout(PW.t);clearInterval(PW.iv)}if(!$('petWalk'))return;PW={x:40,busy:0,t:0,loc:petWhere()};if(!RM&&PW.loc.w==='out')PW.t=setTimeout(petTick,900);PW.iv=setInterval(petWhereTick,15000)}
-function doorPct(){const st=$('petStage'),h=$('petHouse');if(!st||!h)return 15;return (h.offsetLeft+h.offsetWidth*.5)/st.offsetWidth*100}
+function doorPct(){const st=$('petStage'),h=$('petHouse');if(!st||!h)return 15;return (h.offsetLeft+h.offsetWidth*.377)/st.offsetWidth*100}
 function petWhereTick(){if(!PW||!$('petWalk')){clearInterval(PW&&PW.iv);return}if(PW.busy||document.hidden)return;const n=petWhere(),o=PW.loc;if(n.w===o.w&&!!n.sleep===!!o.sleep)return;
   const w=$('petWalk'),h=$('petHouse');PW.loc=n;if(n.w==='away'){if(location.hash==='#me')renderMe();return}
   if(o.w==='out'&&n.w==='in'){PW.busy=1;clearTimeout(PW.t);petGo(doorPct(),()=>{w.style.transition='opacity .45s';w.style.opacity='0';setTimeout(()=>{w.style.display='none';w.style.opacity='';h.innerHTML=houseMini(n);PW.busy=0},460)});return}
@@ -2983,18 +3762,40 @@ async function wxLoad(){
   return WX}
 const WXSKY={day:{clear:['#7cc4ff','#dff0ff'],cloud:['#aebccb','#e1e7ee'],fog:['#cdd3d9','#e9ecef'],rain:['#7b8898','#b6c0cb'],snow:['#bfcddb','#edf2f7'],storm:['#4b5262','#7c8594']},
   night:{clear:['#101a3d','#33437a'],cloud:['#283044','#485168'],fog:['#3a4150','#5a6272'],rain:['#1f2633','#3b4555'],snow:['#2b3550','#56627e'],storm:['#141821','#30374a']}};
+/* ---------- illustrated 2.5D pet scene ---------- */
+function scenePal(w){const n=!w.day,c=w.cold,wet=w.k==='rain'||w.k==='storm'||w.k==='fog';
+  let p=c?(n?{far:'#4a5a86',mid:'#8e9cbc',tree:'#33415f',snow:'#dfe6f3',g1:'#b7c2d8',g2:'#8f9bb6',rim:'#e6ecf7',tuft:'#7d8aa8'}:{far:'#b9c9de',mid:'#e9eff7',tree:'#6f86a0',snow:'#ffffff',g1:'#f3f6fb',g2:'#d6dfeb',rim:'#ffffff',tuft:'#c3cfde'})
+        :(n?{far:'#26365f',mid:'#2b4d3c',tree:'#18352a',snow:'#2f5a44',g1:'#376a42',g2:'#244a30',rim:'#5d8f63',tuft:'#2a5233'}:{far:'#9cc3e3',mid:'#74bd66',tree:'#3f8a46',snow:'#5aa357',g1:'#8fd27a',g2:'#64ad55',rim:'#c2eea6',tuft:'#57a04b'});
+  if(wet&&!c){p={...p,far:n?'#2a3350':'#a3b1c0',mid:n?'#2e4a3a':'#6fa060',g1:n?'#33583a':'#79b468',g2:n?'#22402b':'#5a9450'}}
+  return p}
+function sceneSVG(w){const p=scenePal(w),n=!w.day,c=w.cold;
+  const tree=(x,y,s,k)=>k?'<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0-34 L11-12 H6 L15 2 H-15 L-6-12 H-11Z" fill="'+p.tree+'"/>'+(c?'<path d="M0-34 L6-22 L2-23 L-1-19 L-4-22 L-6-22Z M-6-12 L0-15 L5-12 L1-10Z" fill="'+p.snow+'" opacity=".95"/>':'')+'<rect x="-2" y="2" width="4" height="5" fill="'+p.tree+'"/></g>'
+      :'<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-1.6" y="-6" width="3.2" height="12" fill="'+p.tree+'"/><circle cx="0" cy="-14" r="11" fill="'+p.tree+'"/><circle cx="-6" cy="-9" r="7" fill="'+p.tree+'"/><circle cx="6" cy="-9" r="7" fill="'+p.tree+'"/>'+(c?'<path d="M-9-20 a11 11 0 0 1 18 0 a8 4 0 0 1-18 0Z" fill="'+p.snow+'"/>':'<circle cx="-3" cy="-18" r="4" fill="#fff" opacity=".08"/>')+'</g>';
+  const sky=n?'<radialGradient id="scGlow" cx="15%" cy="22%" r="45%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".22"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>':'<radialGradient id="scGlow" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#fff4d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></radialGradient>';
+  const far='<svg class="lay l1" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'+sky+'<linearGradient id="scFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.far+'"/><stop offset="1" stop-color="'+p.far+'" stop-opacity=".55"/></linearGradient></defs><rect width="400" height="230" fill="url(#scGlow)"/>'
+    +'<path d="M-20 150 L30 112 L58 128 L96 96 L128 120 L160 104 L205 134 L248 100 L290 124 L330 108 L372 128 L420 110 V230 H-20Z" fill="url(#scFar)"/>'
+    +(c?'<path d="M30 112 L40 120 L46 117 L52 124 L58 128 L44 119Z M96 96 L106 105 L112 102 L117 108 L128 120 L108 106Z M248 100 L258 108 L264 105 L270 112 L278 117 L262 108Z" fill="#fff" opacity="'+(n?.55:.9)+'"/>':'')+'</svg>';
+  const mid='<svg class="lay l2" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 160 C40 132 90 138 140 148 S240 128 300 140 S380 150 420 136 V230 H-20Z" fill="'+p.mid+'"/>'
+    +tree(250,142,.9,1)+tree(266,145,.7,1)+tree(330,146,.8,0)+tree(352,144,1,1)+tree(118,150,.7,0)+tree(372,148,.65,1)+'</svg>';
+  const tufts=Array.from({length:16},(_,i)=>{const x=10+i*25+(i*37%11),y=196+(i*53%26);return '<path d="M'+x+' '+y+' l-2-6 M'+x+' '+y+' l1-8 M'+x+' '+y+' l4-5" stroke="'+p.tuft+'" stroke-width="1.6" stroke-linecap="round" fill="none"/>'}).join('');
+  const gnd='<svg class="lay l3" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="scG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.g1+'"/><stop offset="1" stop-color="'+p.g2+'"/></linearGradient><radialGradient id="scSpill" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>'
+    +'<path d="M-20 164 C60 150 140 152 200 156 S330 160 420 150 V230 H-20Z" fill="url(#scG)"/><path d="M-20 164 C60 150 140 152 200 156 S330 160 420 150" fill="none" stroke="'+p.rim+'" stroke-width="2.5" opacity=".8"/>'
+    +(c?Array.from({length:22},(_,i)=>'<circle cx="'+(8+i*18.5+(i*29%9))+'" cy="'+(172+(i*41%50))+'" r="'+(i%3?.9:1.4)+'" fill="#fff" opacity=".9"/>').join(''):tufts)
+    +'<rect x="-20" y="214" width="440" height="20" fill="'+p.g2+'" opacity=".5"/></svg>';
+  return '<div class="scn">'+far+mid+gnd+'</div>'}
+const CLOUD_SVG=(dk,nt)=>'<svg viewBox="0 0 120 48" aria-hidden="true"><path d="M14 40 a14 14 0 0 1 6-26 a20 20 0 0 1 36-8 a16 16 0 0 1 28 6 a14 14 0 0 1 22 14 a12 12 0 0 1-4 14Z" fill="'+(dk?(nt?'#4a5470':'#c3cad5'):(nt?'#5d6a90':'#ffffff'))+'"/><path d="M14 40 a10 10 0 0 1 2-8 C40 38 80 36 104 30 a12 12 0 0 1-2 10Z" fill="'+(dk?(nt?'#3a4360':'#a9b2c0'):(nt?'#4a557a':'#dfe8f3'))+'"/></svg>';
 function wxApply(){const st=$('petStage');if(!st)return;const w=WX||wxGuess();const dn=w.day?'day':'night',sky=WXSKY[dn][w.k];
   const g=w.cold?(w.day?['#f4f7fb','#dfe7f0']:['#b9c3d6','#9aa6bd']):(w.k==='rain'||w.k==='storm'?(w.day?['#7fb86c','#6aa35a']:['#3f6239','#34532f']):(w.day?['#9ed68a','#86c873']:['#4f7a47','#3f6a3b']));
   st.style.setProperty('--s1',sky[0]);st.style.setProperty('--s2',sky[1]);st.style.setProperty('--g1',g[0]);st.style.setProperty('--g2',g[1]);
   const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');const rnd=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
-  let h='';
-  if(w.k==='clear')h+=w.day?'<i class="sun"></i>':'<i class="moon"></i>'+R(14,()=>'<i class="star" style="left:'+rnd(2,96)+'%;top:'+rnd(4,58)+'%;animation-delay:'+rnd(0,3)+'s"></i>');
-  if(w.k!=='clear'||Math.random()<.6)h+=R(w.k==='clear'?2:w.k==='cloud'?4:3,i=>'<i class="cld'+(w.k==='storm'||w.k==='rain'?' dk':'')+(w.day?'':' nt')+'" style="top:'+rnd(6,34)+'%;animation-duration:'+rnd(38,70)+'s;animation-delay:-'+rnd(0,60)+'s;transform:scale('+rnd(.7,1.25)+')"></i>');
+  let h=sceneSVG(w);
+  if(w.k==='clear')h+=w.day?'<i class="sun"></i>':'<i class="mglow"></i><i class="moon"></i>'+R(14,()=>'<i class="star" style="left:'+rnd(2,96)+'%;top:'+rnd(4,58)+'%;animation-delay:'+rnd(0,3)+'s"></i>');
+  if(w.k!=='clear'||Math.random()<.6)h+=R(w.k==='clear'?2:w.k==='cloud'?4:3,i=>'<i class="cld'+(w.k==='storm'||w.k==='rain'?' dk':'')+(w.day?'':' nt')+'" style="top:'+rnd(4,30)+'%;animation-duration:'+rnd(48,80)+'s;animation-delay:-'+rnd(0,70)+'s;--cs:'+rnd(.6,1.15)+'">'+CLOUD_SVG(w.k==='storm'||w.k==='rain',!w.day)+'</i>');
   if(w.k==='rain'||w.k==='storm')h+=R(46,()=>'<i class="rain" style="left:'+rnd(-5,100)+'%;animation-duration:'+rnd(.45,.75)+'s;animation-delay:-'+rnd(0,1)+'s"></i>');
   if(w.k==='snow')h+=R(34,()=>{const s=rnd(3,6);return '<i class="flake" style="left:'+rnd(-5,100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+rnd(3.5,7)+'s;animation-delay:-'+rnd(0,7)+'s"></i>'});
   if(w.k==='fog')h+='<i class="fog"></i><i class="fog f2"></i>';
   if(w.k==='storm')h+='<i class="bolt"></i>';
-  const L=$('wx');if(L)L.innerHTML=h;
+  const L=$('wx');if(L){L.innerHTML=h;if(!st._px){st._px=1;st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=st.getBoundingClientRect();st.style.setProperty('--px',((e.clientX-r.left)/r.width*2-1).toFixed(3));st.style.setProperty('--py',((e.clientY-r.top)/r.height*2-1).toFixed(3))});st.addEventListener('pointerleave',()=>{st.style.setProperty('--px',0);st.style.setProperty('--py',0)})}}
   const c=$('wxChip');if(c){c.hidden=!w.real;if(w.real)c.textContent=(w.t>0?'+':'')+w.t+'° · '+WXN[w.k]+' · '+w.place}}
 
 /* ---------- error reports ---------- */
@@ -3266,7 +4067,7 @@ function renderPro(){
   if(!isPro()){
     el.innerHTML='<div class="prohero"><div class="protag">PRO</div><h1>Шалгалтандаа зорилготой бэлд</h1><p class="muted">Түвшнээ тогтоож, шалгалтын огноонд тань тааруулсан өдөр бүрийн төлөвлөгөө гаргана.</p></div>'
       +'<div class="feat">'+[[IC.flag,'Түвшин тогтоох шалгалт','10 минутад хаанаас эхлэхээ мэднэ'],[IC.bolt,'Хувийн төлөвлөгөө','Шалгалтын огноо, өдрийн цагт тааруулна'],[IC.trophy,'Жишээ шалгалт (mock test)','Цагтай, 300 онооны системээр'],[IC.sparkle,'Ахицын тайлан','Чадвар тус бүрээр хэр сайжирснаа харна'],[IC.star,'HSK 5–9','Бүх ахисан түвшин нээгдэнэ'],[IC.heart,'Зүрх хязгааргүй','Алдаа гаргаад зогсохгүй']].map(f=>'<div class="fi">'+f[0]+'<div><b>'+f[1]+'</b><span class="muted">'+f[2]+'</span></div></div>').join('')+'</div>'
-      +(NATIVE&&rcKey()?'<div id="proPlans"></div>':'<div class="pnote"><b>Pro-г «Ханз эхлэл» утасны аппаас авна.</b><span class="muted">Google Play, App Store-оос татаж аваарай.</span></div>')
+      +(NATIVE&&rcKey()?'<div id="proPlans"></div>':'<div class="pnote"><b>Pro-г «Ханз» утасны аппаас авна.</b><span class="muted">Google Play, App Store-оос татаж аваарай.</span></div>')
       +'<p class="muted" style="text-align:center;font-size:13px;margin:14px 0 6px">Мөн 7 хоногийн тэргүүлэгчдийн шагналаар үнэгүй авч болно: 1-р байр 7 хоног, 2-р байр 5 хоног, 3-р байр 3 хоног.</p><button class="btn wide" id="proBoard" type="button">Тэргүүлэгчдийн самбар</button>';
     $('proBoard').onclick=()=>{location.hash='board'};const pp=$('proPlans');if(pp)iapPaywall(pp);return}
 }
@@ -3314,9 +4115,72 @@ function renderToday(){const el=$('todayCard');if(!el)return;
 
 $('proBtn').onclick=openPro;$('proBack').onclick=()=>{location.hash=''};
 function route(){if(location.hash==='#pro'){QZ=null;if(isPro()){goPro();return}renderPro();return}if(location.hash==='#me'){renderMe();return}if(location.hash==='#board'){renderBoard();return}if(location.hash==='#avatar'){location.hash='me';return}if(location.hash==='#basics')renderBasics();else if(!SS)renderPath()}
-window.addEventListener('hashchange',route);
+const overlayOpen=()=>!!document.querySelector('#homeM,#sPop,#giftM,#hatchM,#repM,#introM,#authM,#tripM');
+window.addEventListener('hashchange',()=>{try{spClose();if($('tripM'))$('tripM').remove();if(overlayOpen())document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));if($('homeM'))homeClose()}catch(e){}});
+// Android hardware back: close the top overlay first, then go back a screen, then leave the app
+if(typeof NATIVE!=='undefined'&&NATIVE){try{capPlug('App').addListener('backButton',()=>{if(overlayOpen()){if($('tripM')){$('tripM').remove();return}if($('homeM')&&HM&&HM.view==='in'){$('hBack').click();return}document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));if($('homeM'))homeClose();return}
+  if(typeof SS!=='undefined'&&SS){const q=document.getElementById('quit');if(q){q.click();return}}if(location.hash&&location.hash!=='#'){history.back();return}capPlug('App').exitApp()})}catch(e){}}window.addEventListener('hashchange',route);
 if(typeof HanziWriter==='undefined')document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px">Зурлагын сан ачаалагдсангүй. Хуудсаа дахин ачаална уу.</p>');
-hydrate();statPopWire();
+hydrate();statPopWire();{const v=$('pVer');if(v)v.textContent='Ханз v'+APP_VER}
+
+
+function navPet(){const el=document.querySelector('#bnav [data-go="me"] .nic');if(!el)return;
+  let svg;try{svg=petOK()?petSVGx(P.pet.sp,petSt(),{noaura:1}):petSVG(0,0)}catch(e){return}
+  if(el.dataset.k===svg)return;el.dataset.k=svg;
+  let x0=26,y0=26,x1=0,y1=0;svg.replace(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g,(m,x,y,w,h)=>{x=+x;y=+y;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x+ +w);y1=Math.max(y1,y+ +h)});
+  if(x1<=x0){x0=0;y0=0;x1=26;y1=26}const w=x1-x0,h=y1-y0,m=Math.max(w,h);
+  el.innerHTML=svg.replace(/viewBox="0 0 26 26"/,'viewBox="'+(x0-(m-w)/2).toFixed(2)+' '+(y0-(m-h)).toFixed(2)+' '+m.toFixed(2)+' '+m.toFixed(2)+'"')}
+
+
+/* ---------- cinematic: scroll reveal + lesson wipe ---------- */
+function pathReveal(p){if(RM||!('IntersectionObserver' in window))return;const seen=pathReveal.seen||(pathReveal.seen=new Set());
+  if(pathReveal.io)pathReveal.io.disconnect();let batch=0,bt=0;
+  const io=pathReveal.io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);seen.add(t.dataset.rk);
+      if(performance.now()-bt>120){batch=0;bt=performance.now()}t.style.setProperty('--d',Math.min(batch++*0.07,.6).toFixed(2)+'s');t.classList.add('in');
+      setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1500)})},{rootMargin:'0px 0px -6% 0px',threshold:.1});
+  p.querySelectorAll('.unit,.node').forEach((el,ix)=>{const key='k'+ix;el.dataset.rk=key;if(seen.has(key))return;el.classList.add('rv');io.observe(el)})}
+function wipeGo(el,fn){if(RM||!el||!el.animate||$('wipeO')){fn();return}
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;let c=getComputedStyle(el).backgroundColor||'#58cc02';
+  const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+10;
+  const o=document.createElement('div');o.className='wipe';o.id='wipeO';o.style.background=c;document.body.appendChild(o);
+  el.animate([{scale:1},{scale:.9},{scale:1.08}],{duration:260,easing:'ease-out'});
+  const a=o.animate([{clipPath:'circle(0px at '+x+'px '+y+'px)'},{clipPath:'circle('+R+'px at '+x+'px '+y+'px)'}],{duration:460,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});
+  let done=0;const go=()=>{if(done)return;done=1;try{fn()}catch(e){setTimeout(()=>{throw e})}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=o.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-out',fill:'forwards'});f.onfinish=()=>o.remove();setTimeout(()=>o.remove(),600)}))};
+  a.onfinish=go;setTimeout(go,700)}
+/* ---------- smooth number bumps ---------- */
+(()=>{if(typeof MutationObserver!=='function')return;['tStreak','tXp','tHearts'].forEach(id=>{const el=$(id);if(!el)return;let last=el.textContent;
+  new MutationObserver(()=>{if(el.textContent===last)return;last=el.textContent;const c=el.closest('span.tap')||el.parentNode;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}).observe(el,{childList:true,characterData:true,subtree:true})})})();
+
+/* ---------- 2D night city path: roads between lit hanzi ---------- */
+function pathRoads(p){if(!p||!p.isConnected)return;p.querySelectorAll('.path').forEach(path=>{path.querySelector('svg.road')?.remove();
+  const ws=[...path.children].filter(w=>w.querySelector&&w.querySelector('.node'));if(ws.length<2)return;
+  const pr=path.getBoundingClientRect();const pts=ws.map(w=>{const b=w.querySelector('.node').getBoundingClientRect();return{x:b.left+b.width/2-pr.left,y:b.top+b.height/2-pr.top,lit:!w.querySelector('.node').classList.contains('lock')}});
+  let d='M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1),dl='';let lastLit=-1;pts.forEach((q,i)=>{if(q.lit)lastLit=i});
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],my=(a.y+b.y)/2;d+=' C'+a.x.toFixed(1)+' '+my.toFixed(1)+' '+b.x.toFixed(1)+' '+my.toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1)}
+  if(lastLit>0){dl='M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);for(let i=1;i<=lastLit;i++){const a=pts[i-1],b=pts[i],my=(a.y+b.y)/2;dl+=' C'+a.x.toFixed(1)+' '+my.toFixed(1)+' '+b.x.toFixed(1)+' '+my.toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1)}}
+  const W=pr.width,H=pr.height;path.insertAdjacentHTML('afterbegin','<svg class="road" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path class="rb" d="'+d+'"/><path class="rc" d="'+d+'"/>'+(dl?'<path class="rl" d="'+dl+'"/><path class="rlc" d="'+dl+'"/>':'')+'</svg>')})}
+addEventListener('resize',()=>{if(typeof WORLD!=='undefined'&&WORLD&&!$('s-path').hidden){clearTimeout(pathRoads.t);pathRoads.t=setTimeout(()=>pathRoads($('path')),150)}});
+/* ---------- desktop rail ---------- */
+const DESK=matchMedia('(min-width:1100px)');
+function deskLayout(){const r=$('rail'),sp=$('s-path');if(!r||!sp)return;const top=sp.querySelector('.top');
+  if(DESK.matches){if(top&&top.parentNode!==r)r.prepend(top)}else if(top&&top.parentNode!==sp)sp.prepend(top)}
+function railRender(){const r=$('rail');if(!r)return;
+  const keep=r.querySelector('.top');const dx=Math.min(dailyXp(),20);
+  const t=BOARD.tab;BOARD.tab='w';let rows=[];try{rows=boardRows()}catch(e){}BOARD.tab=t;
+  const mi=rows.findIndex(x=>x.me);let show=rows.slice(0,3);if(mi>2)show=show.concat([rows[mi]]);
+  const medals=['#f2b632','#aab2c0','#c98d5a'];
+  const nmOf=x=>x.me?myName():(typeof x.nk==='string'&&x.nk.trim()?x.nk.slice(0,24):(BOARD.names[x.id]||'Суралцагч'));
+  const bd='<div class="rcard"><h3>Тэргүүлэгчид<a data-rgo="board">Бүгдийг</a></h3>'+show.map(x=>{const i=rows.indexOf(x);return '<div class="rrow'+(x.me?' me':'')+'"><span class="rk">'+(i<3&&x.v>0?IC.medal.replace('#f7c948',medals[i]):i+1)+'</span>'+avatar(nmOf(x),x.id,x.me?myPt():x.pt)+'<span class="nm nohz"></span><span class="v">'+x.v+' XP</span></div>'}).join('')+'</div>';
+  const login=(AUTH.on&&!AUTH.user)?'<div class="rcard"><h3>Ахицаа хадгалах</h3><button type="button" class="btn go wide" data-auth>Нэвтрэх</button></div>':'';
+  const pro=isPro()?'':'<div class="rcard"><h3>Ханз PRO<a data-rgo="pro">Үзэх</a></h3></div>';
+  if(!r.dataset.in){r.dataset.in=1;r.classList.add('rin')}
+  r.innerHTML='<div class="rcard"><h3>Өдрийн зорилго</h3><div class="rq"><span class="rqi">'+ico('target',44)+'</span><span class="rqb"><b>20 XP</b><span class="rqp"><i style="width:'+(dx/20*100)+'%"></i><em>'+dx+' / 20</em></span></span><span class="rqc'+(dx>=20?' ok':'')+'">'+ico('trophy',38)+'</span></div></div>'+bd+pro+login+'<nav class="rfoot"><a href="help.html" target="_blank" rel="noopener">Тусламж</a><a href="privacy.html" target="_blank" rel="noopener">Нууцлал</a><a href="terms.html" target="_blank" rel="noopener">Нөхцөл</a><a href="mailto:hanzehlel.help@gmail.com">Холбоо барих</a><span class="rver">v'+APP_VER+'</span></nav>';
+  if(keep)r.prepend(keep);
+  r.querySelectorAll('.rrow .nm').forEach((el,k)=>{el.textContent=nmOf(show[k])+(show[k].me?' (та)':'')});
+  r.querySelectorAll('[data-rgo]').forEach(a=>a.onclick=()=>{location.hash=a.dataset.rgo});
+  deskLayout()}
+(DESK.addEventListener?DESK.addEventListener('change',()=>{deskLayout();railRender()}):DESK.addListener(()=>{deskLayout();railRender()}));
 $('bnav').querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='prac'){startPractice();return}location.hash=g==='path'?'':g;if(g==='path')route()});
 document.querySelectorAll('.lights').forEach(l=>l.innerHTML=lightsSVG());$('nySw').innerHTML=SNOWIC;$('nySw').onclick=()=>{try{localStorage.setItem('hanzi-ny',nyOn()?'off':'on')}catch(e){}nyApply()};nyApply();
 setInterval(()=>{if(!$('s-path').hidden)$('tHearts').textContent=hearts()},60000);

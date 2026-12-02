@@ -22,7 +22,7 @@
 
 ## AdMob тохиргоо · 15 мин
 1. https://admob.google.com → Google бүртгэлээрээ орно. Монголоос бүртгүүлэх боломжтой.
-2. **Apps → Add app** → Android → «Ханз эхлэл». Апп Play Store-д гарсны дараа холбоно.
+2. **Apps → Add app** → Android → «Ханз». Апп Play Store-д гарсны дараа холбоно.
    - **App ID** авна (`ca-app-pub-…~…`).
 3. **Ad units → Rewarded** → нэр `rewarded_main` → **Ad unit ID** авна (`ca-app-pub-…/…`).
 4. iPhone-д мөн адил хийнэ (Apple бүртгэл нээгдсэний дараа).

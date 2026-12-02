@@ -1,7 +1,7 @@
 {
   "name": "hanz-ehlel",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "prep": "node scripts/prep-www.js",
     "icons": "node scripts/make-icons.js && npx capacitor-assets generate --android --ios --iconBackgroundColor \"#1fa577\" --splashBackgroundColor \"#1fa577\" --splashBackgroundColorDark \"#141821\"",

@@ -1,6 +1,6 @@
 {
   "appId": "mn.hanzehlel.app",
-  "appName": "Ханз эхлэл",
+  "appName": "Ханз",
   "webDir": "www",
   "android": { "allowMixedContent": false },
   "ios": { "contentInset": "never" }
